@@ -1,0 +1,245 @@
+<?php
+
+namespace Rivington\Headless;
+
+add_action('acf/init', __NAMESPACE__ . '\\register_fields');
+add_action('acf/validate_save_post', __NAMESPACE__ . '\\validate_complete_editor_submission');
+add_action('acf/save_post', __NAMESPACE__ . '\\protect_draft_fields', 5);
+add_action('add_meta_boxes_page', __NAMESPACE__ . '\\register_page_controls');
+add_action('save_post_page', __NAMESPACE__ . '\\save_page_controls', 10, 2);
+add_action('admin_post_rivington_preview', __NAMESPACE__ . '\\send_editor_to_preview');
+
+function register_fields(): void {
+    if (!class_exists('ACF_Location')) {
+        return;
+    }
+
+    acf_register_location_type(Seeded_Page_Location::class);
+    foreach (content_definitions() as $source => $definition) {
+        $slots = $definition['fields'];
+        if ($source === 'index' && portfolio_migrated()) {
+            $owned = portfolio_home_field_keys();
+            $legacy = array_filter($slots, static fn (array $slot): bool => isset($owned[$slot['key']]));
+            if ($legacy) {
+                // Keep original keys resolvable during rollback and public cutover.
+                register_content_group($source, 'Legacy Work fields', $legacy, 'index-portfolio-legacy');
+                $slots = array_filter($slots, static fn (array $slot): bool => !isset($owned[$slot['key']]));
+            }
+        }
+        register_content_group($source, $definition['title'], $slots, $source);
+    }
+    foreach (portfolio_definitions() as $slug => $definition) {
+        $source = portfolio_source_key($slug);
+        register_content_group($source, $definition['title'], $definition['fields'], $source);
+    }
+}
+
+function register_content_group(string $source, string $title, array $slots, string $location): void {
+    $fields = [];
+    $sections = [];
+    foreach ($slots as $slot) {
+        $section = $slot['section'] ?? 'Page content';
+        $sections[$section][] = $slot;
+    }
+    foreach ($sections as $section => $section_slots) {
+        if (count($sections) > 1) {
+            $fields[] = [
+                'key' => field_key($location, '#tab:' . $section),
+                'label' => $section,
+                'type' => 'tab',
+                'placement' => $source === 'index' ? 'left' : 'top',
+            ];
+        }
+        foreach ($section_slots as $slot) {
+            $fields[] = acf_field($source, $slot);
+            if ($slot['type'] === 'image') {
+                $fields[] = [
+                    'key' => field_key($source, '#alt:' . $slot['key']),
+                    'name' => field_name($slot['key']) . '_alt_override',
+                    'label' => $slot['label'] . ' alternative text',
+                    'type' => 'text',
+                    'instructions' => 'Use when this placement needs a different description from the Media Library. Clear to use the Media Library value.',
+                ];
+            }
+        }
+    }
+    acf_add_local_field_group([
+        'key' => 'group_rivington_' . hash('sha256', $location),
+        'title' => $title . ' â€” frontend content',
+        'fields' => $fields,
+        'location' => [[['param' => 'rivington_source', 'operator' => '==', 'value' => $location]]],
+        'position' => 'normal',
+        'hide_on_screen' => ['the_content'],
+    ]);
+}
+
+function acf_field(string $source, array $slot): array {
+    $key = field_key($source, $slot['key']);
+    $settings = [
+        'key' => $key,
+        'name' => field_name($slot['key']),
+        'label' => $slot['label'],
+        'required' => empty($slot['required']) ? 0 : 1,
+    ];
+
+    switch ($slot['type']) {
+        case 'wysiwyg':
+            return $settings + [
+                'type' => 'wysiwyg',
+                'media_upload' => 0,
+                'delay' => 1,
+                'tabs' => 'visual',
+                'instructions' => 'Use paragraphs, lists, emphasis, links and heading levels 2 to 6. The page layout provides its main heading.',
+            ];
+        case 'inline':
+            return $settings + [
+                'type' => 'textarea',
+                'rows' => 2,
+                'instructions' => 'Use <em> for emphasis, <strong> for bold, and <br> for an intentional line break. Keep the heading short.',
+            ];
+        case 'textarea':
+            return $settings + ['type' => 'textarea', 'rows' => 3];
+        case 'image':
+            return $settings + [
+                'type' => 'image',
+                'return_format' => 'id',
+                'preview_size' => 'medium',
+                'mime_types' => 'jpg,jpeg,png,webp,avif',
+                'instructions' => 'Choose an image with framing similar to the prototype. Set its alternative text in the Media Library.',
+            ];
+        case 'url':
+            add_filter('acf/validate_value/key=' . $key, __NAMESPACE__ . '\\validate_link_field', 10, 2);
+            return $settings + [
+                'type' => 'text',
+                'instructions' => 'Use an HTTPS address, site path, section anchor, mailto: address, or tel: number.',
+            ];
+        default:
+            return $settings + ['type' => 'text'];
+    }
+}
+
+function validate_link_field(bool|string $valid, mixed $value): bool|string {
+    if ($valid === true && is_string($value) && $value !== '' && safe_href($value) === '') {
+        return 'Enter a valid website, section, email or telephone link.';
+    }
+
+    return $valid;
+}
+
+function editor_submission_is_complete(int $id): bool {
+    $fields = $_POST['acf'] ?? null;
+    $slug = portfolio_slug($id);
+    $source = $slug === '' ? source_key($id) : portfolio_source_key($slug);
+    $definition = $slug === '' ? (content_definitions()[$source] ?? null) : (portfolio_definitions()[$slug] ?? null);
+    if (!is_array($fields) || $definition === null || ($_POST['_acf_screen'] ?? '') !== 'post') {
+        return true;
+    }
+
+    $portfolio_fields = $source === 'index' && portfolio_migrated() ? portfolio_home_field_keys() : [];
+    foreach ($definition['fields'] as $slot) {
+        if (isset($portfolio_fields[$slot['key']])) {
+            continue;
+        }
+        if (!array_key_exists(field_key($source, $slot['key']), $fields)
+            || ($slot['type'] === 'image' && !array_key_exists(field_key($source, '#alt:' . $slot['key']), $fields))) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function validate_complete_editor_submission(): void {
+    if (!editor_submission_is_complete(absint($_POST['_acf_post_id'] ?? 0))) {
+        acf_add_validation_error('', 'WordPress received an incomplete page form. Ask the site administrator to check PHP max_input_vars before saving again.');
+    }
+}
+
+function protect_draft_fields($id): void {
+    // ACF skips its normal validation when saving drafts.
+    if (is_numeric($id) && !editor_submission_is_complete((int) $id)) {
+        unset($_POST['acf']);
+        wp_die('WordPress received an incomplete page form. Check PHP max_input_vars before saving again.', '', ['response' => 400, 'back_link' => true]);
+    }
+}
+
+// Load the class only after ACF has loaded its base location type.
+add_action('acf/init', static function (): void {
+    if (class_exists('ACF_Location')) {
+        require_once __DIR__ . '/seeded-page-location.php';
+    }
+}, 5);
+
+function register_page_controls(\WP_Post $post): void {
+    add_meta_box('rivington-headless', 'Rivington Marx frontend', __NAMESPACE__ . '\\render_page_controls', 'page', 'side');
+}
+
+function render_page_controls(\WP_Post $post): void {
+    $source = source_key($post->ID);
+    if ($source === '' || $source === 'standard') {
+        wp_nonce_field('rivington_page_' . $post->ID, 'rivington_page_nonce');
+        echo '<p><label><input type="checkbox" name="rivington_standard_page" value="1" ' . checked($source, 'standard', false) . '> Include this top-level page on the frontend</label></p>';
+        echo '<p>Build standard pages with the WordPress editor. The page title supplies the main heading. Use heading levels 2 to 6 in the body.</p>';
+    } else {
+        echo '<p>This page uses its assigned Study 10 layout. Edit the fields in the frontend content panel.</p>';
+        if ($source === 'index' && (int) ini_get('max_input_vars') < 2000) {
+            echo '<p>For this page, configure PHP max_input_vars to at least 2000 to leave room for WordPress and plugin fields.</p>';
+        }
+    }
+
+    $path = page_path($post);
+    if (frontend_url() === '' || $path === null || strlen(configured_value('preview')) < 32) {
+        return;
+    }
+    $link = wp_nonce_url(add_query_arg([
+        'action' => 'rivington_preview',
+        'post' => $post->ID,
+    ], admin_url('admin-post.php')), 'rivington_preview_' . $post->ID);
+    echo '<p><a href="' . esc_url($link) . '" class="button">Preview on the frontend</a></p>';
+    echo '<p>Save your edits or draft before opening the frontend preview.</p>';
+}
+
+function save_page_controls(int $id, \WP_Post $post): void {
+    $nonce = $_POST['rivington_page_nonce'] ?? '';
+    if (!is_string($nonce) || !wp_verify_nonce(sanitize_text_field(wp_unslash($nonce)), 'rivington_page_' . $id) || !current_user_can('edit_post', $id)) {
+        return;
+    }
+
+    $source = source_key($id);
+    if ($source !== '' && $source !== 'standard') {
+        return;
+    }
+    if (isset($_POST['rivington_standard_page']) && $post->post_parent === 0) {
+        update_post_meta($id, SOURCE_META, 'standard');
+    } elseif ($source === 'standard') {
+        delete_post_meta($id, SOURCE_META);
+    }
+}
+
+function send_editor_to_preview(): void {
+    $id = absint($_GET['post'] ?? 0);
+    check_admin_referer('rivington_preview_' . $id);
+    if (!current_user_can('edit_post', $id)) {
+        wp_die('You do not have permission to preview this page.', '', ['response' => 403]);
+    }
+
+    $post = get_post($id);
+    $path = $post instanceof \WP_Post ? page_path($post) : null;
+    $frontend = frontend_url();
+    $secret = configured_value('preview');
+    if ($path === null || strlen($secret) < 32 || $frontend === '') {
+        wp_die('Frontend preview is unavailable for this page.', '', ['response' => 404]);
+    }
+
+    $ts = time();
+    $query = http_build_query([
+        'path' => $path,
+        'id' => $id,
+        'ts' => $ts,
+        'sig' => hash_hmac('sha256', "$ts.$id.$path", $secret),
+    ], '', '&', PHP_QUERY_RFC3986);
+    nocache_headers();
+    header('Referrer-Policy: no-referrer');
+    // The destination origin comes only from a validated server constant.
+    wp_redirect($frontend . '/api/preview?' . $query, 302, 'Rivington Marx');
+    exit;
+}

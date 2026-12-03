@@ -1,0 +1,262 @@
+import "server-only";
+
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
+
+import fixture from "../../../wordpress/content-seed.json";
+import portfolioSeed from "../../../wordpress/portfolio-seed.json";
+import { wordpressAuthorization, wordpressGraphql } from "./config";
+import { sitePath } from "./paths";
+import {
+  CONTENT_REVALIDATE_AFTER,
+  CONTENT_TAG,
+  fetchWordPressJson,
+  record,
+} from "./transport";
+
+export interface SiteField {
+  key: string;
+  value: string;
+  alt?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
+export interface SitePage {
+  databaseId: number;
+  sourceKey: string;
+  path: string;
+  title: string;
+  description: string;
+  fields: SiteField[];
+  portfolio?: { slug: string; fields: SiteField[] }[];
+}
+
+export interface SiteRoute {
+  path: string;
+  modifiedAt?: string;
+}
+
+const PAGE_QUERY = /* GraphQL */ `
+  fragment RivingtonEditablePage on RivingtonPage {
+    databaseId
+    sourceKey
+    path
+    title
+    description
+    fields { key value alt width height }
+  }
+
+  query RivingtonPage($path: String!, $draftId: Int) {
+    rivingtonPage(path: $path, draftId: $draftId) {
+      ...RivingtonEditablePage
+    }
+  }
+`;
+
+const HOME_QUERY = PAGE_QUERY.replace(
+  "    fields { key value alt width height }",
+  "    fields { key value alt width height }\n    portfolio { slug fields { key value alt width height } }",
+);
+
+const ROUTES_QUERY = /* GraphQL */ `
+  query RivingtonRoutes($first: Int!, $after: String) {
+    rivingtonRoutes(first: $first, after: $after) {
+      nodes { path modifiedAt }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+const REDIRECT_QUERY = /* GraphQL */ `
+  query RivingtonRedirect($path: String!) {
+    rivingtonRedirect(path: $path)
+  }
+`;
+
+class WordPressSchemaError extends Error {
+  constructor(operation: string) {
+    super(`The WordPress response for ${operation} did not match the site schema.`);
+  }
+}
+
+class PortfolioSchemaUnavailable extends Error {}
+
+async function execute(
+  endpoint: string,
+  operationName: string,
+  query: string,
+  variables: Record<string, string | number | null>,
+  draft = false,
+): Promise<Record<string, unknown>> {
+  const payload = record(await fetchWordPressJson(new URL(endpoint), {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json",
+      ...(draft ? { authorization: wordpressAuthorization() } : {}),
+    },
+    body: JSON.stringify({ operationName, query, variables }),
+  }));
+
+  const data = record(payload?.data);
+  if (query === HOME_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
+      payload.errors.every(error => /^Cannot query field "portfolio" on type "RivingtonPage"\./.test(String(record(error)?.message)))) {
+    throw new PortfolioSchemaUnavailable();
+  }
+  if (!data || (Array.isArray(payload?.errors) && payload.errors.length)) {
+    throw new WordPressSchemaError(operationName);
+  }
+  return data;
+}
+
+function normalizePage(value: unknown, path: string): SitePage | null {
+  if (value === null) return null;
+
+  const page = record(value);
+  if (
+    !page ||
+    typeof page.databaseId !== "number" || !Number.isSafeInteger(page.databaseId) || page.databaseId <= 0 ||
+    typeof page.sourceKey !== "string" || !/^[a-z\d_-]{1,100}$/i.test(page.sourceKey) ||
+    sitePath(page.path) !== path ||
+    typeof page.title !== "string" ||
+    (page.description != null && typeof page.description !== "string") ||
+    !Array.isArray(page.fields)
+  ) {
+    throw new WordPressSchemaError("RivingtonPage");
+  }
+
+  const portfolio = normalizePortfolio(page.portfolio);
+  return {
+    databaseId: page.databaseId,
+    sourceKey: page.sourceKey,
+    path,
+    title: page.title,
+    description: page.description ?? "",
+    fields: normalizeFields(page.fields),
+    portfolio,
+  };
+}
+
+function normalizeFields(items: unknown[]): SiteField[] {
+  const observedKeys = new Set<string>();
+  return items.map((item: unknown) => {
+    const field = record(item);
+    if (
+      !field || typeof field.key !== "string" || field.key.length > 180 ||
+      observedKeys.has(field.key) || typeof field.value !== "string" ||
+      (field.alt != null && typeof field.alt !== "string")
+    ) {
+      throw new WordPressSchemaError("RivingtonPage");
+    }
+    observedKeys.add(field.key);
+    const width = positiveDimension(field.width);
+    const height = positiveDimension(field.height);
+    return { key: field.key, value: field.value, alt: field.alt, width, height };
+  });
+}
+
+function normalizePortfolio(value: unknown): SitePage["portfolio"] {
+  if (value == null) return undefined;
+  if (!Array.isArray(value)) throw new WordPressSchemaError("RivingtonPage");
+  const slugs = new Set<string>();
+  return value.map(item => {
+    const project = record(item);
+    if (!project || typeof project.slug !== "string" || !/^[a-z0-9-]{1,100}$/.test(project.slug) ||
+        slugs.has(project.slug) || !Array.isArray(project.fields)) {
+      throw new WordPressSchemaError("RivingtonPage");
+    }
+    slugs.add(project.slug);
+    return { slug: project.slug, fields: normalizeFields(project.fields) };
+  });
+}
+
+function positiveDimension(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : undefined;
+}
+
+const sharedCache = { tags: [CONTENT_TAG], revalidate: CONTENT_REVALIDATE_AFTER };
+
+async function readPage(endpoint: string, path: string, draftId: number | null = null) {
+  const variables = { path, draftId };
+  const draft = draftId !== null;
+  const query = path === "/" ? HOME_QUERY : PAGE_QUERY;
+  const data = await execute(endpoint, "RivingtonPage", query, variables, draft).catch(error => {
+    if (!(error instanceof PortfolioSchemaUnavailable)) throw error;
+    return execute(endpoint, "RivingtonPage", PAGE_QUERY, variables, draft);
+  });
+  return normalizePage(data.rivingtonPage, path);
+}
+
+const readPublishedPage = unstable_cache(readPage, ["rivington-page-portfolio"], sharedCache);
+
+const readRoutes = unstable_cache(async (endpoint: string) => {
+  const routes = new Map<string, SiteRoute>();
+  const seenCursors = new Set<string>();
+  let after: string | null = null;
+
+  do {
+    const data = await execute(endpoint, "RivingtonRoutes", ROUTES_QUERY, { first: 100, after });
+    const connection = record(data.rivingtonRoutes);
+    const pageInfo = record(connection?.pageInfo);
+    if (!Array.isArray(connection?.nodes) || !pageInfo || typeof pageInfo.hasNextPage !== "boolean") {
+      throw new WordPressSchemaError("RivingtonRoutes");
+    }
+
+    for (const node of connection.nodes as unknown[]) {
+      const route = record(node);
+      const path = sitePath(route?.path);
+      if (!path) throw new WordPressSchemaError("RivingtonRoutes");
+      const modified = typeof route?.modifiedAt === "string" ? Date.parse(route.modifiedAt) : NaN;
+      routes.set(path, { path, modifiedAt: Number.isFinite(modified) ? new Date(modified).toISOString() : undefined });
+    }
+
+    if (!pageInfo.hasNextPage) break;
+    const cursor = pageInfo.endCursor;
+    if (typeof cursor !== "string" || seenCursors.has(cursor) || seenCursors.size >= 500) {
+      throw new WordPressSchemaError("RivingtonRoutes");
+    }
+    seenCursors.add(cursor);
+    after = cursor;
+  } while (after);
+
+  return [...routes.values()];
+}, ["rivington-routes-v1"], sharedCache);
+
+const readRedirect = unstable_cache(async (endpoint: string, path: string) => {
+  const data = await execute(endpoint, "RivingtonRedirect", REDIRECT_QUERY, { path });
+  if (data.rivingtonRedirect === null) return null;
+  const destination = sitePath(data.rivingtonRedirect);
+  if (!destination || destination === path) throw new WordPressSchemaError("RivingtonRedirect");
+  return destination;
+}, ["rivington-redirect-v1"], sharedCache);
+
+export const getPage = cache(async (requestedPath: string, draftId?: number): Promise<SitePage | null> => {
+  const path = sitePath(requestedPath);
+  if (!path) return null;
+  const endpoint = wordpressGraphql();
+  if (!endpoint) {
+    if (draftId !== undefined) return null;
+    const page = fixture.pages.find((entry) => sitePath(entry.path) === path);
+    return page ? { ...page, path, databaseId: 0, portfolio: path === "/" ? portfolioSeed.projects : undefined } : null;
+  }
+
+  if (draftId === undefined) return readPublishedPage(endpoint.href, path);
+  const page = await readPage(endpoint.href, path, draftId);
+  return page?.databaseId === draftId ? page : null;
+});
+
+export async function getRoutes(): Promise<SiteRoute[]> {
+  const endpoint = wordpressGraphql();
+  if (endpoint) return readRoutes(endpoint.href);
+  return fixture.pages.flatMap(({ path }) => {
+    const normalized = sitePath(path);
+    return normalized ? [{ path: normalized }] : [];
+  });
+}
+
+export async function getRedirect(requestedPath: string): Promise<string | null> {
+  const path = sitePath(requestedPath);
+  const endpoint = wordpressGraphql();
+  return path && endpoint ? readRedirect(endpoint.href, path) : null;
+}

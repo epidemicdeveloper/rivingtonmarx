@@ -1,0 +1,331 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
+import { once } from "node:events";
+import { existsSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { test } from "node:test";
+import { setTimeout } from "node:timers/promises";
+
+const host = "127.0.0.1";
+const buildAvailable = existsSync(".next/BUILD_ID");
+
+async function listen(server) {
+  server.listen(0, host);
+  await once(server, "listening");
+  return server.address().port;
+}
+
+function signature(secret, message) {
+  return createHmac("sha256", secret).update(message).digest("hex");
+}
+
+function presentationData(html) {
+  const json = html.match(/<script id="presentation-data" type="application\/json">([^<]*)<\/script>/)?.[1];
+  assert.ok(json, "Home page exposes the prototype presentation data");
+  return JSON.parse(json);
+}
+
+function fixtureServer(state) {
+  return createServer(async (request, response) => {
+    const send = (data, status = 200) => response.writeHead(status, {
+      "content-type": "application/json",
+    }).end(JSON.stringify(data));
+
+    if (request.url === "/graphql" && request.method === "POST") {
+      if (state.graphqlDown) {
+        send({ error: "Fixture outage" }, 503);
+        return;
+      }
+      let body = "";
+      for await (const chunk of request) body += chunk;
+      const { operationName, query, variables } = JSON.parse(body);
+      if (operationName === "RivingtonPage") {
+        if (variables.path === "/" && state.home) {
+          const requestsPortfolio = /\bportfolio\s*\{/.test(query);
+          if (state.oldPortfolioSchema && requestsPortfolio) {
+            send({
+              errors: [{ message: 'Cannot query field "portfolio" on type "RivingtonPage".' }],
+            });
+            return;
+          }
+          const { portfolio, ...home } = state.home;
+          const draft = variables.draftId === home.databaseId &&
+            request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
+          const page = variables.draftId && !draft ? null : requestsPortfolio
+            ? { ...home, portfolio: draft ? state.previewPortfolio : portfolio }
+            : home;
+          send({ data: { rivingtonPage: page } });
+          return;
+        }
+        const draft = variables.draftId === 321 &&
+          request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
+        const authorized = draft || (!variables.draftId && state.published);
+        const page = variables.path === state.path && authorized ? {
+          databaseId: 321,
+          sourceKey: "standard",
+          path: state.path,
+          title: state.title,
+          description: "Staging fixture description",
+          fields: [
+            { key: "heading", value: draft ? "Private draft heading" : state.content },
+            { key: "body", value: "<p><strong>Staging body</strong></p>" },
+          ],
+        } : null;
+        send({ data: { rivingtonPage: page } });
+      } else if (operationName === "RivingtonRoutes") {
+        const nodes = state.published ? [{ path: state.path, modifiedAt: "2026-12-01T00:00:00Z" }] : [];
+        send({ data: { rivingtonRoutes: { nodes, pageInfo: { hasNextPage: false, endCursor: null } } } });
+      } else if (operationName === "RivingtonRedirect") {
+        const redirect = variables.path === state.previousPath && state.published ? state.path : null;
+        send({ data: { rivingtonRedirect: redirect } });
+      } else {
+        send({ errors: [{ message: "Unknown fixture operation" }] });
+      }
+      return;
+    }
+
+    if (request.url?.startsWith("/wp-json/wp/v2/pages/321?")) {
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        url: state.backend + "/backend-slug/",
+        name: "</script><script>notExecutable()</script>",
+      };
+      send({
+        link: state.backend + "/backend-slug/",
+        aioseo_head_json: {
+          title: state.title,
+          canonical_url: state.backend + "/backend-slug/",
+          "og:title": "AIOSEO social title",
+          robots: state.robots,
+          schema,
+        },
+        aioseo_head: `<title>${state.title}</title>
+          <link rel="canonical" href="${state.backend}/backend-slug/">
+          <meta name="description" content="AIOSEO fixture summary">
+          <meta property="og:title" content="Older HTML representation">
+          <meta name="robots" content="${state.robots}">
+          <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`,
+      });
+      return;
+    }
+
+    send({}, 404);
+  });
+}
+
+test("production-mode WordPress content, Portfolio, metadata, preview and cache invalidation", {
+  skip: !buildAvailable && "Run npm run build first.",
+  timeout: 45_000,
+}, async (context) => {
+  const key = randomBytes(32).toString("hex");
+  const previewKey = randomBytes(32).toString("hex");
+  const state = {
+    path: `/wordpress-fixture-${randomUUID()}`,
+    previousPath: null,
+    content: "Published before webhook",
+    title: "SEO before webhook",
+    robots: "index, follow",
+    published: true,
+    credentials: `fixture:${randomBytes(12).toString("hex")}`,
+  };
+
+  const wordpress = fixtureServer(state);
+  const port = await listen(wordpress);
+  state.backend = `http://${host}:${port}`;
+  context.after(() => wordpress.close());
+
+  const portProbe = createServer();
+  const frontendPort = await listen(portProbe);
+  await new Promise((resolve) => portProbe.close(resolve));
+  const origin = `http://${host}:${frontendPort}`;
+  const [username, password] = state.credentials.split(":");
+  const next = spawn(process.execPath, [
+    "node_modules/next/dist/bin/next", "start", "-H", host, "-p", String(frontendPort),
+  ], {
+    env: {
+      ...process.env,
+      SITE_CONTENT_MODE: "wordpress",
+      SITE_ORIGIN: origin,
+      SITE_INDEXABLE: "true",
+      WORDPRESS_GRAPHQL_URL: state.backend + "/graphql",
+      WORDPRESS_REST_URL: state.backend + "/wp-json/",
+      WORDPRESS_WEBHOOK_SECRET: key,
+      WORDPRESS_PREVIEW_SECRET: previewKey,
+      WORDPRESS_APP_USERNAME: username,
+      WORDPRESS_APP_PASSWORD: password,
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+  let output = "";
+  next.stdout.on("data", (chunk) => { output += chunk; });
+  next.stderr.on("data", (chunk) => { output += chunk; });
+  context.after(() => { if (next.exitCode === null) next.kill(); });
+
+  const frontend = (path, options) => fetch(origin + path, { redirect: "manual", ...options });
+  let ready = false;
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    ready = await frontend("/robots.txt").then((result) => result.ok, () => false);
+    if (ready || next.exitCode !== null) break;
+    await setTimeout(200);
+  }
+  assert.ok(ready, output);
+
+  const initial = await frontend(state.path);
+  assert.equal(initial.status, 200);
+  const initialHtml = await initial.text();
+  assert.match(initialHtml, /Published before webhook/);
+  assert.match(initialHtml, /<title>SEO before webhook<\/title>/);
+  assert.ok(initialHtml.includes(origin + state.path));
+  assert.match(initialHtml, /AIOSEO social title/);
+  assert.match(initialHtml, /application\/ld\+json/);
+  assert.doesNotMatch(initialHtml, /<script>notExecutable\(\)<\/script>/);
+  assert.ok((await (await frontend("/sitemap.xml")).text()).includes(origin + state.path));
+
+  state.content = "Published after webhook";
+  state.title = "SEO after webhook";
+  assert.match(await (await frontend(state.path)).text(), /Published before webhook/);
+
+  async function postWebhook(body, signedWith = key, secondsAgo = 0) {
+    const timestamp = String(Math.floor(Date.now() / 1000) - secondsAgo);
+    return frontend("/api/revalidate", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-rivington-timestamp": timestamp,
+        "x-rivington-signature": signature(signedWith, `${timestamp}.${body}`),
+      },
+      body,
+    });
+  }
+  const event = JSON.stringify({ id: randomUUID(), type: "page.updated", paths: [state.path] });
+  assert.equal((await postWebhook(event, "wrong")).status, 401);
+  assert.equal((await postWebhook(event, key, 301)).status, 401);
+  assert.equal((await postWebhook("not json")).status, 400);
+  assert.equal((await postWebhook("x".repeat(8193))).status, 413);
+  const publicationCheck = performance.now();
+  assert.deepEqual(await (await postWebhook(event)).json(), { status: "revalidated" });
+  assert.deepEqual(await (await postWebhook(event)).json(), { status: "duplicate" });
+  const updated = await (await frontend(state.path)).text();
+  assert.match(updated, /Published after webhook/);
+  assert.match(updated, /<title>SEO after webhook<\/title>/);
+  context.diagnostic(`Local webhook and first observed content plus SEO refresh: ${Math.round(performance.now() - publicationCheck)} ms`);
+
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const query = new URLSearchParams({ id: "321", ts: timestamp, path: state.path });
+  assert.equal((await frontend("/api/preview?" + query)).status, 401);
+  query.set("sig", signature(previewKey, `${timestamp}.321.${state.path}`));
+  const preview = await frontend("/api/preview?" + query);
+  assert.equal(preview.status, 303, await preview.text());
+  assert.equal(preview.headers.get("location"), state.path);
+  assert.equal(preview.headers.get("referrer-policy"), "no-referrer");
+  const cookie = preview.headers.getSetCookie().map((value) => value.split(";")[0]).join("; ");
+  assert.match(cookie, /rivington_preview=/);
+  const previewHtml = await (await frontend(state.path, { headers: { cookie } })).text();
+  assert.match(previewHtml, /Private draft heading/);
+  assert.match(previewHtml, /noindex/);
+  assert.doesNotMatch(await (await frontend(state.path)).text(), /Private draft heading/);
+  assert.equal((await frontend("/api/exit-preview", {
+    method: "POST", headers: { cookie, origin: "https://unrelated.example" },
+  })).status, 403);
+  const exit = await frontend("/api/exit-preview", { method: "POST", headers: { cookie, origin } });
+  assert.equal(exit.status, 303);
+  assert.match(exit.headers.getSetCookie().join("; "), /rivington_preview=;/);
+
+  state.robots = "noindex, nofollow";
+  await postWebhook(JSON.stringify({ id: randomUUID(), type: "seo.updated" }));
+  assert.match(await (await frontend(state.path)).text(), /noindex/);
+  assert.ok(!(await (await frontend("/sitemap.xml")).text()).includes(origin + state.path));
+
+  state.previousPath = state.path;
+  state.path += "-moved";
+  await postWebhook(JSON.stringify({ id: randomUUID(), type: "page.updated", paths: [state.previousPath, state.path] }));
+  const moved = await frontend(state.previousPath);
+  assert.equal(moved.status, 308);
+  assert.equal(moved.headers.get("location"), state.path);
+
+  state.published = false;
+  await postWebhook(JSON.stringify({ id: randomUUID(), type: "page.deleted", paths: [state.path] }));
+  assert.equal((await frontend(state.path)).status, 404);
+
+  const { projects } = JSON.parse(readFileSync("wordpress/portfolio-seed.json", "utf8"));
+  const { pages } = JSON.parse(readFileSync("wordpress/content-seed.json", "utf8"));
+  const home = pages.find((page) => page.sourceKey === "index");
+  const [firstProject, ...otherProjects] = projects;
+  const lastProject = otherProjects.at(-1);
+  const editedShortTitle = "Edited Portfolio heading";
+  const editedImage = "/assets/portfolio-fixture.jpg";
+  const editedAlt = "WordPress portfolio gallery alternative text";
+  const edited = {
+    slug: firstProject.slug,
+    fields: firstProject.fields.map((field) => {
+      if (field.key === firstProject.work.short.$field) return { ...field, value: editedShortTitle };
+      if (field.key === firstProject.story.gallery[0][0].$field) return { ...field, value: editedImage, alt: editedAlt };
+      return field;
+    }),
+  };
+  state.home = {
+    databaseId: 198,
+    sourceKey: "index",
+    path: "/",
+    title: home.title,
+    description: home.description,
+    fields: home.fields,
+    portfolio: [{ slug: lastProject.slug, fields: lastProject.fields }, edited],
+  };
+  const loadHome = async () => {
+    const event = JSON.stringify({ id: randomUUID(), type: "page.updated", paths: ["/"] });
+    assert.equal((await postWebhook(event)).status, 200);
+    const response = await frontend("/");
+    assert.equal(response.status, 200, "Portfolio data renders through the home route");
+    return presentationData(await response.text());
+  };
+  const portfolioData = await loadHome();
+  assert.equal(portfolioData.groups.work.entries.length, 2);
+  assert.equal(portfolioData.projectStories.length, 2);
+  assert.equal(portfolioData.indexPreviews.length, 2);
+  assert.equal(portfolioData.groups.work.entries[0].short, lastProject.title);
+  assert.equal(portfolioData.groups.work.entries[1].short, editedShortTitle);
+  assert.deepEqual(portfolioData.projectStories[1].gallery[0], [editedImage, editedAlt]);
+  assert.equal(portfolioData.projectStories[0].gallery.length, lastProject.story.gallery.length);
+  assert.equal(portfolioData.projectStories[0].chapters.length, lastProject.story.chapters.length);
+
+  state.home.portfolio = [];
+  const emptyPortfolio = await loadHome();
+  assert.deepEqual(emptyPortfolio.groups.work.entries, []);
+  assert.deepEqual(emptyPortfolio.projectStories, []);
+  assert.deepEqual(emptyPortfolio.indexPreviews, []);
+
+  state.previewPortfolio = [edited];
+  const homeTimestamp = String(Math.floor(Date.now() / 1000));
+  const homePreviewQuery = new URLSearchParams({
+    id: String(state.home.databaseId),
+    ts: homeTimestamp,
+    path: "/",
+    sig: signature(previewKey, `${homeTimestamp}.${state.home.databaseId}./`),
+  });
+  const homePreview = await frontend("/api/preview?" + homePreviewQuery);
+  assert.equal(homePreview.status, 303, await homePreview.text());
+  const homeCookie = homePreview.headers.getSetCookie().map((value) => value.split(";")[0]).join("; ");
+  const privateHome = presentationData(await (await frontend("/", { headers: { cookie: homeCookie } })).text());
+  assert.deepEqual(privateHome.groups.work.entries.map((entry) => entry.short), [editedShortTitle]);
+  assert.deepEqual(presentationData(await (await frontend("/")).text()), emptyPortfolio);
+
+  state.home.portfolio = null;
+  const unmigratedPortfolio = await loadHome();
+  assert.equal(unmigratedPortfolio.groups.work.entries.length, 10);
+  assert.equal(unmigratedPortfolio.groups.work.entries[0].short, firstProject.title);
+
+  state.home.portfolio = projects.map(({ slug, fields }) => ({ slug, fields }));
+  assert.deepEqual(await loadHome(), unmigratedPortfolio, "The unchanged migrated Portfolio preserves all prototype presentation data");
+
+  state.oldPortfolioSchema = true;
+  assert.deepEqual(await loadHome(), unmigratedPortfolio);
+
+  state.graphqlDown = true;
+  const outage = await frontend(state.path + "-uncached");
+  assert.equal(outage.status, 500);
+  assert.doesNotMatch(await outage.text(), /Fixture outage|fixture:\w+/);
+});

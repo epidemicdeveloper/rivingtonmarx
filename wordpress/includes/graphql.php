@@ -1,0 +1,291 @@
+<?php
+
+namespace Rivington\Headless;
+
+add_action('graphql_register_types', __NAMESPACE__ . '\\register_graphql_types');
+add_filter('application_password_is_api_request', static function (bool $is_api): bool {
+    return $is_api || (function_exists('is_graphql_http_request') && is_graphql_http_request());
+});
+
+function register_graphql_types(): void {
+    register_graphql_object_type('RivingtonField', [
+        'fields' => [
+            'key' => ['type' => ['non_null' => 'String']],
+            'value' => ['type' => ['non_null' => 'String']],
+            'alt' => ['type' => 'String'],
+            'width' => ['type' => 'Int'],
+            'height' => ['type' => 'Int'],
+        ],
+    ]);
+    register_graphql_object_type('RivingtonPortfolioProject', [
+        'fields' => [
+            'slug' => ['type' => ['non_null' => 'String']],
+            'fields' => ['type' => ['non_null' => ['list_of' => ['non_null' => 'RivingtonField']]]],
+        ],
+    ]);
+    register_graphql_object_type('RivingtonPage', [
+        'fields' => [
+            'databaseId' => ['type' => ['non_null' => 'Int']],
+            'sourceKey' => ['type' => ['non_null' => 'String']],
+            'path' => ['type' => ['non_null' => 'String']],
+            'title' => ['type' => ['non_null' => 'String']],
+            'description' => ['type' => ['non_null' => 'String']],
+            'fields' => ['type' => ['non_null' => ['list_of' => ['non_null' => 'RivingtonField']]]],
+            'portfolio' => [
+                'type' => ['list_of' => ['non_null' => 'RivingtonPortfolioProject']],
+                'description' => 'The ordered Portfolio projects for the homepage after migration.',
+                'resolve' => static fn (array $page): ?array => $page['sourceKey'] === 'index'
+                    ? graphql_portfolio($page['isPreview'])
+                    : null,
+            ],
+        ],
+    ]);
+    register_graphql_object_type('RivingtonRoute', [
+        'fields' => [
+            'path' => ['type' => ['non_null' => 'String']],
+            'modifiedAt' => ['type' => 'String'],
+        ],
+    ]);
+    register_graphql_object_type('RivingtonRoutePageInfo', [
+        'fields' => [
+            'endCursor' => ['type' => 'String'],
+            'hasNextPage' => ['type' => ['non_null' => 'Boolean']],
+        ],
+    ]);
+    register_graphql_object_type('RivingtonRouteConnection', [
+        'fields' => [
+            'nodes' => ['type' => ['non_null' => ['list_of' => ['non_null' => 'RivingtonRoute']]]],
+            'pageInfo' => ['type' => ['non_null' => 'RivingtonRoutePageInfo']],
+        ],
+    ]);
+
+    register_graphql_field('RootQuery', 'rivingtonPage', [
+        'type' => 'RivingtonPage',
+        'description' => 'A public headless page or a saved preview for an authenticated editor.',
+        'args' => [
+            'path' => ['type' => ['non_null' => 'String']],
+            'draftId' => ['type' => 'Int'],
+        ],
+        'resolve' => static function ($root, array $args): ?array {
+            $path = $args['path'];
+            if (!valid_path($path)) {
+                return null;
+            }
+            if (isset($args['draftId'])) {
+                $id = $args['draftId'];
+                if ($id < 1 || !is_user_logged_in() || !current_user_can('edit_post', $id)) {
+                    return null;
+                }
+                $post = get_post($id);
+                if (!$post instanceof \WP_Post || !in_array($post->post_status, ['draft', 'pending', 'private', 'publish', 'future'], true)) {
+                    return null;
+                }
+                if (page_path($post) !== $path) {
+                    return null;
+                }
+            } else {
+                $post = published_page_at_path($path);
+            }
+            return $post ? graphql_page($post, $path, isset($args['draftId'])) : null;
+        },
+    ]);
+    register_graphql_field('RootQuery', 'rivingtonRoutes', [
+        'type' => 'RivingtonRouteConnection',
+        'description' => 'A cursor-paginated list of public headless routes.',
+        'args' => [
+            'first' => ['type' => ['non_null' => 'Int']],
+            'after' => ['type' => 'String'],
+        ],
+        'resolve' => static function ($root, array $args): array {
+            return graphql_routes($args['first'], $args['after'] ?? null);
+        },
+    ]);
+    register_graphql_field('RootQuery', 'rivingtonRedirect', [
+        'type' => 'String',
+        'description' => 'The current public route following a previous published slug.',
+        'args' => ['path' => ['type' => ['non_null' => 'String']]],
+        'resolve' => static function ($root, array $args): ?string {
+            return redirect_destination($args['path']);
+        },
+    ]);
+}
+
+function published_pages(array $args): array {
+    $query = new \WP_Query($args + [
+        'post_type' => 'page',
+        'post_status' => 'publish',
+        'has_password' => false,
+        'posts_per_page' => -1,
+        'ignore_sticky_posts' => true,
+        'no_found_rows' => true,
+        'update_post_term_cache' => false,
+        'meta_query' => [['key' => SOURCE_META, 'compare' => 'EXISTS']],
+    ]);
+
+    return $query->posts;
+}
+
+function published_page_at_path(string $path): ?\WP_Post {
+    if ($path === '/') {
+        $home_key = null;
+        foreach (content_definitions() as $key => $definition) {
+            if ($definition['path'] === '/') {
+                $home_key = $key;
+                break;
+            }
+        }
+        if ($home_key === null) {
+            return null;
+        }
+        $args = ['meta_query' => [['key' => SOURCE_META, 'value' => $home_key]]];
+    } else {
+        $args = ['name' => basename($path)];
+    }
+
+    foreach (published_pages($args) as $post) {
+        if (page_path($post) === $path) {
+            return $post;
+        }
+    }
+    foreach (content_definitions() as $source => $definition) {
+        if ($definition['path'] !== $path || $path === '/') {
+            continue;
+        }
+        foreach (published_pages(['meta_query' => [['key' => SOURCE_META, 'value' => $source]]]) as $post) {
+            if (page_path($post) === $path) {
+                return $post;
+            }
+        }
+        break;
+    }
+    return null;
+}
+
+function graphql_page(\WP_Post $post, string $path, bool $preview = false): array {
+    $source = source_key($post->ID);
+    $definition = content_definitions()[$source] ?? null;
+    if ($source !== 'standard' && !function_exists('get_field')) {
+        throw new \GraphQL\Error\UserError('The page content provider is temporarily unavailable.');
+    }
+    if ($source === 'standard') {
+        $fields = [
+            ['key' => 'heading', 'value' => wp_strip_all_tags($post->post_title)],
+            ['key' => 'body', 'value' => rich_markup(wpautop($post->post_content))],
+        ];
+    } else {
+        $fields = array_map(static function (array $slot) use ($post, $source): array {
+            return graphql_field($post->ID, $source, $slot);
+        }, $definition['fields']);
+    }
+
+    return [
+        'databaseId' => $post->ID,
+        'sourceKey' => $source,
+        'isPreview' => $preview,
+        'path' => $path,
+        'title' => wp_strip_all_tags($post->post_title),
+        'description' => wp_strip_all_tags($post->post_excerpt ?: ($definition['description'] ?? '')),
+        'fields' => $fields,
+    ];
+}
+
+function graphql_field(int $post_id, string $source, array $slot): array {
+    $key = $slot['key'];
+    $raw = get_field(field_key($source, $key), $post_id, false);
+    if ($slot['type'] === 'image') {
+        return graphql_image($post_id, $source, $slot, absint($raw));
+    }
+
+    $value = is_scalar($raw) ? (string) $raw : '';
+    $normalized = match ($slot['type']) {
+        'inline' => inline_markup($value),
+        'wysiwyg' => rich_markup($value),
+        'textarea' => sanitize_textarea_field($value),
+        'url' => safe_href($value),
+        default => sanitize_text_field($value),
+    };
+
+    return ['key' => $key, 'value' => $normalized];
+}
+
+function graphql_image(int $post_id, string $source, array $slot, int $attachment): array {
+    $key = $slot['key'];
+    $image = $attachment === 0 ? false : wp_get_attachment_image_src($attachment, 'full');
+    if ($image === false) {
+        return ['key' => $key, 'value' => '', 'alt' => ''];
+    }
+
+    $alt = (string) get_field(field_key($source, '#alt:' . $key), $post_id, false);
+    if ($alt === '') {
+        $decorative_default = array_key_exists('alt', $slot) && $slot['alt'] === '' && get_post_meta($attachment, ASSET_PATH_META, true) === $slot['value'];
+        $alt = $decorative_default ? '' : (string) get_post_meta($attachment, '_wp_attachment_image_alt', true);
+    }
+
+    return [
+        'key' => $key,
+        'value' => esc_url_raw($image[0], ['http', 'https']),
+        'alt' => sanitize_text_field($alt),
+        'width' => (int) $image[1],
+        'height' => (int) $image[2],
+    ];
+}
+
+function graphql_routes(int $first, ?string $after): array {
+    if ($first < 1 || $first > 100) {
+        throw new \GraphQL\Error\UserError('Request between 1 and 100 routes.');
+    }
+    $cursor = $after === null ? '0' : base64_decode($after, true);
+    if ($cursor === false || strlen($cursor) > 19 || !ctype_digit($cursor)) {
+        throw new \GraphQL\Error\UserError('Invalid route cursor.');
+    }
+
+    $where_filter = static function (string $where, \WP_Query $query) use ($cursor): string {
+        global $wpdb;
+        if ($query->get('rivington_route_cursor')) {
+            $where .= $wpdb->prepare(" AND {$wpdb->posts}.ID > %d", (int) $cursor);
+        }
+        return $where;
+    };
+
+    add_filter('posts_where', $where_filter, 10, 2);
+    try {
+        $posts = published_pages([
+            'rivington_route_cursor' => true,
+            'posts_per_page' => $first + 1,
+            'orderby' => 'ID',
+            'order' => 'ASC',
+        ]);
+    } finally {
+        remove_filter('posts_where', $where_filter, 10);
+    }
+
+    $nodes = [];
+    $end_cursor = null;
+    foreach (array_slice($posts, 0, $first) as $post) {
+        $end_cursor = base64_encode((string) $post->ID);
+        $path = page_path($post);
+        if ($path !== null) {
+            $nodes[] = ['path' => $path, 'modifiedAt' => get_post_modified_time(DATE_ATOM, true, $post) ?: null];
+        }
+    }
+
+    return ['nodes' => $nodes, 'pageInfo' => ['hasNextPage' => count($posts) > $first, 'endCursor' => $end_cursor]];
+}
+
+function redirect_destination(string $path): ?string {
+    if (!valid_path($path) || $path === '/' || published_page_at_path($path)) {
+        return null;
+    }
+    $posts = published_pages([
+        'orderby' => 'modified',
+        'order' => 'DESC',
+        'meta_query' => [['key' => PREVIOUS_PATH_META, 'value' => $path]],
+    ]);
+    foreach ($posts as $post) {
+        $new_path = page_path($post);
+        if ($new_path !== null && $new_path !== $path) {
+            return $new_path;
+        }
+    }
+    return null;
+}
