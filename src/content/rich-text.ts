@@ -8,7 +8,7 @@ const blockTags = new Set([...inlineTags, 'p', 'ul', 'ol', 'li', 'blockquote', '
 const structuralClasses = new Set([
   'service-scope', 'detail-list', 'detail-callout', 'detail-quote', 'detail-icon-list',
   'detail-offerings', 'detail-steps', 'detail-differences', 'detail-step-number',
-  'detail-review', 'detail-review-stars', 'detail-review-caption',
+  'about-first-name', 'detail-review', 'detail-review-stars', 'detail-review-caption',
 ]);
 const discardedTags = new Set(['script', 'style', 'iframe', 'template', 'svg', 'math', 'object', 'embed', 'input', 'form']);
 const legacyPaths = new Map([

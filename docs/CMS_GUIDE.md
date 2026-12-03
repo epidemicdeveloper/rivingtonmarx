@@ -25,4 +25,8 @@ Every page with the full site header reads the same menu. The Quote form keeps i
 
 The dedicated routes are `/about`, `/about/troy-rivington`, `/about/chandra-marx`, `/about/annie-martin`, and `/about/eric-knuth`. The app’s canonical URLs omit a trailing slash. The original homepage About links still open the same slides.
 
-After the matching frontend and plugin are deployed, go to **Tools → About Pages**, check for existing records or conflicts, and choose **Prepare About drafts**. Review and publish the About parent before the profile pages when approved. The About pages own the URLs and SEO. Edit the visible team copy and portrait images in the **About** fields on **Home**. To list a profile in the menu, add its published Page to **Website Navigation** under About.
+After installing the matching plugin and frontend on staging, open **Tools > About Pages**. Use **Prepare About drafts** if any pages are missing, then **Move About text** to copy the current Home fields into the five Pages. This preserves existing page statuses and does not publish drafts. The migration leaves Home's saved values available for rollback.
+
+Go to **Pages > About** or open one of its four profile Pages. Edit the heading, subtitle, and body paragraphs in the **frontend content** ACF panel for that Page. The same saved text drives the dedicated Page and Home's About slides. Photos and photo alt text are still in the corresponding About slide tabs on **Home**. Review saved draft changes using the frontend preview action when enabled.
+
+To change a profile URL, edit the Page's slug in WordPress and keep it under its existing parent. The frontend uses the published Page path when you change slides. WordPress Page items in Website Navigation also follow the slug. Publish the parent before the children when ready.

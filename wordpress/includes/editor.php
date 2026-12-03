@@ -29,7 +29,16 @@ function register_fields(): void {
                 $slots = array_filter($slots, static fn (array $slot): bool => !isset($owned[$slot['key']]));
             }
         }
+        if ($source === 'index' && about_content_migrated()) {
+            $moved = about_home_text_keys();
+            $slots = array_filter($slots, static fn (array $slot): bool => !isset($moved[$slot['key']]));
+        }
         register_content_group($source, $definition['title'], $slots, $source);
+    }
+    if (about_content_migrated()) {
+        foreach (array_merge(['About'], array_values(about_profiles())) as $slide => $title) {
+            register_content_group('index', $title, about_text_slots($slide), 'about-slide-' . $slide);
+        }
     }
     foreach (portfolio_definitions() as $slug => $definition) {
         $source = portfolio_source_key($slug);
@@ -134,6 +143,11 @@ function editor_submission_is_complete(int $id): bool {
     $slug = portfolio_slug($id);
     $source = $slug === '' ? source_key($id) : portfolio_source_key($slug);
     $definition = $slug === '' ? (content_definitions()[$source] ?? null) : (portfolio_definitions()[$slug] ?? null);
+    $slide = about_content_migrated() ? about_slide_index($id) : null;
+    if ($slide !== null) {
+        $source = 'index';
+        $definition = ['fields' => about_text_slots($slide)];
+    }
     if (!is_array($fields) || $definition === null || ($_POST['_acf_screen'] ?? '') !== 'post') {
         return true;
     }
@@ -141,6 +155,9 @@ function editor_submission_is_complete(int $id): bool {
     $legacy_fields = navigation_legacy_fields($source);
     if ($source === 'index' && portfolio_migrated()) {
         $legacy_fields += portfolio_home_field_keys();
+    }
+    if ($slide === null && $source === 'index' && about_content_migrated()) {
+        $legacy_fields += about_home_text_keys();
     }
     foreach ($definition['fields'] as $slot) {
         if (isset($legacy_fields[$slot['key']])) {
@@ -181,7 +198,9 @@ function register_page_controls(\WP_Post $post): void {
 
 function render_page_controls(\WP_Post $post): void {
     $source = source_key($post->ID);
-    if ($source === '' || $source === 'standard') {
+    if (about_content_migrated() && about_slide_index($post->ID) !== null) {
+        echo '<p>Edit the shared About slide text in the frontend content panel. Edit the page slug in the WordPress page settings.</p>';
+    } elseif ($source === '' || $source === 'standard') {
         wp_nonce_field('rivington_page_' . $post->ID, 'rivington_page_nonce');
         echo '<p><label><input type="checkbox" name="rivington_standard_page" value="1" ' . checked($source, 'standard', false) . '> Include this page on the frontend</label></p>';
         echo '<p>Build standard pages with the WordPress editor. For a child page, choose its parent and include both pages on the frontend. Use heading levels 2 to 6 in the body.</p>';

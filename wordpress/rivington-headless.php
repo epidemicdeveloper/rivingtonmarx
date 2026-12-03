@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Rivington Marx Headless
  * Description: Studio page fields, WPGraphQL queries, editor previews and publish webhooks for the Rivington Marx frontend.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Text Domain: rivington-headless
@@ -45,6 +45,16 @@ if (defined('WP_CLI') && WP_CLI) {
             return;
         }
         \WP_CLI::success(sprintf($dry_run ? '%d About drafts would be created.' : 'Prepared %d About drafts.', $count));
+    }, ['synopsis' => '[--dry-run]']);
+    \WP_CLI::add_command('rivington move-about-content', static function (array $args, array $options): void {
+        $dry_run = isset($options['dry-run']);
+        try {
+            $count = migrate_about_content($dry_run);
+        } catch (\RuntimeException $error) {
+            \WP_CLI::error($error->getMessage());
+            return;
+        }
+        \WP_CLI::success(sprintf($dry_run ? '%d About pages would receive text.' : 'Moved About text to %d pages.', $count));
     }, ['synopsis' => '[--dry-run]']);
     \WP_CLI::add_command('rivington create-navigation', static function (): void {
         try {

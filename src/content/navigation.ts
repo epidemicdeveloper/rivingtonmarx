@@ -1,5 +1,4 @@
 import { escapeMarkup, safeLink } from './rich-text';
-import { aboutSlide } from './about';
 
 export type NavigationLink = { label: string; href: string };
 export type NavigationItem = NavigationLink & { role?: string | null; children?: NavigationLink[] };
@@ -30,13 +29,18 @@ function runsHomeSection(role: string | null | undefined, href: string) {
   return !!role && href === `/#${role}`;
 }
 
-export function renderNavigation(items: NavigationItem[], path: string, variant: 'stage' | 'home-menu' | 'home-action' | 'standard') {
+export type NavigationContext = { aboutPath?: string | null; aboutActive?: boolean };
+
+export function renderNavigation(items: NavigationItem[], path: string, variant: 'stage' | 'home-menu' | 'home-action' | 'standard',
+  { aboutPath, aboutActive }: NavigationContext = {}) {
   const home = path === '/' && variant !== 'standard';
   const links = items.flatMap(item => {
     const safe = cleanLink(item);
     return safe ? [{ ...item, ...safe, children: (item.children ?? []).flatMap(child => cleanLink(child) ?? []) }] : [];
   });
   const primary = links.filter(item => item.role !== 'portfolio' && item.role !== 'quote');
+  const aboutHref = (item: NavigationItem) =>
+    item.role === 'about' && aboutPath && ['/#about', '/about'].includes(item.href) ? aboutPath : item.href;
   if (variant === 'home-action') {
     const item = links.find(item => item.role === 'portfolio');
     if (!item) return '';
@@ -51,14 +55,14 @@ export function renderNavigation(items: NavigationItem[], path: string, variant:
       if (role && (homeSections.has(role) || role === 'services') && runsHomeSection(role, item.href)) {
         return `<button type="button" data-destination="${role}">${prefix}${item.label}</button>`;
       }
-      return anchor({ ...item, href: homeAnchor(item.href, home) }, path, '', prefix);
+      return anchor({ ...item, href: homeAnchor(aboutHref(item), home) }, path, '', prefix);
     }).join('')}</nav>`;
   }
 
   const nav = primary.map(item => {
     const { role, children } = item;
-    const about = role === 'about' && aboutSlide(path) !== undefined && ['/#about', '/about'].includes(item.href);
-    const href = about ? '/about' : homeAnchor(item.href, home);
+    const about = role === 'about' && aboutActive;
+    const href = homeAnchor(aboutHref(item), home);
     if (role === 'services' || children.length) {
       const services = role === 'services';
       const active = about || children.some(child => currentLink(child.href, path));

@@ -2,11 +2,11 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getNavigation, getPage, getRedirect } from '@/lib/wordpress/content';
+import { getAboutSlides, getNavigation, getPage, getRedirect } from '@/lib/wordpress/content';
 import { getDraftId } from '@/lib/wordpress/preview';
 import { getPageMetadata, getPageSchema } from '@/lib/wordpress/seo';
 import { getPresentation } from '@/content/presentation';
-import { aboutAlias, aboutSlide } from '@/content/about';
+import { aboutAlias, aboutRoutes, aboutSlide } from '@/content/about';
 import { renderNavigation } from '@/content/navigation';
 import { richText } from '@/content/rich-text';
 import { quoteDelivery } from '@/lib/quote';
@@ -26,8 +26,14 @@ const legacy = new Map<string, string>([
 async function resolvePage(params: Props['params']) {
   const { segments = [] } = await params;
   const path = `/${segments.map(segment => encodeURIComponent(segment).replace(/%[\dA-F]{2}/g, value => value.toLowerCase())).join('/')}`;
-  const alias = legacy.get(path) ?? aboutAlias(segments);
+  const alias = legacy.get(path);
   if (alias) permanentRedirect(alias);
+  const aboutCanonical = aboutAlias(segments);
+  if (aboutCanonical) {
+    const slides = await getAboutSlides();
+    const target = slides === null ? aboutCanonical : slides.find(slide => slide.index === aboutSlide(aboutCanonical))?.path;
+    if (target && target !== path) permanentRedirect(target);
+  }
   const draftId = await getDraftId(path);
   const page = await getPage(path, draftId);
   if (!page) {
@@ -45,17 +51,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StudioPage({ params }: Props) {
   const { page, draft } = await resolvePage(params);
-  const requestedAboutSlide = aboutSlide(page.path);
-  const [schema, navigation, home] = await Promise.all([
+  const [schema, navigation, slides] = await Promise.all([
     getPageSchema(page, draft),
     page.sourceKey === 'quote' ? null : getNavigation(),
-    requestedAboutSlide === undefined ? null : getPage('/'),
+    page.sourceKey === 'quote' ? null : getAboutSlides(),
   ]);
+  const identity = /^about-([0-4])$/.exec(page.sourceKey);
+  const requestedAboutSlide = identity ? Number(identity[1]) : slides === null ? aboutSlide(page.path)
+    : slides.find(slide => slide.path === page.path)?.index;
+  const home = requestedAboutSlide === undefined ? null : await getPage('/');
   const aboutIndex = home ? requestedAboutSlide : undefined;
   const layout = home ?? page;
-  const menus = home ? navigation ?? navigationSeed.items : navigation;
-  const template = getPresentation(layout.sourceKey, layout.fields, layout.portfolio,
-    menus === null ? undefined : { items: menus, path: page.path }, home ? page.title : undefined);
+  const aboutPaths = slides === null ? [] : aboutRoutes.map((_, index) =>
+    slides.find(slide => slide.index === index)?.path ?? null);
+  const aboutFields = new Map((slides ?? []).flatMap(slide => slide.fields).map(field => [field.key, field]));
+  if (identity) {
+    for (const field of page.fields) aboutFields.set(field.key, field);
+  }
+  const fields = layout.sourceKey === 'index'
+    ? layout.fields.filter(field => !aboutFields.has(field.key)).concat([...aboutFields.values()])
+    : layout.fields;
+  const aboutHeading = aboutIndex === undefined ? undefined
+    : page.fields[0]?.value || page.title;
+  const menus = home || (layout.sourceKey === 'index' && slides !== null) ? navigation ?? navigationSeed.items : navigation;
+  const navigationContext = {
+    path: page.path,
+    aboutPath: slides !== null ? aboutPaths[0] : aboutIndex !== undefined ? aboutRoutes[0].path : null,
+    aboutActive: aboutIndex !== undefined,
+  };
+  const template = getPresentation(layout.sourceKey, fields, layout.portfolio,
+    menus === null ? undefined : { items: menus, ...navigationContext }, aboutHeading);
   const index = layout.sourceKey === 'index';
   const hasServiceHeader = services.includes(page.sourceKey) || page.sourceKey === 'press';
   const stylesheet = hasServiceHeader ? 'service-detail' : layout.sourceKey;
@@ -72,9 +97,9 @@ export default async function StudioPage({ params }: Props) {
       {page.sourceKey === 'press' && <link rel="stylesheet" href="/presentation/press.css" precedence="press" />}
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
       <link rel="stylesheet" href={`/presentation/${index ? 'mobile-home' : 'mobile-detail'}.css`} precedence="responsive" />
-      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
+      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-about-paths={index ? JSON.stringify(aboutPaths) : undefined} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
       {index && menus !== null && <noscript>
-        <div className="static-navigation" dangerouslySetInnerHTML={{ __html: renderNavigation(menus, page.path, 'standard') }} />
+        <div className="static-navigation" dangerouslySetInnerHTML={{ __html: renderNavigation(menus, page.path, 'standard', navigationContext) }} />
       </noscript>}
       {index && menus === null && <noscript><nav className="static-navigation" aria-label="Studio pages">
         {services.map(service => <a key={service} href={`/services/${service}`}>{service.replaceAll('-', ' ')}</a>)}
@@ -85,7 +110,7 @@ export default async function StudioPage({ params }: Props) {
       <Script src={`/presentation/${script}.js`} strategy="afterInteractive" />
     </> : <>
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
-      <header dangerouslySetInnerHTML={{ __html: renderNavigation(navigation ?? navigationSeed.items, page.path, 'standard') }} />
+      <header dangerouslySetInnerHTML={{ __html: renderNavigation(navigation ?? navigationSeed.items, page.path, 'standard', navigationContext) }} />
       <main className="standard-page">
         <a href="/">Rivington Marx Interiors</a>
         <h1>{page.fields.find(field => field.key === 'heading')?.value || page.title}</h1>

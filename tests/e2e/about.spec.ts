@@ -10,7 +10,10 @@ const aboutPages = [
 
 test('About and all four profiles open the corresponding prototype slides', async ({ page }) => {
   const activeHeading = page.locator('.copy-panel--about[aria-hidden="false"] .title');
-  const activePhoto = page.locator('.slide--about.is-active img').first();
+  await page.setViewportSize({ width: 1148, height: 901 });
+  const activeMedia = page.locator('.slide--about.is-active .slide__media');
+  const activePhotos = activeMedia.locator('img');
+  const activePhoto = activePhotos.first();
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
@@ -26,6 +29,9 @@ test('About and all four profiles open the corresponding prototype slides', asyn
     await expect(activePhoto).toHaveAttribute('src', `/assets/${photo}`);
     await expect(activePhoto).toHaveAttribute('alt', /\S/);
     await expect.poll(() => activePhoto.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const imageCount = slug ? 2 : 1;
+    await expect(activeMedia).toHaveCount(imageCount);
+    await expect(activePhotos).toHaveCount(imageCount);
   }
 
   await page.goto('/about/troy-rivington');
@@ -33,11 +39,29 @@ test('About and all four profiles open the corresponding prototype slides', asyn
     .toHaveAttribute('href', '/about');
   await page.getByRole('button', { name: 'Next slide', exact: true }).click();
   await expect(activeHeading).toHaveText('Chandra Marx');
+  await expect(page).toHaveURL(/\/about\/chandra-marx$/);
+  await expect(page.locator('h1')).toHaveText('Chandra Marx');
   await expect(activePhoto).toHaveAttribute('src', '/assets/study10-about-chandra-marx.jpg');
+  await expect(activePhotos.nth(1)).toHaveAttribute('src', '/assets/study10-parlors-power-06.jpg');
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/about\/troy-rivington$/);
+  await expect(activeHeading).toHaveText('Troy Rivington');
+  await page.goForward();
+  await expect(page).toHaveURL(/\/about\/chandra-marx$/);
+  await expect(activeHeading).toHaveText('Chandra Marx');
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/#about-3');
+  await page.goto('/#about-1');
+  await expect(activeHeading).toHaveText('Troy Rivington');
+  await expect(page).toHaveURL(/\/about\/troy-rivington$/);
+  await page.getByRole('button', { name: 'Next slide', exact: true }).click();
+  await expect(page).toHaveURL(/\/about\/chandra-marx$/);
+  await expect(activeHeading).toHaveText('Chandra Marx');
+  await expect(activeMedia).toHaveCount(2);
+  await page.goto('/?about-link-check=annie#about-3');
   await expect(activeHeading).toHaveText('Annie Martin');
+  await expect(activeMedia).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(errors).toEqual([]);
 });

@@ -113,3 +113,33 @@ The local Next.js build, lint, typecheck, and both Node integration tests passed
 
 Compared the five direct About routes with their legacy prototype About slide states in Chromium at 1440 and 390 CSS pixels. Seven of ten captures matched at the 20/255 comparison threshold. Remaining differences were confined to image rasterization or crops with the same page geometry: About intro mobile 1.0879%, Chandra desktop 0.5265%, and Chandra mobile 2.0999% of pixels.
 The final Chromium suite passed 9 of 9 tests, including the direct About routes, matching title and portrait, stage controls, legacy hash links, redirects, mobile layout, and unknown profile handling.
+
+## WP Engine About drafts and Vercel Preview rollout
+
+Rivington Headless 1.3.0 was installed on WP Engine. The About setup reported five missing drafts, then prepared the About parent and four child pages. The WordPress Pages list showed all five as drafts. Authenticated WPGraphQL returned the exact five nested or parent route paths plus the published Home ACF content.
+
+All five signed previews rendered using the authenticated WordPress response in a loopback-only local production build. Chromium verified the correct title, active WordPress photo, noindex and no horizontal overflow for each page at 1440 and 390 CSS pixels. Earlier prototype comparisons in this report establish layout parity. The hosted Vercel Preview returned 200 for Home and 404 for each anonymous About draft request.
+
+GitHub Preview commit f3cee5e981d1079743230d0789f7ea2076aeec90 built successfully on Vercel. No About pages were published and no production promotion or domain changes were made.
+
+## Troy profile portrait-only adjustment
+
+Chromium displayed both Troy's portrait and the Parlors & Power photograph in the supplied prototype at 1148 × 901. The requested update renders only the portrait on Troy's slide. The source prototype and existing WordPress fields remain available. At the same viewport, both the homepage About slide and the direct Troy URL rendered one decoded portrait; the adjacent Chandra profile retained two images. Production build, typecheck, lint, both integration tests, and all nine Chromium tests passed. No remote changes were made.
+
+## About single-image slides
+
+- Compared the supplied prototype with the requested layout. The overview has one image and the four prototype profiles each have a portrait alongside an interior photo. Next.js now renders only the primary image per About slide, with the existing focal position. WordPress field definitions and saved media were preserved.
+- Passed typecheck, lint, production build, both local integration tests, and all nine Chromium Playwright tests. The About test verified media count, primary image and image loading on all five routes at 1148 x 901, and checked legacy homepage links at 390 x 844.
+- Firefox and WebKit request-only checks passed. Their browser checks were blocked by missing Playwright executables. Verification used the local build.
+
+## About profile image restoration
+
+- Restored the prototype layout with a portrait and secondary interior image on each of the four profiles. The overview still uses one image.
+- The production build, typecheck, lint, both local integration tests, and all nine Chromium Playwright tests passed. The About checks covered all five routes, the Chandra secondary image, and legacy homepage links.
+
+## About Page copy and WordPress URLs
+
+- Passed typecheck, lint, production build, both integration tests, and all nine Chromium tests.
+- A mocked WordPress integration verified that Page text renders identically in Home and the dedicated profile, a published slug change reaches the site after revalidation, and the old slug redirects.
+- Compared the five local slides to the supplied prototype at 1148 x 901 in Chromium. Heading text and font size, image files and counts, image panel bounds, and crop positioning matched. Browser tests also checked Back and Forward and the mobile homepage link.
+- PHP runtime and live WordPress migration were not exercised. This change was not deployed.

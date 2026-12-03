@@ -8,7 +8,9 @@
         return decoder.value;
       };
       const hasWork = groups.work.entries.length > 0;
-      const aboutSlide = Number(document.querySelector('.presentation')?.dataset.aboutSlide ?? -1);
+      const presentation = document.querySelector('.presentation');
+      const aboutSlide = Number(presentation?.dataset.aboutSlide ?? -1);
+      const aboutPaths = JSON.parse(presentation?.dataset.aboutPaths ?? '[]');
       const directAbout = Number.isInteger(aboutSlide) && aboutSlide >= 0 && aboutSlide < groups.about.entries.length;
       let activeGroup = directAbout ? 'about' : hasWork ? 'work' : 'intro';
       let activeIndex = directAbout ? aboutSlide : 0;
@@ -42,6 +44,8 @@
       const prev = document.querySelector('.arrow--prev');
       const next = document.querySelector('.arrow--next');
       const navButtons = [...document.querySelectorAll('.nav-button[data-group]')];
+      const aboutNavLink = aboutPaths[0] && [...document.querySelectorAll('.stage-nav .nav-button[href]')]
+        .find(link => link.getAttribute('href') === aboutPaths[0]);
       const indexOverlay = document.querySelector('.index-overlay');
       indexOverlay.inert = true;
       indexOverlay.setAttribute('role', 'dialog');
@@ -81,9 +85,9 @@
         site.inert = false;
         home.classList.add('is-away');
       };
-      const openHomeDestination = (group, index = 0) => {
+      const openHomeDestination = (group, index = 0, syncUrl = true) => {
         if (homeMenu.open) homeMenu.close();
-        setGroup(group, index);
+        setGroup(group, index, syncUrl);
         enterSite();
         const navTarget = navButtons.find(button => button.dataset.group === group);
         (navTarget ?? (group === 'services' ? servicesLink : null) ?? viewport).focus({ preventScroll: true });
@@ -254,8 +258,15 @@
           } else {
             ['--rail-bg', '--rail-ink', '--rail-muted', '--rail-line'].forEach((property) => leftRail.style.removeProperty(property));
           }
-          if (usesHorizontalCopy()) updateCopyTrack();
-          else {
+          aboutNavLink?.classList.toggle('is-active', activeGroup === 'about');
+          if (usesHorizontalCopy()) {
+            updateCopyTrack();
+            if (activeGroup === 'about') {
+              const pageHeading = site.querySelector('h1.visually-hidden');
+              const slideHeading = copyTrack.querySelector('.copy-panel[aria-hidden="false"] .title');
+              if (pageHeading && slideHeading) pageHeading.textContent = slideHeading.textContent;
+            }
+          } else {
             title.innerHTML = entry.title;
             description.textContent = decodeText(entry.description);
             meta.innerHTML = entry.contact ? `<ul class="contact-list" aria-label="Contact details"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://maps.app.goo.gl/zu8nsJPJ4UFvSqjD6">450 Lincoln Street, Suite 102<br>Denver, CO 80203</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:hello@rivingtonmarx.com">hello@rivingtonmarx.com</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.9a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3h2.9l1.4 4.7-2 1.7a13 13 0 0 0 7.3 7.3l1.7-2z"/></svg><a href="tel:+13032254448">Phone: 303-225-4448</a></li></ul>` : entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('');
@@ -286,10 +297,22 @@
         });
       };
 
-      const goTo = (index) => {
+      const aboutUrl = (index) => aboutPaths[index] ?? (index === 0 ? '/#about' : `/#about-${index}`);
+      const browserUrl = () => location.pathname + location.search + location.hash;
+      const syncAboutUrl = (previousGroup, replace = false) => {
+        if (!aboutPaths.length) return;
+        if (activeGroup !== 'about' && previousGroup !== 'about') return;
+        const url = activeGroup === 'about' ? aboutUrl(activeIndex) : `/#${activeGroup}`;
+        if (browserUrl() !== url) history[replace ? 'replaceState' : 'pushState'](null, '', url);
+      };
+
+      const goTo = (index, syncUrl = true) => {
         const max = currentEntries().length - 1;
         const target = Math.max(0, Math.min(max, index));
-        if (target === activeIndex) return;
+        if (target === activeIndex) {
+          if (syncUrl && activeGroup === 'about') syncAboutUrl(activeGroup);
+          return;
+        }
         readingWheel = undefined;
         copyEdgeScrolls = 0;
         activeIndex = target;
@@ -297,11 +320,13 @@
         updateActiveSlides();
         renderCopy();
         preloadNearby();
+        if (syncUrl && activeGroup === 'about') syncAboutUrl(activeGroup);
       };
 
-      const setGroup = (name, index = 0) => {
+      const setGroup = (name, index = 0, syncUrl = true) => {
         if (!Object.hasOwn(groups, name) || (name === 'work' && !hasWork)) return;
-        if (name === activeGroup) { goTo(index); return; }
+        if (name === activeGroup) { goTo(index, syncUrl); return; }
+        const previousGroup = activeGroup;
         clearTimeout(swapTimer);
         readingWheel = undefined;
         copyEdgeScrolls = 0;
@@ -310,6 +335,7 @@
         copyViewport.classList.add('is-switching');
         activeGroup = name;
         activeIndex = index;
+        if (syncUrl) syncAboutUrl(previousGroup);
         servicesLink?.classList.toggle('is-active', name === 'services');
         navButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.group === name));
         swapTimer = setTimeout(() => {
@@ -338,8 +364,10 @@
           button.addEventListener('mouseenter', preview);
           button.addEventListener('focus', preview);
           button.addEventListener('click', () => {
+            const previousGroup = activeGroup;
             activeGroup = 'work';
             activeIndex = index;
+            syncAboutUrl(previousGroup);
             servicesLink?.classList.remove('is-active');
             navButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.group === 'work'));
             renderTrack();
@@ -468,12 +496,18 @@
       homeMenu.querySelectorAll('[data-destination]').forEach(button => {
         button.addEventListener('click', () => openHomeDestination(button.dataset.destination));
       });
-      returnHome.addEventListener('click', (event) => {
-        if (directAbout) return;
-        event.preventDefault();
+      const showHome = () => {
         home.classList.remove('is-away');
         home.inert = false;
         site.inert = true;
+      };
+      returnHome.addEventListener('click', (event) => {
+        if (directAbout) return;
+        event.preventDefault();
+        if (activeGroup === 'about' && aboutPaths.length && browserUrl() !== '/') {
+          history.pushState(null, '', '/');
+        }
+        showHome();
         homeBrand.focus({ preventScroll: true });
       });
       indexClose.addEventListener('click', () => setIndex(false));
@@ -481,7 +515,7 @@
       galleryPrev.addEventListener('click', () => updateGallery(galleryIndex - 1));
       galleryNext.addEventListener('click', () => updateGallery(galleryIndex + 1));
       projectGallery.addEventListener('wheel', stepGalleryOnWheel, { passive: false });
-      const route = hash => {
+      const route = (hash, syncUrl = true) => {
         const routeName = hash === '#point' ? 'about' : hash.slice(1);
         if (!hasWork && (routeName === 'portfolio' || routeName === 'work')) return false;
         if (routeName === 'portfolio') {
@@ -496,26 +530,35 @@
             ? [0, 2, 3, 4, 5, 6, 7, 1][Number(service)]
             : entries.findIndex(entry => entry.slug === service);
           if (index === undefined || index < 0) return false;
-          openHomeDestination('services', index);
+          openHomeDestination('services', index, syncUrl);
           return true;
         }
         const match = /^(intro|about|services)(?:-(\d+))?$/.exec(routeName);
         if (match) {
           const index = Number(match[2] || 0);
           if (index >= groups[match[1]].entries.length) return false;
-          openHomeDestination(match[1], index);
+          openHomeDestination(match[1], index, syncUrl);
           return true;
         }
         if (Object.hasOwn(groups, routeName)) {
-          openHomeDestination(routeName);
+          openHomeDestination(routeName, 0, syncUrl);
           return true;
         }
         return false;
       };
+      const routeLink = (link) => {
+        const href = link.getAttribute('href');
+        const index = aboutPaths.indexOf(href);
+        if (index >= 0) {
+          openHomeDestination('about', index);
+          return true;
+        }
+        return href.startsWith('#') && route(href);
+      };
       homeMenu.addEventListener('click', event => {
-        const link = event.target.closest('a[href^="#"]');
+        const link = event.target.closest('a[href]');
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (route(link.getAttribute('href'))) {
+        if (routeLink(link)) {
           event.preventDefault();
           if (homeMenu.open) homeMenu.close();
         }
@@ -530,9 +573,9 @@
           feature.classList.toggle('has-open-card', !!feature.querySelector('.principle-card__toggle[aria-expanded="true"]'));
           return;
         }
-        const link = event.target.closest('a[href^="#"]');
+        const link = event.target.closest('a[href]');
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (!route(link.getAttribute('href'))) return;
+        if (!routeLink(link)) return;
         event.preventDefault();
         if (servicesMenu) servicesMenu.open = false;
       });
@@ -724,5 +767,18 @@
       renderCopy(true);
       preloadNearby();
 
-      if (!directAbout) route(location.hash);
+      if (!directAbout && route(location.hash, false) && activeGroup === 'about' && aboutPaths[activeIndex]) {
+        syncAboutUrl(activeGroup, true);
+      }
+      if (aboutPaths.length) addEventListener('popstate', () => {
+        const index = aboutPaths.indexOf(location.pathname);
+        if (index >= 0) {
+          if (projectView.classList.contains('is-open')) closeProject();
+          if (indexOverlay.classList.contains('is-open')) setIndex(false);
+          openHomeDestination('about', index, false);
+        } else if (!route(location.hash, false) && location.pathname === '/') {
+          setGroup(hasWork ? 'work' : 'intro', 0, false);
+          showHome();
+        }
+      });
     })();

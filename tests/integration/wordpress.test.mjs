@@ -40,7 +40,13 @@ function fixtureServer(state) {
       let body = "";
       for await (const chunk of request) body += chunk;
       const { operationName, query, variables } = JSON.parse(body);
-      if (operationName === "RivingtonNavigation") {
+      if (operationName === "RivingtonAboutSlides") {
+        if (state.aboutSlides === undefined) {
+          send({ errors: [{ message: 'Cannot query field "rivingtonAboutSlides" on type "RootQuery".' }] });
+          return;
+        }
+        send({ data: { rivingtonAboutSlides: state.aboutSlides } });
+      } else if (operationName === "RivingtonNavigation") {
         if (state.oldNavigationSchema) {
           send({ errors: [{ message: 'Cannot query field "rivingtonNavigation" on type "RootQuery".' }] });
           return;
@@ -68,6 +74,19 @@ function fixtureServer(state) {
           send({ data: { rivingtonPage: page } });
           return;
         }
+        const aboutSlide = state.aboutSlides?.find(slide => slide.path === variables.path);
+        if (aboutSlide) {
+          const page = {
+            databaseId: 400 + aboutSlide.index,
+            sourceKey: `about-${aboutSlide.index}`,
+            path: aboutSlide.path,
+            title: "About fixture page",
+            description: "",
+            fields: aboutSlide.fields,
+          };
+          send({ data: { rivingtonPage: page } });
+          return;
+        }
         const draft = variables.draftId === 321 &&
           request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
         const authorized = draft || (!variables.draftId && state.published);
@@ -87,7 +106,8 @@ function fixtureServer(state) {
         const nodes = state.published ? [{ path: state.path, modifiedAt: "2026-12-01T00:00:00Z" }] : [];
         send({ data: { rivingtonRoutes: { nodes, pageInfo: { hasNextPage: false, endCursor: null } } } });
       } else if (operationName === "RivingtonRedirect") {
-        const redirect = variables.path === state.previousPath && state.published ? state.path : null;
+        const redirect = variables.path === state.previousPath && state.published ? state.path
+          : state.aboutRedirect?.from === variables.path ? state.aboutRedirect.to : null;
         send({ data: { rivingtonRedirect: redirect } });
       } else {
         send({ errors: [{ message: "Unknown fixture operation" }] });
@@ -333,6 +353,34 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
 
   state.oldPortfolioSchema = true;
   assert.deepEqual(await loadHome(), unmigratedPortfolio);
+
+  const aboutTitle = home.fields.find(field => field.key === "field_167");
+  const troyTitle = home.fields.find(field => field.key === "field_174");
+  state.aboutSlides = [
+    { index: 0, path: "/about", fields: [{ key: aboutTitle.key, value: "Edited About overview" }] },
+    { index: 1, path: "/about/troy-rivington", fields: [{ key: troyTitle.key, value: "Edited Troy profile" }] },
+  ];
+  let aboutData = (await loadHome()).groups.about.entries;
+  assert.equal(aboutData[0].title, "Edited About overview");
+  assert.equal(aboutData[1].title, "Edited Troy profile");
+  assert.equal(aboutData[1].second, unmigratedPortfolio.groups.about.entries[1].second);
+
+  const priorProfile = state.aboutSlides[1].path;
+  state.aboutSlides[1].path = "/about/renamed-profile";
+  state.aboutSlides[1].fields[0].value = "Renamed profile heading";
+  state.aboutRedirect = { from: priorProfile, to: state.aboutSlides[1].path };
+  aboutData = (await loadHome()).groups.about.entries;
+  const profile = await frontend(state.aboutSlides[1].path);
+  assert.equal(profile.status, 200);
+  const profileHtml = await profile.text();
+  assert.match(profileHtml, /data-about-slide="1"/);
+  assert.match(profileHtml, /data-about-paths="[^"]*renamed-profile/);
+  assert.equal(aboutData[1].title, "Renamed profile heading");
+  assert.deepEqual(presentationData(profileHtml).groups.about.entries, aboutData);
+  const oldProfile = await frontend(priorProfile);
+  assert.equal(oldProfile.status, 308);
+  assert.equal(oldProfile.headers.get("location"), state.aboutSlides[1].path);
+  state.aboutSlides = null;
 
   const service = pages.find((page) => page.sourceKey === "architectural-design");
   state.service = { ...service, databaseId: 194 };

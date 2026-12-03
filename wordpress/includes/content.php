@@ -126,7 +126,7 @@ function inline_markup(string $value): string {
         'br' => [],
         'em' => [],
         'i' => [],
-        'span' => [],
+        'span' => ['class' => true],
         'strong' => [],
     ], LINK_PROTOCOLS);
 }

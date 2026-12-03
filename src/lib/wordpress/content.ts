@@ -40,6 +40,18 @@ export interface SiteRoute {
   modifiedAt?: string;
 }
 
+interface AboutSlideContent {
+  index: number;
+  path: string;
+  fields: SiteField[];
+}
+
+const ABOUT_QUERY = /* GraphQL */ `
+  query RivingtonAboutSlides {
+    rivingtonAboutSlides { index path fields { key value alt width height } }
+  }
+`;
+
 const PAGE_QUERY = /* GraphQL */ `
   fragment RivingtonEditablePage on RivingtonPage {
     databaseId
@@ -91,6 +103,7 @@ class WordPressSchemaError extends Error {
 
 class PortfolioSchemaUnavailable extends Error {}
 class NavigationSchemaUnavailable extends Error {}
+class AboutSchemaUnavailable extends Error {}
 
 async function execute(
   endpoint: string,
@@ -117,6 +130,10 @@ async function execute(
   if (query === NAVIGATION_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
       payload.errors.every(error => /^Cannot query field "rivingtonNavigation" on type "[^"]+"\./.test(String(record(error)?.message)))) {
     throw new NavigationSchemaUnavailable();
+  }
+  if (query === ABOUT_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
+      payload.errors.every(error => /^Cannot query field "rivingtonAboutSlides" on type "[^"]+"\./.test(String(record(error)?.message)))) {
+    throw new AboutSchemaUnavailable();
   }
   if (!data || (Array.isArray(payload?.errors) && payload.errors.length)) {
     throw new WordPressSchemaError(operationName);
@@ -190,6 +207,38 @@ function positiveDimension(value: unknown): number | undefined {
 }
 
 const sharedCache = { tags: [CONTENT_TAG], revalidate: CONTENT_REVALIDATE_AFTER };
+
+const readAboutSlides = unstable_cache(async (endpoint: string): Promise<AboutSlideContent[] | null> => {
+  const data = await execute(endpoint, "RivingtonAboutSlides", ABOUT_QUERY, {});
+  if (data.rivingtonAboutSlides === null) return null;
+  if (!Array.isArray(data.rivingtonAboutSlides)) throw new WordPressSchemaError("RivingtonAboutSlides");
+  const indexes = new Set<number>();
+  const paths = new Set<string>();
+  return data.rivingtonAboutSlides.map(item => {
+    const slide = record(item);
+    const path = sitePath(slide?.path);
+    const index = slide?.index;
+    if (!path || path === "/" || paths.has(path) || typeof index !== "number" ||
+        !Number.isInteger(index) || index < 0 || index >= aboutRoutes.length ||
+        indexes.has(index) || !Array.isArray(slide?.fields)) {
+      throw new WordPressSchemaError("RivingtonAboutSlides");
+    }
+    indexes.add(index);
+    paths.add(path);
+    return { index, path, fields: normalizeFields(slide.fields) };
+  });
+}, ["rivington-about-slides"], sharedCache);
+
+export const getAboutSlides = cache(async (): Promise<AboutSlideContent[] | null> => {
+  const endpoint = wordpressGraphql();
+  if (!endpoint) return aboutRoutes.map(({ path }, index) => ({ index, path, fields: [] }));
+  try {
+    return await readAboutSlides(endpoint.href);
+  } catch (error) {
+    if (!(error instanceof AboutSchemaUnavailable)) throw error;
+    return null;
+  }
+});
 
 function normalizeNavigationLink(value: unknown): NavigationLink {
   const link = record(value);

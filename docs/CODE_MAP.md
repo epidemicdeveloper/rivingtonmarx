@@ -31,6 +31,6 @@ The homepage still renders the original Work deck, Portfolio Index and project-s
 
 ## About and team routes
 
-`src/content/about.ts` maps the five approved About URLs to the original homepage About strip. `src/app/[[...segments]]/page.tsx` checks each actual WordPress page for visibility and metadata, then opens the corresponding slide in the existing homepage presentation. The biography, portraits, and adjacent images continue to come from Home’s stable ACF fields. No new layouts or duplicate biography inputs are required.
+The About presentation lives in `src/content/presentation.ts` and `public/presentation/index.js`. The WordPress plugin assigns each About Page a stable slide number with `_rivington_about_slide` and returns its current hierarchical URL and text fields through `rivingtonAboutSlides`. Next.js overlays the published Page text on the existing Home layout. The site continues to read images from Home and uses `src/content/about.ts` for demo routes and legacy links.
 
-WordPress supplies the About parent and four opted-in child Pages. Use **Tools → About Pages** to check and prepare the missing draft records after the plugin update. Existing regular WordPress menu items resolve child slugs through their page hierarchy.
+**Tools > About Pages** prepares drafts and migrates text once. The same ACF keys are retained on the corresponding Pages. WordPress controls profile slugs and SEO, while the frontend updates browser history when the active About slide changes.
