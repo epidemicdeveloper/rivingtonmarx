@@ -9,4 +9,24 @@ Open **Pages** in WordPress and select the imported presentation record. Use the
 - Use the frontend preview action from the WordPress editor when enabled. The preview uses unpublished content in that browser. Choose **Exit draft preview** when done.
 - Publish or schedule changes normally. The website refreshes when WordPress delivers the signed update notification. The troubleshooting guide covers delays and failed notifications.
 
-Review related copies of navigation labels and repeated descriptions when changing site-wide wording. The fixed project deck and gallery counts come from the approved template. Editors can replace the content of the supplied entries. Adding a project slot or changing the layout requires a template update.
+The fixed project deck and gallery counts come from the approved template. Editors can replace the content of the supplied entries. Adding a project slot or changing the layout requires a template update.
+
+
+## Manage the shared website navigation
+
+1. After the updated frontend and plugin are available, an administrator opens **Tools → Website Navigation → Create Website Navigation** once. The starter menu copies the homepage labels and destinations where available. Existing menu records and the old per-page field values are preserved.
+2. Open **Tools → Website Navigation → Edit Website Navigation**. In WordPress’s menu editor, update a **Navigation Label** to rename a link, or drag the item to reorder it.
+3. To add a new page, create it under **Pages** as a top-level page, enable **Include this top-level page on the frontend**, then publish it when approved. In **Website Navigation**, select the published page and choose **Add to Menu**. Drag it one level to the right under a parent if it belongs in a dropdown. Save the menu. Add the page here only if you want it listed in navigation.
+4. For a homepage section or an external URL, add a **Custom Link**. Use the approved frontend paths, such as `/#work`, for homepage sections. Leave the existing `rivington-portfolio` and `rivington-quote` classes on their items to retain the prototype’s separate action styles.
+
+Every page with the full site header reads the same menu. The Quote form keeps its contextual back link and social links. Normal menu saves do not require a deployment. The signed cache webhook refreshes the menu when configured, with timed revalidation as the fallback.
+
+## About page and team profiles
+
+The dedicated routes are `/about`, `/about/troy-rivington`, `/about/chandra-marx`, `/about/annie-martin`, and `/about/eric-knuth`. The app’s canonical URLs omit a trailing slash. The original homepage About links still open the same slides.
+
+After installing the matching plugin and frontend on staging, open **Tools > About Pages**. Use **Prepare About drafts** if any pages are missing, then **Move About text** to copy the current Home fields into the five Pages. This preserves existing page statuses and does not publish drafts. The migration leaves Home's saved values available for rollback.
+
+Go to **Pages > About** or open one of its four profile Pages. Edit the heading, subtitle, and body paragraphs in the **frontend content** ACF panel for that Page. The same saved text drives the dedicated Page and Home's About slides. Photos and photo alt text are still in the corresponding About slide tabs on **Home**. Review saved draft changes using the frontend preview action when enabled.
+
+To change a profile URL, edit the Page's slug in WordPress and keep it under its existing parent. The frontend uses the published Page path when you change slides. WordPress Page items in Website Navigation also follow the slug. Publish the parent before the children when ready.

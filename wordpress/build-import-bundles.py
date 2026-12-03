@@ -46,7 +46,7 @@ def asset_manifest(seed):
 
 def write_plugin(output, manifest):
     path = output / "rivington-headless.zip"
-    files = [HERE / "rivington-headless.php", HERE / "content-seed.json", HERE / "portfolio-seed.json", HERE / "admin-import.js", *sorted((HERE / "includes").glob("*.php"))]
+    files = [HERE / "rivington-headless.php", HERE / "content-seed.json", HERE / "portfolio-seed.json", HERE / "navigation-seed.json", HERE / "admin-import.js", *sorted((HERE / "includes").glob("*.php"))]
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
         for file in files:
             archive.write(file, f"rivington-headless/{file.relative_to(HERE).as_posix()}")

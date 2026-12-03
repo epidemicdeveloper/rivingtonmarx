@@ -22,3 +22,15 @@ All ten prototype paths render through `src/app/[[...segments]]/page.tsx`. `src/
 ## Portfolio posts
 
 The homepage still renders the original Work deck, Portfolio Index and project-story overlays through `getPresentation` and `public/presentation/index.js`. In the migrated WordPress model, the home GraphQL response supplies Portfolio posts in editorial order, and Next.js uses each post for its matching Work card, index preview and project gallery together. See [the ACF field map](ACF_FIELD_MAP.md) for field ownership and migration.
+
+## Shared navigation
+
+- `wordpress/navigation-seed.json` is generated from the homepage prototype by `scripts/extract-prototype.mjs`. It lists starter menu items and the legacy page ACF keys hidden after setup. The legacy definitions and stored values remain available for rollback.
+- `wordpress/includes/navigation.php` exposes the selected native menu through `RivingtonNavigation`. `src/lib/wordpress/content.ts` validates and caches it with the shared content tag. Published WordPress Page menu items resolve to their frontend paths.
+- `src/content/navigation.ts` renders the same menu into the prototype stage and homepage dialog, and adds it to standard pages. Quote retains its contextual navigation. On installations without the new menu, the earlier page templating remains available.
+
+## About and team routes
+
+The About presentation lives in `src/content/presentation.ts` and `public/presentation/index.js`. The WordPress plugin assigns each About Page a stable slide number with `_rivington_about_slide` and returns its current hierarchical URL and text fields through `rivingtonAboutSlides`. Next.js overlays the published Page text on the existing Home layout. The site continues to read images from Home and uses `src/content/about.ts` for demo routes and legacy links.
+
+**Tools > About Pages** prepares drafts and migrates text once. The same ACF keys are retained on the corresponding Pages. WordPress controls profile slugs and SEO, while the frontend updates browser history when the active About slide changes.

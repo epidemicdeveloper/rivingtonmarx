@@ -1,22 +1,22 @@
 (() => {
-  const services = document.querySelector('.services-menu');
-  const menu = services.querySelector('details');
-  services.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') menu.open = true;
-  });
-  services.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) {
+  const services = document.querySelector('.services-menu:not(.navigation-submenu)');
+  const menu = services?.querySelector('details');
+  if (menu) {
+    services.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') menu.open = true;
+    });
+    services.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) menu.open = false;
+    });
+    document.addEventListener('click', event => {
+      if (!services.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
       menu.open = false;
-    }
-  });
-  document.addEventListener('click', event => {
-    if (!services.contains(event.target)) menu.open = false;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  });
+      menu.querySelector('summary').focus();
+    });
+  }
 
   const header = document.querySelector('.detail-header');
   const gallery = document.querySelector('.detail-gallery');

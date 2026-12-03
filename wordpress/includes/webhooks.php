@@ -72,11 +72,17 @@ function queue_post_change(int $id, \WP_Post $post, bool $update, ?\WP_Post $bef
         update_post_meta($id, LAST_PUBLIC_PATH_META, $new_path);
     }
     queue_path_change($old_path, $new_path);
+    if (about_slide_index($id) !== null) {
+        queue_path_change('/');
+    }
 }
 
 function queue_post_removal(int $id, \WP_Post $post): void {
     if ($post->post_status === 'publish') {
         queue_path_change($post->post_type === PORTFOLIO_TYPE ? '/' : page_path($post));
+        if (about_slide_index($id) !== null) {
+            queue_path_change('/');
+        }
     }
 }
 
@@ -85,7 +91,7 @@ function queue_meta_change($meta_id, int $id, string $key): void {
         queue_global_change();
         return;
     }
-    if ($key === SOURCE_META) {
+    if ($key === SOURCE_META || $key === ABOUT_SLIDE_META) {
         // Opt-out removes the path metadata before the deleted hook can read it.
         queue_global_change();
         return;
@@ -96,6 +102,9 @@ function queue_meta_change($meta_id, int $id, string $key): void {
     $post = get_post($id);
     if ($post instanceof \WP_Post && $post->post_status === 'publish') {
         queue_path_change($post->post_type === PORTFOLIO_TYPE ? '/' : page_path($post));
+        if (about_slide_index($id) !== null) {
+            queue_path_change('/');
+        }
     }
 }
 
@@ -104,7 +113,7 @@ function queue_option_change(string $option): void {
         queue_path_change('/');
         return;
     }
-    if ($option === 'aioseo_options' || str_starts_with($option, 'theme_mods_')) {
+    if ($option === PRIMARY_NAVIGATION_OPTION || $option === 'aioseo_options' || str_starts_with($option, 'theme_mods_')) {
         queue_global_change();
     }
 }
@@ -121,6 +130,9 @@ function queue_seo_change($data, $aioseo_post = null) {
     $post = get_post($post_id);
     if ($post instanceof \WP_Post && $post->post_status === 'publish') {
         queue_path_change($post->post_type === PORTFOLIO_TYPE ? '/' : page_path($post));
+        if (about_slide_index($id) !== null) {
+            queue_path_change('/');
+        }
     }
     return $data;
 }

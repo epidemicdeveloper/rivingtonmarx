@@ -40,6 +40,18 @@ function register_graphql_types(): void {
             ],
         ],
     ]);
+    register_graphql_object_type('RivingtonAboutSlide', [
+        'fields' => [
+            'index' => ['type' => ['non_null' => 'Int']],
+            'path' => ['type' => ['non_null' => 'String']],
+            'fields' => ['type' => ['non_null' => ['list_of' => ['non_null' => 'RivingtonField']]]],
+        ],
+    ]);
+    register_graphql_field('RootQuery', 'rivingtonAboutSlides', [
+        'type' => ['list_of' => ['non_null' => 'RivingtonAboutSlide']],
+        'description' => 'The published About slide copy and current WordPress page paths.',
+        'resolve' => static fn (): ?array => graphql_about_slides(),
+    ]);
     register_graphql_object_type('RivingtonRoute', [
         'fields' => [
             'path' => ['type' => ['non_null' => 'String']],
@@ -80,7 +92,7 @@ function register_graphql_types(): void {
                 if (!$post instanceof \WP_Post || !in_array($post->post_status, ['draft', 'pending', 'private', 'publish', 'future'], true)) {
                     return null;
                 }
-                if (page_path($post) !== $path) {
+                if (page_path($post, true) !== $path) {
                     return null;
                 }
             } else {
@@ -139,12 +151,16 @@ function published_page_at_path(string $path): ?\WP_Post {
         }
         $args = ['meta_query' => [['key' => SOURCE_META, 'value' => $home_key]]];
     } else {
-        $args = ['name' => basename($path)];
+        $args = ['post_name__in' => [basename($path)]];
     }
 
+    $standard = null;
     foreach (published_pages($args) as $post) {
         if (page_path($post) === $path) {
-            return $post;
+            if (source_key($post->ID) !== 'standard') {
+                return $post;
+            }
+            $standard ??= $post;
         }
     }
     foreach (content_definitions() as $source => $definition) {
@@ -158,7 +174,7 @@ function published_page_at_path(string $path): ?\WP_Post {
         }
         break;
     }
-    return null;
+    return $standard;
 }
 
 function graphql_page(\WP_Post $post, string $path, bool $preview = false): array {
@@ -167,7 +183,11 @@ function graphql_page(\WP_Post $post, string $path, bool $preview = false): arra
     if ($source !== 'standard' && !function_exists('get_field')) {
         throw new \GraphQL\Error\UserError('The page content provider is temporarily unavailable.');
     }
-    if ($source === 'standard') {
+    $about_index = $source === 'standard' && about_content_migrated() ? about_slide_index($post->ID) : null;
+    if ($about_index !== null) {
+        $source = 'about-' . $about_index;
+        $fields = graphql_about_fields($post->ID, $about_index);
+    } elseif ($source === 'standard') {
         $fields = [
             ['key' => 'heading', 'value' => wp_strip_all_tags($post->post_title)],
             ['key' => 'body', 'value' => rich_markup(wpautop($post->post_content))],
@@ -187,6 +207,31 @@ function graphql_page(\WP_Post $post, string $path, bool $preview = false): arra
         'description' => wp_strip_all_tags($post->post_excerpt ?: ($definition['description'] ?? '')),
         'fields' => $fields,
     ];
+}
+
+function graphql_about_fields(int $post_id, int $index): array {
+    if (!function_exists('get_field')) {
+        throw new \GraphQL\Error\UserError('The page content provider is temporarily unavailable.');
+    }
+    return array_map(static fn (array $slot): array => graphql_field($post_id, 'index', $slot), about_text_slots($index));
+}
+
+function graphql_about_slides(): ?array {
+    if (!about_content_migrated()) {
+        return null;
+    }
+    $slides = [];
+    foreach (published_pages(['meta_query' => [
+        ['key' => SOURCE_META, 'value' => 'standard'],
+        ['key' => ABOUT_SLIDE_META, 'compare' => 'EXISTS'],
+    ]]) as $post) {
+        $index = about_slide_index($post->ID);
+        $path = page_path($post);
+        if ($index !== null && $path !== null && !isset($slides[$index])) {
+            $slides[$index] = ['index' => $index, 'path' => $path, 'fields' => graphql_about_fields($post->ID, $index)];
+        }
+    }
+    return array_values($slides);
 }
 
 function graphql_field(int $post_id, string $source, array $slot): array {

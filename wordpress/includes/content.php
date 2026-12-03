@@ -43,20 +43,19 @@ function field_key(string $source, string $key): string {
     return 'field_rivington_' . hash('sha256', $source . '/' . $key);
 }
 
-function page_path(\WP_Post $post): ?string {
+function page_path(\WP_Post $post, bool $preview = false): ?string {
     if ($post->post_type !== 'page') {
         return null;
     }
 
     $source = source_key($post->ID);
+    if ($source === 'standard') {
+        return standard_page_path($post, $preview);
+    }
     if ($post->post_parent !== 0) {
         return null;
     }
-    if ($source === 'standard') {
-        $template_path = '/page';
-    } else {
-        $template_path = content_definitions()[$source]['path'] ?? null;
-    }
+    $template_path = content_definitions()[$source]['path'] ?? null;
     if ($template_path === null) {
         return null;
     }
@@ -76,6 +75,45 @@ function page_path(\WP_Post $post): ?string {
     return $parent . '/' . $slug;
 }
 
+function standard_page_path(\WP_Post $post, bool $preview): ?string {
+    $segments = [];
+    $seen = [];
+    while (true) {
+        if ($post->post_type !== 'page' || source_key($post->ID) !== 'standard' || isset($seen[$post->ID])) {
+            return null;
+        }
+        $seen[$post->ID] = true;
+        $slug = $post->post_name ?: sanitize_title($post->post_title);
+        if (!valid_path('/' . $slug) || $slug === '') {
+            return null;
+        }
+        $segments[] = $slug;
+        if (!$post->post_parent) {
+            break;
+        }
+        $parent = get_post($post->post_parent);
+        if (!$parent instanceof \WP_Post) {
+            return null;
+        }
+        $public_parent = $parent->post_status === 'publish' && $parent->post_password === '';
+        $preview_parent = $preview
+            && in_array($parent->post_status, ['draft', 'pending', 'private', 'publish', 'future'], true)
+            && current_user_can('edit_post', $parent->ID);
+        if (!$public_parent && !$preview_parent) {
+            return null;
+        }
+        $post = $parent;
+    }
+
+    $path = '/' . implode('/', array_reverse($segments));
+    foreach (content_definitions() as $definition) {
+        if ($definition['path'] === $path) {
+            return null;
+        }
+    }
+    return valid_path($path) ? $path : null;
+}
+
 function valid_path(string $path): bool {
     // WordPress can produce UTF-8 slugs as lower-case percent-encoded bytes.
     return $path === '/' || (strlen($path) <= 1024 && preg_match('~^/(?:(?:[a-z0-9_-]|%[a-f0-9]{2})+/)*(?:[a-z0-9_-]|%[a-f0-9]{2})+$~D', $path) === 1);
@@ -88,7 +126,7 @@ function inline_markup(string $value): string {
         'br' => [],
         'em' => [],
         'i' => [],
-        'span' => [],
+        'span' => ['class' => true],
         'strong' => [],
     ], LINK_PROTOCOLS);
 }

@@ -1,0 +1,431 @@
+{
+  "items": [
+    {
+      "label": "Home",
+      "href": "/#intro",
+      "role": "intro",
+      "legacy": {
+        "label": "field_576"
+      }
+    },
+    {
+      "label": "Work",
+      "href": "/#work",
+      "role": "work",
+      "legacy": {
+        "label": "field_577"
+      }
+    },
+    {
+      "label": "About",
+      "href": "/#about",
+      "role": "about",
+      "legacy": {
+        "label": "field_578"
+      }
+    },
+    {
+      "label": "Services",
+      "href": "/#services",
+      "role": "services",
+      "legacy": {
+        "label": "field_579"
+      },
+      "children": [
+        {
+          "label": "All services",
+          "href": "/#services",
+          "role": null,
+          "legacy": {
+            "label": "field_580"
+          }
+        },
+        {
+          "label": "Interior Design",
+          "href": "/services/interior-design",
+          "role": null,
+          "legacy": {
+            "label": "field_582",
+            "href": "field_581"
+          }
+        },
+        {
+          "label": "Kitchen Design",
+          "href": "/services/kitchen-design",
+          "role": null,
+          "legacy": {
+            "label": "field_584",
+            "href": "field_583"
+          }
+        },
+        {
+          "label": "Bathroom Design",
+          "href": "/services/bathroom-design",
+          "role": null,
+          "legacy": {
+            "label": "field_586",
+            "href": "field_585"
+          }
+        },
+        {
+          "label": "Home Remodeling",
+          "href": "/services/home-remodeling",
+          "role": null,
+          "legacy": {
+            "label": "field_588",
+            "href": "field_587"
+          }
+        },
+        {
+          "label": "Design Build",
+          "href": "/services/design-build",
+          "role": null,
+          "legacy": {
+            "label": "field_590",
+            "href": "field_589"
+          }
+        },
+        {
+          "label": "Architectural Design",
+          "href": "/services/architectural-design",
+          "role": null,
+          "legacy": {
+            "label": "field_592",
+            "href": "field_591"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Press",
+      "href": "/press",
+      "role": null,
+      "legacy": {
+        "label": "field_594",
+        "href": "field_593"
+      }
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact",
+      "role": "contact",
+      "legacy": {
+        "label": "field_595"
+      }
+    },
+    {
+      "label": "Portfolio",
+      "href": "/#portfolio",
+      "role": "portfolio",
+      "legacy": {
+        "label": "field_596"
+      }
+    },
+    {
+      "label": "Get a quote",
+      "href": "/quote",
+      "role": "quote",
+      "legacy": {
+        "label": "field_598",
+        "href": "field_597"
+      }
+    }
+  ],
+  "legacyFields": {
+    "architectural-design": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "bathroom-design": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "design-build": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "home-remodeling": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "index": [
+      "field_547",
+      "field_552",
+      "field_553",
+      "field_554",
+      "field_555",
+      "field_556",
+      "field_557",
+      "field_558",
+      "field_559",
+      "field_560",
+      "field_561",
+      "field_562",
+      "field_563",
+      "field_564",
+      "field_576",
+      "field_577",
+      "field_578",
+      "field_579",
+      "field_580",
+      "field_581",
+      "field_582",
+      "field_583",
+      "field_584",
+      "field_585",
+      "field_586",
+      "field_587",
+      "field_588",
+      "field_589",
+      "field_590",
+      "field_591",
+      "field_592",
+      "field_593",
+      "field_594",
+      "field_595",
+      "field_596",
+      "field_597",
+      "field_598"
+    ],
+    "interior-design": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "kitchen-design": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "press": [
+      "field_003",
+      "field_004",
+      "field_005",
+      "field_006",
+      "field_007",
+      "field_008",
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032"
+    ],
+    "reviews": [
+      "field_009",
+      "field_010",
+      "field_011",
+      "field_012",
+      "field_013",
+      "field_014",
+      "field_015",
+      "field_016",
+      "field_017",
+      "field_018",
+      "field_019",
+      "field_020",
+      "field_021",
+      "field_022",
+      "field_023",
+      "field_024",
+      "field_025",
+      "field_026",
+      "field_027",
+      "field_028",
+      "field_029",
+      "field_030",
+      "field_031",
+      "field_032",
+      "field_033",
+      "field_034",
+      "field_035",
+      "field_036",
+      "field_037",
+      "field_038"
+    ]
+  }
+}

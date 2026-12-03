@@ -16,6 +16,9 @@ function register_fields(): void {
 
     acf_register_location_type(Seeded_Page_Location::class);
     foreach (content_definitions() as $source => $definition) {
+        foreach (navigation_legacy_fields($source) as $key => $_) {
+            add_filter('acf/prepare_field/key=' . field_key($source, $key), '__return_false');
+        }
         $slots = $definition['fields'];
         if ($source === 'index' && portfolio_migrated()) {
             $owned = portfolio_home_field_keys();
@@ -26,7 +29,16 @@ function register_fields(): void {
                 $slots = array_filter($slots, static fn (array $slot): bool => !isset($owned[$slot['key']]));
             }
         }
+        if ($source === 'index' && about_content_migrated()) {
+            $moved = about_home_text_keys();
+            $slots = array_filter($slots, static fn (array $slot): bool => !isset($moved[$slot['key']]));
+        }
         register_content_group($source, $definition['title'], $slots, $source);
+    }
+    if (about_content_migrated()) {
+        foreach (array_merge(['About'], array_values(about_profiles())) as $slide => $title) {
+            register_content_group('index', $title, about_text_slots($slide), 'about-slide-' . $slide);
+        }
     }
     foreach (portfolio_definitions() as $slug => $definition) {
         $source = portfolio_source_key($slug);
@@ -131,13 +143,24 @@ function editor_submission_is_complete(int $id): bool {
     $slug = portfolio_slug($id);
     $source = $slug === '' ? source_key($id) : portfolio_source_key($slug);
     $definition = $slug === '' ? (content_definitions()[$source] ?? null) : (portfolio_definitions()[$slug] ?? null);
+    $slide = about_content_migrated() ? about_slide_index($id) : null;
+    if ($slide !== null) {
+        $source = 'index';
+        $definition = ['fields' => about_text_slots($slide)];
+    }
     if (!is_array($fields) || $definition === null || ($_POST['_acf_screen'] ?? '') !== 'post') {
         return true;
     }
 
-    $portfolio_fields = $source === 'index' && portfolio_migrated() ? portfolio_home_field_keys() : [];
+    $legacy_fields = navigation_legacy_fields($source);
+    if ($source === 'index' && portfolio_migrated()) {
+        $legacy_fields += portfolio_home_field_keys();
+    }
+    if ($slide === null && $source === 'index' && about_content_migrated()) {
+        $legacy_fields += about_home_text_keys();
+    }
     foreach ($definition['fields'] as $slot) {
-        if (isset($portfolio_fields[$slot['key']])) {
+        if (isset($legacy_fields[$slot['key']])) {
             continue;
         }
         if (!array_key_exists(field_key($source, $slot['key']), $fields)
@@ -175,10 +198,12 @@ function register_page_controls(\WP_Post $post): void {
 
 function render_page_controls(\WP_Post $post): void {
     $source = source_key($post->ID);
-    if ($source === '' || $source === 'standard') {
+    if (about_content_migrated() && about_slide_index($post->ID) !== null) {
+        echo '<p>Edit the shared About slide text in the frontend content panel. Edit the page slug in the WordPress page settings.</p>';
+    } elseif ($source === '' || $source === 'standard') {
         wp_nonce_field('rivington_page_' . $post->ID, 'rivington_page_nonce');
-        echo '<p><label><input type="checkbox" name="rivington_standard_page" value="1" ' . checked($source, 'standard', false) . '> Include this top-level page on the frontend</label></p>';
-        echo '<p>Build standard pages with the WordPress editor. The page title supplies the main heading. Use heading levels 2 to 6 in the body.</p>';
+        echo '<p><label><input type="checkbox" name="rivington_standard_page" value="1" ' . checked($source, 'standard', false) . '> Include this page on the frontend</label></p>';
+        echo '<p>Build standard pages with the WordPress editor. For a child page, choose its parent and include both pages on the frontend. Use heading levels 2 to 6 in the body.</p>';
     } else {
         echo '<p>This page uses its assigned Study 10 layout. Edit the fields in the frontend content panel.</p>';
         if ($source === 'index' && (int) ini_get('max_input_vars') < 2000) {
@@ -186,7 +211,7 @@ function render_page_controls(\WP_Post $post): void {
         }
     }
 
-    $path = page_path($post);
+    $path = page_path($post, true);
     if (frontend_url() === '' || $path === null || strlen(configured_value('preview')) < 32) {
         return;
     }
@@ -208,7 +233,7 @@ function save_page_controls(int $id, \WP_Post $post): void {
     if ($source !== '' && $source !== 'standard') {
         return;
     }
-    if (isset($_POST['rivington_standard_page']) && $post->post_parent === 0) {
+    if (isset($_POST['rivington_standard_page'])) {
         update_post_meta($id, SOURCE_META, 'standard');
     } elseif ($source === 'standard') {
         delete_post_meta($id, SOURCE_META);
@@ -223,7 +248,7 @@ function send_editor_to_preview(): void {
     }
 
     $post = get_post($id);
-    $path = $post instanceof \WP_Post ? page_path($post) : null;
+    $path = $post instanceof \WP_Post ? page_path($post, true) : null;
     $frontend = frontend_url();
     $secret = configured_value('preview');
     if ($path === null || strlen($secret) < 32 || $frontend === '') {

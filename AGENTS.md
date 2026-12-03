@@ -40,3 +40,13 @@ Reproduce real forms, menus, search, filters, galleries and integrations; no fak
 
 ## Verification and delivery
 Follow IMPLEMENTATION_PLAN.md and ACCEPTANCE_CRITERIA.md. Run production build, lint, typecheck, unit/integration/e2e tests and Playwright visual comparisons. Test Chromium, Firefox and WebKit as available. Verify real staging CMS changes, metadata, preview and cache behavior. Record pass/fail/blocked/not applicable with evidence; never label unexecuted tests as passed. Keep docs current: ARCHITECTURE, CODE_MAP, DEVELOPER_GUIDE, CMS_GUIDE, ACF_FIELD_MAP, GRAPHQL_GUIDE, CACHE_AND_REVALIDATION, SEO_GUIDE, ANIMATION_MAP, DESIGN_TOKENS, VISUAL_QA_REPORT, TEST_REPORT, DEPLOYMENT_GUIDE, DECISIONS and SKILLS_AND_AGENTS (all under docs/). Consolidate overlapping docs where useful while retaining information. Maintain Git checkpoints subject to authorization. A successful build alone is not completion. Report blockers, deviations, risks and rollback procedure; obtain production approval.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
