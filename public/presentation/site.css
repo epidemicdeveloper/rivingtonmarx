@@ -1,0 +1,12 @@
+.presentation { min-height: 100%; }
+[data-template="index"].presentation { height: 100%; }
+.preview-exit { position: fixed; z-index: 2147483647; top: 8px; left: 8px; }
+.preview-exit button { padding: 10px 14px; border: 1px solid #191a17; color: #191a17; background: #f2efe6; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.standard-page { max-width: 68ch; margin: 5rem auto; padding-inline: 1.5rem; line-height: 1.6; }
+.standard-page :is(h1, h2, h3) { line-height: 1.1; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.home-pause { position: absolute; z-index: 3; left: clamp(16px, 3vw, 44px); bottom: 16px; min-height: 36px; padding: 7px 10px; border: 1px solid currentColor; background: #141512; color: #f2efe6; cursor: pointer; font-size: 11px; }
+.home-pause[aria-pressed="true"] { background: #f2efe6; color: #141512; }
+.study-home.is-paused .home-progress .is-current::after { animation-play-state: paused; }
+.static-navigation { position: fixed; z-index: 2147483646; inset: auto 0 0; background: #141512; color: #f2efe6; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 16px; }

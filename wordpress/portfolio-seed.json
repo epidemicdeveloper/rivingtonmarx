@@ -1,0 +1,5304 @@
+{
+  "projects": [
+    {
+      "slug": "the-pink-pony",
+      "title": "The Pink Pony",
+      "fields": [
+        {
+          "key": "field_047",
+          "section": "work · slide 1",
+          "label": "The Pink Pony",
+          "type": "text",
+          "value": "The Pink Pony"
+        },
+        {
+          "key": "field_048",
+          "section": "work · slide 1",
+          "label": "The Pink Pony",
+          "type": "text",
+          "value": "The Pink Pony"
+        },
+        {
+          "key": "field_049",
+          "section": "work · slide 1",
+          "label": "Cream, pink, deep blue and soft grey form the palette of this new-build ",
+          "type": "text",
+          "value": "Cream, pink, deep blue and soft grey form the palette of this new-build home."
+        },
+        {
+          "key": "field_050",
+          "section": "work · slide 1",
+          "label": "The Pink Pony project photograph",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-01.jpg",
+          "alt": "The Pink Pony project photograph"
+        },
+        {
+          "key": "field_051",
+          "section": "work · slide 1",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_052",
+          "section": "work · slide 1",
+          "label": "Hilltop",
+          "type": "text",
+          "value": "Hilltop"
+        },
+        {
+          "key": "field_053",
+          "section": "work · slide 1",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_054",
+          "section": "work · slide 1",
+          "label": "Expressive colour",
+          "type": "text",
+          "value": "Expressive colour"
+        },
+        {
+          "key": "field_055",
+          "section": "work · slide 1",
+          "label": "#5d3846",
+          "type": "url",
+          "value": "#5d3846"
+        },
+        {
+          "key": "field_056",
+          "section": "work · slide 1",
+          "label": "Work / Expressive colour",
+          "type": "text",
+          "value": "Work / Expressive colour"
+        },
+        {
+          "key": "field_057",
+          "section": "work · slide 1",
+          "label": "Their team is exceptionally organized, communicative, passionate and ded",
+          "type": "text",
+          "value": "Their team is exceptionally organized, communicative, passionate and dedicated to their craft."
+        },
+        {
+          "key": "field_058",
+          "section": "work · slide 1",
+          "label": "Bryony Brandt · Google review",
+          "type": "text",
+          "value": "Bryony Brandt · Google review"
+        },
+        {
+          "key": "field_263",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-01.jpg",
+          "alt": "The Pink Pony — photograph 1"
+        },
+        {
+          "key": "field_264",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-02.jpg",
+          "alt": "The Pink Pony — photograph 2"
+        },
+        {
+          "key": "field_265",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-03.jpg",
+          "alt": "The Pink Pony — photograph 3"
+        },
+        {
+          "key": "field_266",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-04.jpg",
+          "alt": "The Pink Pony — photograph 4"
+        },
+        {
+          "key": "field_267",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-05.jpg",
+          "alt": "The Pink Pony — photograph 5"
+        },
+        {
+          "key": "field_268",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-06.jpg",
+          "alt": "The Pink Pony — photograph 6"
+        },
+        {
+          "key": "field_269",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-07.jpg",
+          "alt": "The Pink Pony — photograph 7"
+        },
+        {
+          "key": "field_270",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-08.jpg",
+          "alt": "The Pink Pony — photograph 8"
+        },
+        {
+          "key": "field_271",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-09.jpg",
+          "alt": "The Pink Pony — photograph 9"
+        },
+        {
+          "key": "field_272",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-10.jpg",
+          "alt": "The Pink Pony — photograph 10"
+        },
+        {
+          "key": "field_273",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-11.jpg",
+          "alt": "The Pink Pony — photograph 11"
+        },
+        {
+          "key": "field_274",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-12.jpg",
+          "alt": "The Pink Pony — photograph 12"
+        },
+        {
+          "key": "field_275",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-13.jpg",
+          "alt": "The Pink Pony — photograph 13"
+        },
+        {
+          "key": "field_276",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-14.jpg",
+          "alt": "The Pink Pony — photograph 14"
+        },
+        {
+          "key": "field_277",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-15.jpg",
+          "alt": "The Pink Pony — photograph 15"
+        },
+        {
+          "key": "field_278",
+          "section": "Portfolio · story 1",
+          "label": "Gallery photograph 16",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-16.jpg",
+          "alt": "The Pink Pony — photograph 16"
+        },
+        {
+          "key": "field_279",
+          "section": "Portfolio · story 1",
+          "label": "The Pink Pony",
+          "type": "text",
+          "value": "The Pink Pony"
+        },
+        {
+          "key": "field_280",
+          "section": "Portfolio · story 1",
+          "label": "Denver, Colorado",
+          "type": "text",
+          "value": "Denver, Colorado"
+        },
+        {
+          "key": "field_281",
+          "section": "Portfolio · story 1",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_282",
+          "section": "Portfolio · story 1",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_283",
+          "section": "Portfolio · story 1",
+          "label": "Hilltop",
+          "type": "text",
+          "value": "Hilltop"
+        },
+        {
+          "key": "field_284",
+          "section": "Portfolio · story 1",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_285",
+          "section": "Portfolio · story 1",
+          "label": "New Build, Single-Family Residence",
+          "type": "text",
+          "value": "New Build, Single-Family Residence"
+        },
+        {
+          "key": "field_286",
+          "section": "Portfolio · story 1",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_287",
+          "section": "Portfolio · story 1",
+          "label": "Whole-home interior design and full-service furnishings for a new build ",
+          "type": "textarea",
+          "value": "Whole-home interior design and full-service furnishings for a new build residence, including added color, custom character, expanded kitchen storage, and a more distinctive interior direction."
+        },
+        {
+          "key": "field_288",
+          "section": "Portfolio · story 1",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_289",
+          "section": "Portfolio · story 1",
+          "label": "The Pink Pony brings personality to a new build through a confident mix ",
+          "type": "textarea",
+          "value": "The Pink Pony brings personality to a new build through a confident mix of cream, pink, deep blue, soft gray, brass, pattern, and collected pieces. The design moves between calm and dramatic moments, from richly colored rooms to tailored furnishings and playful details, creating a home that feels polished, personal, and anything but expected."
+        },
+        {
+          "key": "field_290",
+          "section": "Portfolio · story 1",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_525",
+          "section": "Portfolio · preview 1",
+          "label": "A wide view of the dining room with a chandelier, full table and tall windows",
+          "type": "image",
+          "value": "/assets/study10-the-pink-pony-05.jpg",
+          "alt": "A wide view of the dining room with a chandelier, full table and tall windows"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_047"
+        },
+        "short": {
+          "$field": "field_048"
+        },
+        "description": {
+          "$field": "field_049"
+        },
+        "image": {
+          "$field": "field_050"
+        },
+        "alt": {
+          "$field": "field_050",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_051"
+            },
+            {
+              "$field": "field_052"
+            }
+          ],
+          [
+            {
+              "$field": "field_053"
+            },
+            {
+              "$field": "field_054"
+            }
+          ]
+        ],
+        "accent": "#edabbf",
+        "panel": {
+          "$field": "field_055"
+        },
+        "tag": {
+          "$field": "field_056"
+        },
+        "testimonial": {
+          "$field": "field_057"
+        },
+        "attribution": {
+          "$field": "field_058"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_263"
+            },
+            {
+              "$field": "field_263",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_264"
+            },
+            {
+              "$field": "field_264",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_265"
+            },
+            {
+              "$field": "field_265",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_266"
+            },
+            {
+              "$field": "field_266",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_267"
+            },
+            {
+              "$field": "field_267",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_268"
+            },
+            {
+              "$field": "field_268",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_269"
+            },
+            {
+              "$field": "field_269",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_270"
+            },
+            {
+              "$field": "field_270",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_271"
+            },
+            {
+              "$field": "field_271",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_272"
+            },
+            {
+              "$field": "field_272",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_273"
+            },
+            {
+              "$field": "field_273",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_274"
+            },
+            {
+              "$field": "field_274",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_275"
+            },
+            {
+              "$field": "field_275",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_276"
+            },
+            {
+              "$field": "field_276",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_277"
+            },
+            {
+              "$field": "field_277",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_278"
+            },
+            {
+              "$field": "field_278",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_279"
+        },
+        "location": {
+          "$field": "field_280"
+        },
+        "photographer": {
+          "$field": "field_281"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_282"
+            },
+            {
+              "$field": "field_283"
+            }
+          ],
+          [
+            {
+              "$field": "field_284"
+            },
+            {
+              "$field": "field_285"
+            }
+          ],
+          [
+            {
+              "$field": "field_286"
+            },
+            {
+              "$field": "field_287"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_288"
+        },
+        "concept": [
+          {
+            "$field": "field_289"
+          }
+        ],
+        "renovation": {
+          "$field": "field_290"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_525"
+        },
+        "alt": {
+          "$field": "field_525",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "tailored-in-stone",
+      "title": "Tailored In Stone",
+      "fields": [
+        {
+          "key": "field_059",
+          "section": "work · slide 2",
+          "label": "Tailored In Stone",
+          "type": "text",
+          "value": "Tailored In Stone"
+        },
+        {
+          "key": "field_060",
+          "section": "work · slide 2",
+          "label": "Tailored In Stone",
+          "type": "text",
+          "value": "Tailored In Stone"
+        },
+        {
+          "key": "field_061",
+          "section": "work · slide 2",
+          "label": "The design concept for this project centered on reconciling a contempora",
+          "type": "textarea",
+          "value": "The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture."
+        },
+        {
+          "key": "field_062",
+          "section": "work · slide 2",
+          "label": "Tailored In Stone project photograph",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-01.jpg",
+          "alt": "Tailored In Stone project photograph"
+        },
+        {
+          "key": "field_063",
+          "section": "work · slide 2",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_064",
+          "section": "work · slide 2",
+          "label": "Cherry Hills Village",
+          "type": "text",
+          "value": "Cherry Hills Village"
+        },
+        {
+          "key": "field_065",
+          "section": "work · slide 2",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_066",
+          "section": "work · slide 2",
+          "label": "Material and craft",
+          "type": "text",
+          "value": "Material and craft"
+        },
+        {
+          "key": "field_067",
+          "section": "work · slide 2",
+          "label": "#474037",
+          "type": "url",
+          "value": "#474037"
+        },
+        {
+          "key": "field_068",
+          "section": "work · slide 2",
+          "label": "Work / Material and craft",
+          "type": "text",
+          "value": "Work / Material and craft"
+        },
+        {
+          "key": "field_069",
+          "section": "work · slide 2",
+          "label": "Troy is so easy to work with.",
+          "type": "text",
+          "value": "Troy is so easy to work with."
+        },
+        {
+          "key": "field_070",
+          "section": "work · slide 2",
+          "label": "Bryson Clark · Google review",
+          "type": "text",
+          "value": "Bryson Clark · Google review"
+        },
+        {
+          "key": "field_291",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-01.jpg",
+          "alt": "Tailored In Stone — photograph 1"
+        },
+        {
+          "key": "field_292",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-02.jpg",
+          "alt": "Tailored In Stone — photograph 2"
+        },
+        {
+          "key": "field_293",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-03.jpg",
+          "alt": "Tailored In Stone — photograph 3"
+        },
+        {
+          "key": "field_294",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-04.jpg",
+          "alt": "Tailored In Stone — photograph 4"
+        },
+        {
+          "key": "field_295",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-05.jpg",
+          "alt": "Tailored In Stone — photograph 5"
+        },
+        {
+          "key": "field_296",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-06.jpg",
+          "alt": "Tailored In Stone — photograph 6"
+        },
+        {
+          "key": "field_297",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-07.jpg",
+          "alt": "Tailored In Stone — photograph 7"
+        },
+        {
+          "key": "field_298",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-08.jpg",
+          "alt": "Tailored In Stone — photograph 8"
+        },
+        {
+          "key": "field_299",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-09.jpg",
+          "alt": "Tailored In Stone — photograph 9"
+        },
+        {
+          "key": "field_300",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-10.jpg",
+          "alt": "Tailored In Stone — photograph 10"
+        },
+        {
+          "key": "field_301",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-11.jpg",
+          "alt": "Tailored In Stone — photograph 11"
+        },
+        {
+          "key": "field_302",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-12.jpg",
+          "alt": "Tailored In Stone — photograph 12"
+        },
+        {
+          "key": "field_303",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-13.jpg",
+          "alt": "Tailored In Stone — photograph 13"
+        },
+        {
+          "key": "field_304",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-14.jpg",
+          "alt": "Tailored In Stone — photograph 14"
+        },
+        {
+          "key": "field_305",
+          "section": "Portfolio · story 2",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-15.jpg",
+          "alt": "Tailored In Stone — photograph 15"
+        },
+        {
+          "key": "field_306",
+          "section": "Portfolio · story 2",
+          "label": "Tailored In Stone",
+          "type": "text",
+          "value": "Tailored In Stone"
+        },
+        {
+          "key": "field_307",
+          "section": "Portfolio · story 2",
+          "label": "Cherry Hills Village",
+          "type": "text",
+          "value": "Cherry Hills Village"
+        },
+        {
+          "key": "field_308",
+          "section": "Portfolio · story 2",
+          "label": "Photographer: Eric Lucero Photography",
+          "type": "text",
+          "value": "Photographer: Eric Lucero Photography"
+        },
+        {
+          "key": "field_309",
+          "section": "Portfolio · story 2",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_310",
+          "section": "Portfolio · story 2",
+          "label": "Cherry Hills Village",
+          "type": "text",
+          "value": "Cherry Hills Village"
+        },
+        {
+          "key": "field_311",
+          "section": "Portfolio · story 2",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_312",
+          "section": "Portfolio · story 2",
+          "label": "Large single-family residence",
+          "type": "text",
+          "value": "Large single-family residence"
+        },
+        {
+          "key": "field_313",
+          "section": "Portfolio · story 2",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_314",
+          "section": "Portfolio · story 2",
+          "label": "Full gut renovation with a complete re-configuration of the main floor",
+          "type": "text",
+          "value": "Full gut renovation with a complete re-configuration of the main floor"
+        },
+        {
+          "key": "field_315",
+          "section": "Portfolio · story 2",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_316",
+          "section": "Portfolio · story 2",
+          "label": "The design concept for this project centered on reconciling a contempora",
+          "type": "textarea",
+          "value": "The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture. The kitchen cabinetry incorporated a mix of materials across slab-style doors, including bleached walnut, velvet matte laminate, bronze metal, glass, and a plaster hood. Together, these elements introduced warmer, softer finishes within a contemporary application. In the primary bathroom, the soaking tub was clad in slabs of Calacatta Bluette marble. Vintage glass light fixtures were incorporated throughout the home to balance the more contemporary elements."
+        },
+        {
+          "key": "field_317",
+          "section": "Portfolio · story 2",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_526",
+          "section": "Portfolio · preview 2",
+          "label": "A wide kitchen view with the stone island, surrounding cabinets and sculptural lighting",
+          "type": "image",
+          "value": "/assets/study10-tailored-in-stone-04.jpg",
+          "alt": "A wide kitchen view with the stone island, surrounding cabinets and sculptural lighting"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_059"
+        },
+        "short": {
+          "$field": "field_060"
+        },
+        "description": {
+          "$field": "field_061"
+        },
+        "image": {
+          "$field": "field_062"
+        },
+        "alt": {
+          "$field": "field_062",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_063"
+            },
+            {
+              "$field": "field_064"
+            }
+          ],
+          [
+            {
+              "$field": "field_065"
+            },
+            {
+              "$field": "field_066"
+            }
+          ]
+        ],
+        "accent": "#e7c6a1",
+        "panel": {
+          "$field": "field_067"
+        },
+        "tag": {
+          "$field": "field_068"
+        },
+        "testimonial": {
+          "$field": "field_069"
+        },
+        "attribution": {
+          "$field": "field_070"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_291"
+            },
+            {
+              "$field": "field_291",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_292"
+            },
+            {
+              "$field": "field_292",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_293"
+            },
+            {
+              "$field": "field_293",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_294"
+            },
+            {
+              "$field": "field_294",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_295"
+            },
+            {
+              "$field": "field_295",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_296"
+            },
+            {
+              "$field": "field_296",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_297"
+            },
+            {
+              "$field": "field_297",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_298"
+            },
+            {
+              "$field": "field_298",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_299"
+            },
+            {
+              "$field": "field_299",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_300"
+            },
+            {
+              "$field": "field_300",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_301"
+            },
+            {
+              "$field": "field_301",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_302"
+            },
+            {
+              "$field": "field_302",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_303"
+            },
+            {
+              "$field": "field_303",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_304"
+            },
+            {
+              "$field": "field_304",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_305"
+            },
+            {
+              "$field": "field_305",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_306"
+        },
+        "location": {
+          "$field": "field_307"
+        },
+        "photographer": {
+          "$field": "field_308"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_309"
+            },
+            {
+              "$field": "field_310"
+            }
+          ],
+          [
+            {
+              "$field": "field_311"
+            },
+            {
+              "$field": "field_312"
+            }
+          ],
+          [
+            {
+              "$field": "field_313"
+            },
+            {
+              "$field": "field_314"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_315"
+        },
+        "concept": [
+          {
+            "$field": "field_316"
+          }
+        ],
+        "renovation": {
+          "$field": "field_317"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_526"
+        },
+        "alt": {
+          "$field": "field_526",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "adventures-in-moodsetting",
+      "title": "Adventures in Moodsetting",
+      "fields": [
+        {
+          "key": "field_071",
+          "section": "work · slide 3",
+          "label": "Adventures in Moodsetting",
+          "type": "text",
+          "value": "Adventures in Moodsetting"
+        },
+        {
+          "key": "field_072",
+          "section": "work · slide 3",
+          "label": "Adventures in Moodsetting",
+          "type": "text",
+          "value": "Adventures in Moodsetting"
+        },
+        {
+          "key": "field_073",
+          "section": "work · slide 3",
+          "label": "Deep reds, antiques, portraiture and low lighting play up the character ",
+          "type": "text",
+          "value": "Deep reds, antiques, portraiture and low lighting play up the character of this 1939 Tudor."
+        },
+        {
+          "key": "field_074",
+          "section": "work · slide 3",
+          "label": "Adventures in Moodsetting project photograph",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-01.jpg",
+          "alt": "Adventures in Moodsetting project photograph"
+        },
+        {
+          "key": "field_075",
+          "section": "work · slide 3",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_076",
+          "section": "work · slide 3",
+          "label": "Mayfair",
+          "type": "text",
+          "value": "Mayfair"
+        },
+        {
+          "key": "field_077",
+          "section": "work · slide 3",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_078",
+          "section": "work · slide 3",
+          "label": "Historic character",
+          "type": "text",
+          "value": "Historic character"
+        },
+        {
+          "key": "field_079",
+          "section": "work · slide 3",
+          "label": "#432b30",
+          "type": "url",
+          "value": "#432b30"
+        },
+        {
+          "key": "field_080",
+          "section": "work · slide 3",
+          "label": "Work / Historic character",
+          "type": "text",
+          "value": "Work / Historic character"
+        },
+        {
+          "key": "field_081",
+          "section": "work · slide 3",
+          "label": "From start to finish, a seamless process.",
+          "type": "text",
+          "value": "From start to finish, a seamless process."
+        },
+        {
+          "key": "field_082",
+          "section": "work · slide 3",
+          "label": "Nick Firth · Google review",
+          "type": "text",
+          "value": "Nick Firth · Google review"
+        },
+        {
+          "key": "field_318",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-01.jpg",
+          "alt": "Adventures in Moodsetting — photograph 1"
+        },
+        {
+          "key": "field_319",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-02.jpg",
+          "alt": "Adventures in Moodsetting — photograph 2"
+        },
+        {
+          "key": "field_320",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-03.jpg",
+          "alt": "Adventures in Moodsetting — photograph 3"
+        },
+        {
+          "key": "field_321",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-04.jpg",
+          "alt": "Adventures in Moodsetting — photograph 4"
+        },
+        {
+          "key": "field_322",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-05.jpg",
+          "alt": "Adventures in Moodsetting — photograph 5"
+        },
+        {
+          "key": "field_323",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-06.jpg",
+          "alt": "Adventures in Moodsetting — photograph 6"
+        },
+        {
+          "key": "field_324",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-07.jpg",
+          "alt": "Adventures in Moodsetting — photograph 7"
+        },
+        {
+          "key": "field_325",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-08.jpg",
+          "alt": "Adventures in Moodsetting — photograph 8"
+        },
+        {
+          "key": "field_326",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-09.jpg",
+          "alt": "Adventures in Moodsetting — photograph 9"
+        },
+        {
+          "key": "field_327",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-10.jpg",
+          "alt": "Adventures in Moodsetting — photograph 10"
+        },
+        {
+          "key": "field_328",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-11.jpg",
+          "alt": "Adventures in Moodsetting — photograph 11"
+        },
+        {
+          "key": "field_329",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-12.jpg",
+          "alt": "Adventures in Moodsetting — photograph 12"
+        },
+        {
+          "key": "field_330",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-13.jpg",
+          "alt": "Adventures in Moodsetting — photograph 13"
+        },
+        {
+          "key": "field_331",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-14.jpg",
+          "alt": "Adventures in Moodsetting — photograph 14"
+        },
+        {
+          "key": "field_332",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-15.jpg",
+          "alt": "Adventures in Moodsetting — photograph 15"
+        },
+        {
+          "key": "field_333",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 16",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-16.jpg",
+          "alt": "Adventures in Moodsetting — photograph 16"
+        },
+        {
+          "key": "field_334",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 17",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-17.jpg",
+          "alt": "Adventures in Moodsetting — photograph 17"
+        },
+        {
+          "key": "field_335",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 18",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-18.jpg",
+          "alt": "Adventures in Moodsetting — photograph 18"
+        },
+        {
+          "key": "field_336",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 19",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-19.jpg",
+          "alt": "Adventures in Moodsetting — photograph 19"
+        },
+        {
+          "key": "field_337",
+          "section": "Portfolio · story 3",
+          "label": "Gallery photograph 20",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-20.jpg",
+          "alt": "Adventures in Moodsetting — photograph 20"
+        },
+        {
+          "key": "field_338",
+          "section": "Portfolio · story 3",
+          "label": "Adventures in Moodsetting",
+          "type": "text",
+          "value": "Adventures in Moodsetting"
+        },
+        {
+          "key": "field_339",
+          "section": "Portfolio · story 3",
+          "label": "Denver, Colorado",
+          "type": "text",
+          "value": "Denver, Colorado"
+        },
+        {
+          "key": "field_340",
+          "section": "Portfolio · story 3",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_341",
+          "section": "Portfolio · story 3",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_342",
+          "section": "Portfolio · story 3",
+          "label": "Mayfair",
+          "type": "text",
+          "value": "Mayfair"
+        },
+        {
+          "key": "field_343",
+          "section": "Portfolio · story 3",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_344",
+          "section": "Portfolio · story 3",
+          "label": "Single-Family Residence",
+          "type": "text",
+          "value": "Single-Family Residence"
+        },
+        {
+          "key": "field_345",
+          "section": "Portfolio · story 3",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_346",
+          "section": "Portfolio · story 3",
+          "label": "Complete renovation and full-service furnishings, including the kitchen,",
+          "type": "textarea",
+          "value": "Complete renovation and full-service furnishings, including the kitchen, baths, interior selections, and historic design updates."
+        },
+        {
+          "key": "field_347",
+          "section": "Portfolio · story 3",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_348",
+          "section": "Portfolio · story 3",
+          "label": "Adventures in Moodsetting honors the character of a 1939 Tudor while add",
+          "type": "textarea",
+          "value": "Adventures in Moodsetting honors the character of a 1939 Tudor while adding a layered, moody, and artful point of view. Deep reds, antique pieces, portrait art, patterned surfaces, and dramatic lighting give the home a collected feel, with each room shaped to support intimate everyday living and memorable evenings with guests."
+        },
+        {
+          "key": "field_349",
+          "section": "Portfolio · story 3",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_527",
+          "section": "Portfolio · preview 3",
+          "label": "A wide view of the gold-toned living room with two seating areas and a chandelier",
+          "type": "image",
+          "value": "/assets/study10-adventures-in-moodsetting-10.jpg",
+          "alt": "A wide view of the gold-toned living room with two seating areas and a chandelier"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_071"
+        },
+        "short": {
+          "$field": "field_072"
+        },
+        "description": {
+          "$field": "field_073"
+        },
+        "image": {
+          "$field": "field_074"
+        },
+        "alt": {
+          "$field": "field_074",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_075"
+            },
+            {
+              "$field": "field_076"
+            }
+          ],
+          [
+            {
+              "$field": "field_077"
+            },
+            {
+              "$field": "field_078"
+            }
+          ]
+        ],
+        "accent": "#d1aeb5",
+        "panel": {
+          "$field": "field_079"
+        },
+        "tag": {
+          "$field": "field_080"
+        },
+        "testimonial": {
+          "$field": "field_081"
+        },
+        "attribution": {
+          "$field": "field_082"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_318"
+            },
+            {
+              "$field": "field_318",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_319"
+            },
+            {
+              "$field": "field_319",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_320"
+            },
+            {
+              "$field": "field_320",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_321"
+            },
+            {
+              "$field": "field_321",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_322"
+            },
+            {
+              "$field": "field_322",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_323"
+            },
+            {
+              "$field": "field_323",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_324"
+            },
+            {
+              "$field": "field_324",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_325"
+            },
+            {
+              "$field": "field_325",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_326"
+            },
+            {
+              "$field": "field_326",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_327"
+            },
+            {
+              "$field": "field_327",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_328"
+            },
+            {
+              "$field": "field_328",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_329"
+            },
+            {
+              "$field": "field_329",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_330"
+            },
+            {
+              "$field": "field_330",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_331"
+            },
+            {
+              "$field": "field_331",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_332"
+            },
+            {
+              "$field": "field_332",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_333"
+            },
+            {
+              "$field": "field_333",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_334"
+            },
+            {
+              "$field": "field_334",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_335"
+            },
+            {
+              "$field": "field_335",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_336"
+            },
+            {
+              "$field": "field_336",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_337"
+            },
+            {
+              "$field": "field_337",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_338"
+        },
+        "location": {
+          "$field": "field_339"
+        },
+        "photographer": {
+          "$field": "field_340"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_341"
+            },
+            {
+              "$field": "field_342"
+            }
+          ],
+          [
+            {
+              "$field": "field_343"
+            },
+            {
+              "$field": "field_344"
+            }
+          ],
+          [
+            {
+              "$field": "field_345"
+            },
+            {
+              "$field": "field_346"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_347"
+        },
+        "concept": [
+          {
+            "$field": "field_348"
+          }
+        ],
+        "renovation": {
+          "$field": "field_349"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_527"
+        },
+        "alt": {
+          "$field": "field_527",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "parlors-power",
+      "title": "Parlors & Power",
+      "fields": [
+        {
+          "key": "field_083",
+          "section": "work · slide 4",
+          "label": "Parlors &amp; Power",
+          "type": "text",
+          "value": "Parlors &amp; Power"
+        },
+        {
+          "key": "field_084",
+          "section": "work · slide 4",
+          "label": "Parlors &amp; Power",
+          "type": "text",
+          "value": "Parlors &amp; Power"
+        },
+        {
+          "key": "field_085",
+          "section": "work · slide 4",
+          "label": "An 1880 Second Empire house pairs stained glass, dark trim and mural wal",
+          "type": "textarea",
+          "value": "An 1880 Second Empire house pairs stained glass, dark trim and mural walls with boldly patterned textiles and dramatic lighting."
+        },
+        {
+          "key": "field_086",
+          "section": "work · slide 4",
+          "label": "Parlors &amp; Power project photograph",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-01.jpg",
+          "alt": "Parlors &amp; Power project photograph"
+        },
+        {
+          "key": "field_087",
+          "section": "work · slide 4",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_088",
+          "section": "work · slide 4",
+          "label": "Curtis Park",
+          "type": "text",
+          "value": "Curtis Park"
+        },
+        {
+          "key": "field_089",
+          "section": "work · slide 4",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_090",
+          "section": "work · slide 4",
+          "label": "Historic architecture",
+          "type": "text",
+          "value": "Historic architecture"
+        },
+        {
+          "key": "field_091",
+          "section": "work · slide 4",
+          "label": "#2b3630",
+          "type": "url",
+          "value": "#2b3630"
+        },
+        {
+          "key": "field_092",
+          "section": "work · slide 4",
+          "label": "Work / Historic architecture",
+          "type": "text",
+          "value": "Work / Historic architecture"
+        },
+        {
+          "key": "field_093",
+          "section": "work · slide 4",
+          "label": "The entire team is competent, diligent and easy to work with.",
+          "type": "text",
+          "value": "The entire team is competent, diligent and easy to work with."
+        },
+        {
+          "key": "field_094",
+          "section": "work · slide 4",
+          "label": "Garrett Smith · Google review",
+          "type": "text",
+          "value": "Garrett Smith · Google review"
+        },
+        {
+          "key": "field_350",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-01.jpg",
+          "alt": "Parlors &amp; Power — photograph 1"
+        },
+        {
+          "key": "field_351",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-02.jpg",
+          "alt": "Parlors &amp; Power — photograph 2"
+        },
+        {
+          "key": "field_352",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-03.jpg",
+          "alt": "Parlors &amp; Power — photograph 3"
+        },
+        {
+          "key": "field_353",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-04.jpg",
+          "alt": "Parlors &amp; Power — photograph 4"
+        },
+        {
+          "key": "field_354",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-05.jpg",
+          "alt": "Parlors &amp; Power — photograph 5"
+        },
+        {
+          "key": "field_355",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-06.jpg",
+          "alt": "Parlors &amp; Power — photograph 6"
+        },
+        {
+          "key": "field_356",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-07.jpg",
+          "alt": "Parlors &amp; Power — photograph 7"
+        },
+        {
+          "key": "field_357",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-08.jpg",
+          "alt": "Parlors &amp; Power — photograph 8"
+        },
+        {
+          "key": "field_358",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-09.jpg",
+          "alt": "Parlors &amp; Power — photograph 9"
+        },
+        {
+          "key": "field_359",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-10.jpg",
+          "alt": "Parlors &amp; Power — photograph 10"
+        },
+        {
+          "key": "field_360",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-11.jpg",
+          "alt": "Parlors &amp; Power — photograph 11"
+        },
+        {
+          "key": "field_361",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-12.jpg",
+          "alt": "Parlors &amp; Power — photograph 12"
+        },
+        {
+          "key": "field_362",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-13.jpg",
+          "alt": "Parlors &amp; Power — photograph 13"
+        },
+        {
+          "key": "field_363",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-14.jpg",
+          "alt": "Parlors &amp; Power — photograph 14"
+        },
+        {
+          "key": "field_364",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-15.jpg",
+          "alt": "Parlors &amp; Power — photograph 15"
+        },
+        {
+          "key": "field_365",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 16",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-16.jpg",
+          "alt": "Parlors &amp; Power — photograph 16"
+        },
+        {
+          "key": "field_366",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 17",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-17.jpg",
+          "alt": "Parlors &amp; Power — photograph 17"
+        },
+        {
+          "key": "field_367",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 18",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-18.jpg",
+          "alt": "Parlors &amp; Power — photograph 18"
+        },
+        {
+          "key": "field_368",
+          "section": "Portfolio · story 4",
+          "label": "Gallery photograph 19",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-19.jpg",
+          "alt": "Parlors &amp; Power — photograph 19"
+        },
+        {
+          "key": "field_369",
+          "section": "Portfolio · story 4",
+          "label": "Parlors &amp; Power",
+          "type": "text",
+          "value": "Parlors &amp; Power"
+        },
+        {
+          "key": "field_370",
+          "section": "Portfolio · story 4",
+          "label": "Denver, Colorado",
+          "type": "text",
+          "value": "Denver, Colorado"
+        },
+        {
+          "key": "field_371",
+          "section": "Portfolio · story 4",
+          "label": "Photographer: Emily Minton Redfield",
+          "type": "text",
+          "value": "Photographer: Emily Minton Redfield"
+        },
+        {
+          "key": "field_372",
+          "section": "Portfolio · story 4",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_373",
+          "section": "Portfolio · story 4",
+          "label": "Curtis Park",
+          "type": "text",
+          "value": "Curtis Park"
+        },
+        {
+          "key": "field_374",
+          "section": "Portfolio · story 4",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_375",
+          "section": "Portfolio · story 4",
+          "label": "Historic Single Family Residence",
+          "type": "text",
+          "value": "Historic Single Family Residence"
+        },
+        {
+          "key": "field_376",
+          "section": "Portfolio · story 4",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_377",
+          "section": "Portfolio · story 4",
+          "label": "Complete home renovation and full-service furnishings",
+          "type": "text",
+          "value": "Complete home renovation and full-service furnishings"
+        },
+        {
+          "key": "field_378",
+          "section": "Portfolio · story 4",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_379",
+          "section": "Portfolio · story 4",
+          "label": "Parlors &amp; Power reimagines an 1880 Second Empire-style residence wit",
+          "type": "textarea",
+          "value": "Parlors &amp; Power reimagines an 1880 Second Empire-style residence with bold color, historic character, patterned textiles, dramatic lighting, and a strong mix of vintage and contemporary pieces. Dark trim, stained glass, mural walls, rich finishes, and expressive furnishings give the home a powerful sense of story while still respecting its original architecture."
+        },
+        {
+          "key": "field_380",
+          "section": "Portfolio · story 4",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_528",
+          "section": "Portfolio · preview 4",
+          "label": "The full sitting area with dark trim, windows and layered seating",
+          "type": "image",
+          "value": "/assets/study10-parlors-power-05.jpg",
+          "alt": "The full sitting area with dark trim, windows and layered seating"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_083"
+        },
+        "short": {
+          "$field": "field_084"
+        },
+        "description": {
+          "$field": "field_085"
+        },
+        "image": {
+          "$field": "field_086"
+        },
+        "alt": {
+          "$field": "field_086",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_087"
+            },
+            {
+              "$field": "field_088"
+            }
+          ],
+          [
+            {
+              "$field": "field_089"
+            },
+            {
+              "$field": "field_090"
+            }
+          ]
+        ],
+        "accent": "#aed0be",
+        "panel": {
+          "$field": "field_091"
+        },
+        "tag": {
+          "$field": "field_092"
+        },
+        "testimonial": {
+          "$field": "field_093"
+        },
+        "attribution": {
+          "$field": "field_094"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_350"
+            },
+            {
+              "$field": "field_350",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_351"
+            },
+            {
+              "$field": "field_351",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_352"
+            },
+            {
+              "$field": "field_352",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_353"
+            },
+            {
+              "$field": "field_353",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_354"
+            },
+            {
+              "$field": "field_354",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_355"
+            },
+            {
+              "$field": "field_355",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_356"
+            },
+            {
+              "$field": "field_356",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_357"
+            },
+            {
+              "$field": "field_357",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_358"
+            },
+            {
+              "$field": "field_358",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_359"
+            },
+            {
+              "$field": "field_359",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_360"
+            },
+            {
+              "$field": "field_360",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_361"
+            },
+            {
+              "$field": "field_361",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_362"
+            },
+            {
+              "$field": "field_362",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_363"
+            },
+            {
+              "$field": "field_363",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_364"
+            },
+            {
+              "$field": "field_364",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_365"
+            },
+            {
+              "$field": "field_365",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_366"
+            },
+            {
+              "$field": "field_366",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_367"
+            },
+            {
+              "$field": "field_367",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_368"
+            },
+            {
+              "$field": "field_368",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_369"
+        },
+        "location": {
+          "$field": "field_370"
+        },
+        "photographer": {
+          "$field": "field_371"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_372"
+            },
+            {
+              "$field": "field_373"
+            }
+          ],
+          [
+            {
+              "$field": "field_374"
+            },
+            {
+              "$field": "field_375"
+            }
+          ],
+          [
+            {
+              "$field": "field_376"
+            },
+            {
+              "$field": "field_377"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_378"
+        },
+        "concept": [
+          {
+            "$field": "field_379"
+          }
+        ],
+        "renovation": {
+          "$field": "field_380"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_528"
+        },
+        "alt": {
+          "$field": "field_528",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "beyond-the-pale",
+      "title": "Beyond the Pale",
+      "fields": [
+        {
+          "key": "field_095",
+          "section": "work · slide 5",
+          "label": "Beyond the Pale",
+          "type": "text",
+          "value": "Beyond the Pale"
+        },
+        {
+          "key": "field_096",
+          "section": "work · slide 5",
+          "label": "Beyond the Pale",
+          "type": "text",
+          "value": "Beyond the Pale"
+        },
+        {
+          "key": "field_097",
+          "section": "work · slide 5",
+          "label": "Soft taupe, misty grey and cream sit alongside brass and natural materia",
+          "type": "text",
+          "value": "Soft taupe, misty grey and cream sit alongside brass and natural materials."
+        },
+        {
+          "key": "field_098",
+          "section": "work · slide 5",
+          "label": "Beyond the Pale project photograph",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-01.jpg",
+          "alt": "Beyond the Pale project photograph"
+        },
+        {
+          "key": "field_099",
+          "section": "work · slide 5",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_100",
+          "section": "work · slide 5",
+          "label": "Castle Pines",
+          "type": "text",
+          "value": "Castle Pines"
+        },
+        {
+          "key": "field_101",
+          "section": "work · slide 5",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_102",
+          "section": "work · slide 5",
+          "label": "Quiet texture",
+          "type": "text",
+          "value": "Quiet texture"
+        },
+        {
+          "key": "field_103",
+          "section": "work · slide 5",
+          "label": "#504840",
+          "type": "url",
+          "value": "#504840"
+        },
+        {
+          "key": "field_104",
+          "section": "work · slide 5",
+          "label": "Work / Quiet texture",
+          "type": "text",
+          "value": "Work / Quiet texture"
+        },
+        {
+          "key": "field_105",
+          "section": "work · slide 5",
+          "label": "From the very beginning, their design expertise stood out.",
+          "type": "text",
+          "value": "From the very beginning, their design expertise stood out."
+        },
+        {
+          "key": "field_106",
+          "section": "work · slide 5",
+          "label": "Lewis Poynter · Google review",
+          "type": "text",
+          "value": "Lewis Poynter · Google review"
+        },
+        {
+          "key": "field_381",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-01.jpg",
+          "alt": "Beyond the Pale — photograph 1"
+        },
+        {
+          "key": "field_382",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-02.jpg",
+          "alt": "Beyond the Pale — photograph 2"
+        },
+        {
+          "key": "field_383",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-03.jpg",
+          "alt": "Beyond the Pale — photograph 3"
+        },
+        {
+          "key": "field_384",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-04.jpg",
+          "alt": "Beyond the Pale — photograph 4"
+        },
+        {
+          "key": "field_385",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-05.jpg",
+          "alt": "Beyond the Pale — photograph 5"
+        },
+        {
+          "key": "field_386",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-06.jpg",
+          "alt": "Beyond the Pale — photograph 6"
+        },
+        {
+          "key": "field_387",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-07.jpg",
+          "alt": "Beyond the Pale — photograph 7"
+        },
+        {
+          "key": "field_388",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-08.jpg",
+          "alt": "Beyond the Pale — photograph 8"
+        },
+        {
+          "key": "field_389",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-09.jpg",
+          "alt": "Beyond the Pale — photograph 9"
+        },
+        {
+          "key": "field_390",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-10.jpg",
+          "alt": "Beyond the Pale — photograph 10"
+        },
+        {
+          "key": "field_391",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-11.jpg",
+          "alt": "Beyond the Pale — photograph 11"
+        },
+        {
+          "key": "field_392",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-12.jpg",
+          "alt": "Beyond the Pale — photograph 12"
+        },
+        {
+          "key": "field_393",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-13.jpg",
+          "alt": "Beyond the Pale — photograph 13"
+        },
+        {
+          "key": "field_394",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-14.jpg",
+          "alt": "Beyond the Pale — photograph 14"
+        },
+        {
+          "key": "field_395",
+          "section": "Portfolio · story 5",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-15.jpg",
+          "alt": "Beyond the Pale — photograph 15"
+        },
+        {
+          "key": "field_396",
+          "section": "Portfolio · story 5",
+          "label": "Beyond the Pale",
+          "type": "text",
+          "value": "Beyond the Pale"
+        },
+        {
+          "key": "field_397",
+          "section": "Portfolio · story 5",
+          "label": "Castle Pines, Colorado",
+          "type": "text",
+          "value": "Castle Pines, Colorado"
+        },
+        {
+          "key": "field_398",
+          "section": "Portfolio · story 5",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_399",
+          "section": "Portfolio · story 5",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_400",
+          "section": "Portfolio · story 5",
+          "label": "Castle Pines",
+          "type": "text",
+          "value": "Castle Pines"
+        },
+        {
+          "key": "field_401",
+          "section": "Portfolio · story 5",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_402",
+          "section": "Portfolio · story 5",
+          "label": "Single-Family Residence",
+          "type": "text",
+          "value": "Single-Family Residence"
+        },
+        {
+          "key": "field_403",
+          "section": "Portfolio · story 5",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_404",
+          "section": "Portfolio · story 5",
+          "label": "Complete home renovation and full-service furnishings, including the kit",
+          "type": "textarea",
+          "value": "Complete home renovation and full-service furnishings, including the kitchen, baths, space planning, and interior selections."
+        },
+        {
+          "key": "field_405",
+          "section": "Portfolio · story 5",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_406",
+          "section": "Portfolio · story 5",
+          "label": "Beyond the Pale was designed as a calm, textural retreat with soft taupe",
+          "type": "textarea",
+          "value": "Beyond the Pale was designed as a calm, textural retreat with soft taupes, misty grays, creamy whites, brass accents, and organic materials throughout. The redesigned flow opens the home for easier living. At the same time, layered fabrics, sculptural details, and refined furnishings create a quiet sense of luxury that feels relaxed, warm, and connected to the Castle Pines setting."
+        },
+        {
+          "key": "field_407",
+          "section": "Portfolio · story 5",
+          "label": "Renovation by: Stone Draft Homes LLC",
+          "type": "text",
+          "value": "Renovation by: Stone Draft Homes LLC"
+        },
+        {
+          "key": "field_529",
+          "section": "Portfolio · preview 5",
+          "label": "A wide view of the pale living room with a fireplace, tall windows and layered seating",
+          "type": "image",
+          "value": "/assets/study10-beyond-the-pale-02.jpg",
+          "alt": "A wide view of the pale living room with a fireplace, tall windows and layered seating"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_095"
+        },
+        "short": {
+          "$field": "field_096"
+        },
+        "description": {
+          "$field": "field_097"
+        },
+        "image": {
+          "$field": "field_098"
+        },
+        "alt": {
+          "$field": "field_098",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_099"
+            },
+            {
+              "$field": "field_100"
+            }
+          ],
+          [
+            {
+              "$field": "field_101"
+            },
+            {
+              "$field": "field_102"
+            }
+          ]
+        ],
+        "accent": "#edcfaa",
+        "panel": {
+          "$field": "field_103"
+        },
+        "tag": {
+          "$field": "field_104"
+        },
+        "testimonial": {
+          "$field": "field_105"
+        },
+        "attribution": {
+          "$field": "field_106"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_381"
+            },
+            {
+              "$field": "field_381",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_382"
+            },
+            {
+              "$field": "field_382",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_383"
+            },
+            {
+              "$field": "field_383",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_384"
+            },
+            {
+              "$field": "field_384",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_385"
+            },
+            {
+              "$field": "field_385",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_386"
+            },
+            {
+              "$field": "field_386",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_387"
+            },
+            {
+              "$field": "field_387",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_388"
+            },
+            {
+              "$field": "field_388",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_389"
+            },
+            {
+              "$field": "field_389",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_390"
+            },
+            {
+              "$field": "field_390",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_391"
+            },
+            {
+              "$field": "field_391",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_392"
+            },
+            {
+              "$field": "field_392",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_393"
+            },
+            {
+              "$field": "field_393",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_394"
+            },
+            {
+              "$field": "field_394",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_395"
+            },
+            {
+              "$field": "field_395",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_396"
+        },
+        "location": {
+          "$field": "field_397"
+        },
+        "photographer": {
+          "$field": "field_398"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_399"
+            },
+            {
+              "$field": "field_400"
+            }
+          ],
+          [
+            {
+              "$field": "field_401"
+            },
+            {
+              "$field": "field_402"
+            }
+          ],
+          [
+            {
+              "$field": "field_403"
+            },
+            {
+              "$field": "field_404"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_405"
+        },
+        "concept": [
+          {
+            "$field": "field_406"
+          }
+        ],
+        "renovation": {
+          "$field": "field_407"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_529"
+        },
+        "alt": {
+          "$field": "field_529",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "midcentury-globetrotter",
+      "title": "Midcentury Globetrotter",
+      "fields": [
+        {
+          "key": "field_107",
+          "section": "work · slide 6",
+          "label": "Midcentury Globetrotter",
+          "type": "text",
+          "value": "Midcentury Globetrotter"
+        },
+        {
+          "key": "field_108",
+          "section": "work · slide 6",
+          "label": "Midcentury Globetrotter",
+          "type": "text",
+          "value": "Midcentury Globetrotter"
+        },
+        {
+          "key": "field_109",
+          "section": "work · slide 6",
+          "label": "Clean midcentury shapes meet warm wood, black accents and pieces collect",
+          "type": "text",
+          "value": "Clean midcentury shapes meet warm wood, black accents and pieces collected on travels."
+        },
+        {
+          "key": "field_110",
+          "section": "work · slide 6",
+          "label": "Midcentury Globetrotter project photograph",
+          "type": "image",
+          "value": "/assets/study10-midcentury-globetrotter-01.jpg",
+          "alt": "Midcentury Globetrotter project photograph"
+        },
+        {
+          "key": "field_111",
+          "section": "work · slide 6",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_112",
+          "section": "work · slide 6",
+          "label": "Wash Park",
+          "type": "text",
+          "value": "Wash Park"
+        },
+        {
+          "key": "field_113",
+          "section": "work · slide 6",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_114",
+          "section": "work · slide 6",
+          "label": "Collected modernism",
+          "type": "text",
+          "value": "Collected modernism"
+        },
+        {
+          "key": "field_115",
+          "section": "work · slide 6",
+          "label": "#37353a",
+          "type": "url",
+          "value": "#37353a"
+        },
+        {
+          "key": "field_116",
+          "section": "work · slide 6",
+          "label": "Work / Collected modernism",
+          "type": "text",
+          "value": "Work / Collected modernism"
+        },
+        {
+          "key": "field_117",
+          "section": "work · slide 6",
+          "label": "Their team is exceptionally organized, communicative, passionate and ded",
+          "type": "text",
+          "value": "Their team is exceptionally organized, communicative, passionate and dedicated to their craft."
+        },
+        {
+          "key": "field_118",
+          "section": "work · slide 6",
+          "label": "Bryony Brandt · Google review",
+          "type": "text",
+          "value": "Bryony Brandt · Google review"
+        },
+        {
+          "key": "field_408",
+          "section": "Portfolio · story 6",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-midcentury-globetrotter-01.jpg",
+          "alt": "Midcentury Globetrotter — photograph 1"
+        },
+        {
+          "key": "field_409",
+          "section": "Portfolio · story 6",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-midcentury-globetrotter-02.jpg",
+          "alt": "Midcentury Globetrotter — photograph 2"
+        },
+        {
+          "key": "field_410",
+          "section": "Portfolio · story 6",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-midcentury-globetrotter-03.jpg",
+          "alt": "Midcentury Globetrotter — photograph 3"
+        },
+        {
+          "key": "field_411",
+          "section": "Portfolio · story 6",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-midcentury-globetrotter-04.jpg",
+          "alt": "Midcentury Globetrotter — photograph 4"
+        },
+        {
+          "key": "field_412",
+          "section": "Portfolio · story 6",
+          "label": "Midcentury Globetrotter",
+          "type": "text",
+          "value": "Midcentury Globetrotter"
+        },
+        {
+          "key": "field_413",
+          "section": "Portfolio · story 6",
+          "label": "Denver, Colorado",
+          "type": "text",
+          "value": "Denver, Colorado"
+        },
+        {
+          "key": "field_414",
+          "section": "Portfolio · story 6",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_415",
+          "section": "Portfolio · story 6",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_416",
+          "section": "Portfolio · story 6",
+          "label": "Wash Park",
+          "type": "text",
+          "value": "Wash Park"
+        },
+        {
+          "key": "field_417",
+          "section": "Portfolio · story 6",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_418",
+          "section": "Portfolio · story 6",
+          "label": "Single-Family Residence",
+          "type": "text",
+          "value": "Single-Family Residence"
+        },
+        {
+          "key": "field_419",
+          "section": "Portfolio · story 6",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_420",
+          "section": "Portfolio · story 6",
+          "label": "Overall Interior Design in a Multi-phased Project",
+          "type": "text",
+          "value": "Overall Interior Design in a Multi-phased Project"
+        },
+        {
+          "key": "field_421",
+          "section": "Portfolio · story 6",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_422",
+          "section": "Portfolio · story 6",
+          "label": "Midcentury Globetrotter blends clean midcentury lines with warm wood, bl",
+          "type": "textarea",
+          "value": "Midcentury Globetrotter blends clean midcentury lines with warm wood, black accents, sculptural objects, and collected pieces from around the globe. The design stays edited and refined, allowing the furnishings, art, and travel-inspired details to bring character without overwhelming the home’s calm, modern rhythm."
+        },
+        {
+          "key": "field_423",
+          "section": "Portfolio · story 6",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_530",
+          "section": "Portfolio · preview 6",
+          "label": "The dining area with a timber table, black chairs and a long black wall light",
+          "type": "image",
+          "value": "/assets/study10-midcentury-globetrotter-03.jpg",
+          "alt": "The dining area with a timber table, black chairs and a long black wall light"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_107"
+        },
+        "short": {
+          "$field": "field_108"
+        },
+        "description": {
+          "$field": "field_109"
+        },
+        "image": {
+          "$field": "field_110"
+        },
+        "alt": {
+          "$field": "field_110",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_111"
+            },
+            {
+              "$field": "field_112"
+            }
+          ],
+          [
+            {
+              "$field": "field_113"
+            },
+            {
+              "$field": "field_114"
+            }
+          ]
+        ],
+        "accent": "#bcaed0",
+        "panel": {
+          "$field": "field_115"
+        },
+        "tag": {
+          "$field": "field_116"
+        },
+        "testimonial": {
+          "$field": "field_117"
+        },
+        "attribution": {
+          "$field": "field_118"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_408"
+            },
+            {
+              "$field": "field_408",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_409"
+            },
+            {
+              "$field": "field_409",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_410"
+            },
+            {
+              "$field": "field_410",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_411"
+            },
+            {
+              "$field": "field_411",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_412"
+        },
+        "location": {
+          "$field": "field_413"
+        },
+        "photographer": {
+          "$field": "field_414"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_415"
+            },
+            {
+              "$field": "field_416"
+            }
+          ],
+          [
+            {
+              "$field": "field_417"
+            },
+            {
+              "$field": "field_418"
+            }
+          ],
+          [
+            {
+              "$field": "field_419"
+            },
+            {
+              "$field": "field_420"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_421"
+        },
+        "concept": [
+          {
+            "$field": "field_422"
+          }
+        ],
+        "renovation": {
+          "$field": "field_423"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_530"
+        },
+        "alt": {
+          "$field": "field_530",
+          "alt": true
+        },
+        "position": "50% 62%"
+      }
+    },
+    {
+      "slug": "in-the-studio",
+      "title": "In the Studio",
+      "fields": [
+        {
+          "key": "field_119",
+          "section": "work · slide 7",
+          "label": "In the Studio",
+          "type": "text",
+          "value": "In the Studio"
+        },
+        {
+          "key": "field_120",
+          "section": "work · slide 7",
+          "label": "In the Studio",
+          "type": "text",
+          "value": "In the Studio"
+        },
+        {
+          "key": "field_121",
+          "section": "work · slide 7",
+          "label": "The Rivington Marx workspace puts the firm’s approach on display.",
+          "type": "text",
+          "value": "The Rivington Marx workspace puts the firm’s approach on display."
+        },
+        {
+          "key": "field_122",
+          "section": "work · slide 7",
+          "label": "In the Studio project photograph",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-01.jpg",
+          "alt": "In the Studio project photograph"
+        },
+        {
+          "key": "field_123",
+          "section": "work · slide 7",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_124",
+          "section": "work · slide 7",
+          "label": "Speer Neighborhood",
+          "type": "text",
+          "value": "Speer Neighborhood"
+        },
+        {
+          "key": "field_125",
+          "section": "work · slide 7",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_126",
+          "section": "work · slide 7",
+          "label": "Studio interiors",
+          "type": "text",
+          "value": "Studio interiors"
+        },
+        {
+          "key": "field_127",
+          "section": "work · slide 7",
+          "label": "#3b3029",
+          "type": "url",
+          "value": "#3b3029"
+        },
+        {
+          "key": "field_128",
+          "section": "work · slide 7",
+          "label": "Work / Studio interiors",
+          "type": "text",
+          "value": "Work / Studio interiors"
+        },
+        {
+          "key": "field_129",
+          "section": "work · slide 7",
+          "label": "Troy is so easy to work with.",
+          "type": "text",
+          "value": "Troy is so easy to work with."
+        },
+        {
+          "key": "field_130",
+          "section": "work · slide 7",
+          "label": "Bryson Clark · Google review",
+          "type": "text",
+          "value": "Bryson Clark · Google review"
+        },
+        {
+          "key": "field_424",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-01.jpg",
+          "alt": "In the Studio — photograph 1"
+        },
+        {
+          "key": "field_425",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-02.jpg",
+          "alt": "In the Studio — photograph 2"
+        },
+        {
+          "key": "field_426",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-03.jpg",
+          "alt": "In the Studio — photograph 3"
+        },
+        {
+          "key": "field_427",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-04.jpg",
+          "alt": "In the Studio — photograph 4"
+        },
+        {
+          "key": "field_428",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-05.jpg",
+          "alt": "In the Studio — photograph 5"
+        },
+        {
+          "key": "field_429",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-06.jpg",
+          "alt": "In the Studio — photograph 6"
+        },
+        {
+          "key": "field_430",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-07.jpg",
+          "alt": "In the Studio — photograph 7"
+        },
+        {
+          "key": "field_431",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-08.jpg",
+          "alt": "In the Studio — photograph 8"
+        },
+        {
+          "key": "field_432",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-09.jpg",
+          "alt": "In the Studio — photograph 9"
+        },
+        {
+          "key": "field_433",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-10.jpg",
+          "alt": "In the Studio — photograph 10"
+        },
+        {
+          "key": "field_434",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-11.jpg",
+          "alt": "In the Studio — photograph 11"
+        },
+        {
+          "key": "field_435",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-12.jpg",
+          "alt": "In the Studio — photograph 12"
+        },
+        {
+          "key": "field_436",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-13.jpg",
+          "alt": "In the Studio — photograph 13"
+        },
+        {
+          "key": "field_437",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-14.jpg",
+          "alt": "In the Studio — photograph 14"
+        },
+        {
+          "key": "field_438",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-15.jpg",
+          "alt": "In the Studio — photograph 15"
+        },
+        {
+          "key": "field_439",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 16",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-16.jpg",
+          "alt": "In the Studio — photograph 16"
+        },
+        {
+          "key": "field_440",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 17",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-17.jpg",
+          "alt": "In the Studio — photograph 17"
+        },
+        {
+          "key": "field_441",
+          "section": "Portfolio · story 7",
+          "label": "Gallery photograph 18",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-18.jpg",
+          "alt": "In the Studio — photograph 18"
+        },
+        {
+          "key": "field_442",
+          "section": "Portfolio · story 7",
+          "label": "In the Studio",
+          "type": "text",
+          "value": "In the Studio"
+        },
+        {
+          "key": "field_443",
+          "section": "Portfolio · story 7",
+          "label": "Denver, Colorado",
+          "type": "text",
+          "value": "Denver, Colorado"
+        },
+        {
+          "key": "field_444",
+          "section": "Portfolio · story 7",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_445",
+          "section": "Portfolio · story 7",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_446",
+          "section": "Portfolio · story 7",
+          "label": "Speer Neighborhood",
+          "type": "text",
+          "value": "Speer Neighborhood"
+        },
+        {
+          "key": "field_447",
+          "section": "Portfolio · story 7",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_448",
+          "section": "Portfolio · story 7",
+          "label": "Commercial",
+          "type": "text",
+          "value": "Commercial"
+        },
+        {
+          "key": "field_449",
+          "section": "Portfolio · story 7",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_450",
+          "section": "Portfolio · story 7",
+          "label": "Complete Renovation and Furnishings",
+          "type": "text",
+          "value": "Complete Renovation and Furnishings"
+        },
+        {
+          "key": "field_451",
+          "section": "Portfolio · story 7",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_452",
+          "section": "Portfolio · story 7",
+          "label": "In The Studio turns the Rivington Marx workspace into a living expressio",
+          "type": "textarea",
+          "value": "In The Studio turns the Rivington Marx workspace into a living expression of the firm’s design point of view. Handwoven wall-coverings, specialty paint finishes, dramatic lighting, vintage pieces, one-of-a-kind objects, and a jewel-box powder room create a studio that feels creative, tactile, and deeply personal."
+        },
+        {
+          "key": "field_453",
+          "section": "Portfolio · story 7",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_531",
+          "section": "Portfolio · preview 7",
+          "label": "A wide view of the studio lounge with patterned walls, seating and a rug",
+          "type": "image",
+          "value": "/assets/study10-in-the-studio-01.jpg",
+          "alt": "A wide view of the studio lounge with patterned walls, seating and a rug"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_119"
+        },
+        "short": {
+          "$field": "field_120"
+        },
+        "description": {
+          "$field": "field_121"
+        },
+        "image": {
+          "$field": "field_122"
+        },
+        "alt": {
+          "$field": "field_122",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_123"
+            },
+            {
+              "$field": "field_124"
+            }
+          ],
+          [
+            {
+              "$field": "field_125"
+            },
+            {
+              "$field": "field_126"
+            }
+          ]
+        ],
+        "accent": "#e7b993",
+        "panel": {
+          "$field": "field_127"
+        },
+        "tag": {
+          "$field": "field_128"
+        },
+        "testimonial": {
+          "$field": "field_129"
+        },
+        "attribution": {
+          "$field": "field_130"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_424"
+            },
+            {
+              "$field": "field_424",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_425"
+            },
+            {
+              "$field": "field_425",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_426"
+            },
+            {
+              "$field": "field_426",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_427"
+            },
+            {
+              "$field": "field_427",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_428"
+            },
+            {
+              "$field": "field_428",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_429"
+            },
+            {
+              "$field": "field_429",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_430"
+            },
+            {
+              "$field": "field_430",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_431"
+            },
+            {
+              "$field": "field_431",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_432"
+            },
+            {
+              "$field": "field_432",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_433"
+            },
+            {
+              "$field": "field_433",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_434"
+            },
+            {
+              "$field": "field_434",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_435"
+            },
+            {
+              "$field": "field_435",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_436"
+            },
+            {
+              "$field": "field_436",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_437"
+            },
+            {
+              "$field": "field_437",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_438"
+            },
+            {
+              "$field": "field_438",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_439"
+            },
+            {
+              "$field": "field_439",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_440"
+            },
+            {
+              "$field": "field_440",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_441"
+            },
+            {
+              "$field": "field_441",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_442"
+        },
+        "location": {
+          "$field": "field_443"
+        },
+        "photographer": {
+          "$field": "field_444"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_445"
+            },
+            {
+              "$field": "field_446"
+            }
+          ],
+          [
+            {
+              "$field": "field_447"
+            },
+            {
+              "$field": "field_448"
+            }
+          ],
+          [
+            {
+              "$field": "field_449"
+            },
+            {
+              "$field": "field_450"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_451"
+        },
+        "concept": [
+          {
+            "$field": "field_452"
+          }
+        ],
+        "renovation": {
+          "$field": "field_453"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_531"
+        },
+        "alt": {
+          "$field": "field_531",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "east-meets-rest",
+      "title": "East Meets Rest",
+      "fields": [
+        {
+          "key": "field_131",
+          "section": "work · slide 8",
+          "label": "East Meets Rest",
+          "type": "text",
+          "value": "East Meets Rest"
+        },
+        {
+          "key": "field_132",
+          "section": "work · slide 8",
+          "label": "East Meets Rest",
+          "type": "text",
+          "value": "East Meets Rest"
+        },
+        {
+          "key": "field_133",
+          "section": "work · slide 8",
+          "label": "Warm neutrals, deep blues and brass set the tone.",
+          "type": "text",
+          "value": "Warm neutrals, deep blues and brass set the tone."
+        },
+        {
+          "key": "field_134",
+          "section": "work · slide 8",
+          "label": "East Meets Rest project photograph",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-01.jpg",
+          "alt": "East Meets Rest project photograph"
+        },
+        {
+          "key": "field_135",
+          "section": "work · slide 8",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_136",
+          "section": "work · slide 8",
+          "label": "Buffalo Ridge Estates in Castle Pines",
+          "type": "text",
+          "value": "Buffalo Ridge Estates in Castle Pines"
+        },
+        {
+          "key": "field_137",
+          "section": "work · slide 8",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_138",
+          "section": "work · slide 8",
+          "label": "Layered furnishings",
+          "type": "text",
+          "value": "Layered furnishings"
+        },
+        {
+          "key": "field_139",
+          "section": "work · slide 8",
+          "label": "#25394b",
+          "type": "url",
+          "value": "#25394b"
+        },
+        {
+          "key": "field_140",
+          "section": "work · slide 8",
+          "label": "Work / Layered furnishings",
+          "type": "text",
+          "value": "Work / Layered furnishings"
+        },
+        {
+          "key": "field_141",
+          "section": "work · slide 8",
+          "label": "From start to finish, a seamless process.",
+          "type": "text",
+          "value": "From start to finish, a seamless process."
+        },
+        {
+          "key": "field_142",
+          "section": "work · slide 8",
+          "label": "Nick Firth · Google review",
+          "type": "text",
+          "value": "Nick Firth · Google review"
+        },
+        {
+          "key": "field_454",
+          "section": "Portfolio · story 8",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-01.jpg",
+          "alt": "East Meets Rest — photograph 1"
+        },
+        {
+          "key": "field_455",
+          "section": "Portfolio · story 8",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-02.jpg",
+          "alt": "East Meets Rest — photograph 2"
+        },
+        {
+          "key": "field_456",
+          "section": "Portfolio · story 8",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-03.jpg",
+          "alt": "East Meets Rest — photograph 3"
+        },
+        {
+          "key": "field_457",
+          "section": "Portfolio · story 8",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-04.jpg",
+          "alt": "East Meets Rest — photograph 4"
+        },
+        {
+          "key": "field_458",
+          "section": "Portfolio · story 8",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-05.jpg",
+          "alt": "East Meets Rest — photograph 5"
+        },
+        {
+          "key": "field_459",
+          "section": "Portfolio · story 8",
+          "label": "East Meets Rest",
+          "type": "text",
+          "value": "East Meets Rest"
+        },
+        {
+          "key": "field_460",
+          "section": "Portfolio · story 8",
+          "label": "Castle Pines, Colorado",
+          "type": "text",
+          "value": "Castle Pines, Colorado"
+        },
+        {
+          "key": "field_461",
+          "section": "Portfolio · story 8",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_462",
+          "section": "Portfolio · story 8",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_463",
+          "section": "Portfolio · story 8",
+          "label": "Buffalo Ridge Estates in Castle Pines",
+          "type": "text",
+          "value": "Buffalo Ridge Estates in Castle Pines"
+        },
+        {
+          "key": "field_464",
+          "section": "Portfolio · story 8",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_465",
+          "section": "Portfolio · story 8",
+          "label": "Single-Family Residence",
+          "type": "text",
+          "value": "Single-Family Residence"
+        },
+        {
+          "key": "field_466",
+          "section": "Portfolio · story 8",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_467",
+          "section": "Portfolio · story 8",
+          "label": "Complete Home Renovation and Furnishings",
+          "type": "text",
+          "value": "Complete Home Renovation and Furnishings"
+        },
+        {
+          "key": "field_468",
+          "section": "Portfolio · story 8",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_469",
+          "section": "Portfolio · story 8",
+          "label": "East Meets Rest creates a calm, collected home with warm neutrals, deep ",
+          "type": "textarea",
+          "value": "East Meets Rest creates a calm, collected home with warm neutrals, deep blues, brass, embroidered drapery, porcelain accents, and Asian-inspired pieces. A brass cocktail table, blue seating, vintage dining chairs, and a gilt-wood Buddha statue bring balance between serenity and visual interest, giving the home a polished global feel."
+        },
+        {
+          "key": "field_470",
+          "section": "Portfolio · story 8",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        },
+        {
+          "key": "field_532",
+          "section": "Portfolio · preview 8",
+          "label": "A wide view of the living room with a brass coffee table and blue seating",
+          "type": "image",
+          "value": "/assets/study10-east-meets-rest-01.jpg",
+          "alt": "A wide view of the living room with a brass coffee table and blue seating"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_131"
+        },
+        "short": {
+          "$field": "field_132"
+        },
+        "description": {
+          "$field": "field_133"
+        },
+        "image": {
+          "$field": "field_134"
+        },
+        "alt": {
+          "$field": "field_134",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_135"
+            },
+            {
+              "$field": "field_136"
+            }
+          ],
+          [
+            {
+              "$field": "field_137"
+            },
+            {
+              "$field": "field_138"
+            }
+          ]
+        ],
+        "accent": "#b1cfdf",
+        "panel": {
+          "$field": "field_139"
+        },
+        "tag": {
+          "$field": "field_140"
+        },
+        "testimonial": {
+          "$field": "field_141"
+        },
+        "attribution": {
+          "$field": "field_142"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_454"
+            },
+            {
+              "$field": "field_454",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_455"
+            },
+            {
+              "$field": "field_455",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_456"
+            },
+            {
+              "$field": "field_456",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_457"
+            },
+            {
+              "$field": "field_457",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_458"
+            },
+            {
+              "$field": "field_458",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_459"
+        },
+        "location": {
+          "$field": "field_460"
+        },
+        "photographer": {
+          "$field": "field_461"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_462"
+            },
+            {
+              "$field": "field_463"
+            }
+          ],
+          [
+            {
+              "$field": "field_464"
+            },
+            {
+              "$field": "field_465"
+            }
+          ],
+          [
+            {
+              "$field": "field_466"
+            },
+            {
+              "$field": "field_467"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_468"
+        },
+        "concept": [
+          {
+            "$field": "field_469"
+          }
+        ],
+        "renovation": {
+          "$field": "field_470"
+        }
+      },
+      "preview": {
+        "src": {
+          "$field": "field_532"
+        },
+        "alt": {
+          "$field": "field_532",
+          "alt": true
+        }
+      }
+    },
+    {
+      "slug": "midwinter-muse",
+      "title": "Midwinter Muse",
+      "fields": [
+        {
+          "key": "field_143",
+          "section": "work · slide 9",
+          "label": "Midwinter Muse",
+          "type": "text",
+          "value": "Midwinter Muse"
+        },
+        {
+          "key": "field_144",
+          "section": "work · slide 9",
+          "label": "Midwinter Muse",
+          "type": "text",
+          "value": "Midwinter Muse"
+        },
+        {
+          "key": "field_145",
+          "section": "work · slide 9",
+          "label": "Saturated red trees, candlelight, antiques and garlands dress the Mayfai",
+          "type": "text",
+          "value": "Saturated red trees, candlelight, antiques and garlands dress the Mayfair home for winter evenings."
+        },
+        {
+          "key": "field_146",
+          "section": "work · slide 9",
+          "label": "Midwinter Muse project photograph",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-01.jpg",
+          "alt": "Midwinter Muse project photograph"
+        },
+        {
+          "key": "field_147",
+          "section": "work · slide 9",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_148",
+          "section": "work · slide 9",
+          "label": "Mayfair",
+          "type": "text",
+          "value": "Mayfair"
+        },
+        {
+          "key": "field_149",
+          "section": "work · slide 9",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_150",
+          "section": "work · slide 9",
+          "label": "Seasonal styling",
+          "type": "text",
+          "value": "Seasonal styling"
+        },
+        {
+          "key": "field_151",
+          "section": "work · slide 9",
+          "label": "#4e282b",
+          "type": "url",
+          "value": "#4e282b"
+        },
+        {
+          "key": "field_152",
+          "section": "work · slide 9",
+          "label": "Work / Seasonal styling",
+          "type": "text",
+          "value": "Work / Seasonal styling"
+        },
+        {
+          "key": "field_153",
+          "section": "work · slide 9",
+          "label": "The entire team is competent, diligent and easy to work with.",
+          "type": "text",
+          "value": "The entire team is competent, diligent and easy to work with."
+        },
+        {
+          "key": "field_154",
+          "section": "work · slide 9",
+          "label": "Garrett Smith · Google review",
+          "type": "text",
+          "value": "Garrett Smith · Google review"
+        },
+        {
+          "key": "field_471",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-01.jpg",
+          "alt": "Midwinter Muse — photograph 1"
+        },
+        {
+          "key": "field_472",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-02.jpg",
+          "alt": "Midwinter Muse — photograph 2"
+        },
+        {
+          "key": "field_473",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-03.jpg",
+          "alt": "Midwinter Muse — photograph 3"
+        },
+        {
+          "key": "field_474",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-04.jpg",
+          "alt": "Midwinter Muse — photograph 4"
+        },
+        {
+          "key": "field_475",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-05.jpg",
+          "alt": "Midwinter Muse — photograph 5"
+        },
+        {
+          "key": "field_476",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-06.jpg",
+          "alt": "Midwinter Muse — photograph 6"
+        },
+        {
+          "key": "field_477",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-07.jpg",
+          "alt": "Midwinter Muse — photograph 7"
+        },
+        {
+          "key": "field_478",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-08.jpg",
+          "alt": "Midwinter Muse — photograph 8"
+        },
+        {
+          "key": "field_479",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-09.jpg",
+          "alt": "Midwinter Muse — photograph 9"
+        },
+        {
+          "key": "field_480",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-10.jpg",
+          "alt": "Midwinter Muse — photograph 10"
+        },
+        {
+          "key": "field_481",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-11.jpg",
+          "alt": "Midwinter Muse — photograph 11"
+        },
+        {
+          "key": "field_482",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-12.jpg",
+          "alt": "Midwinter Muse — photograph 12"
+        },
+        {
+          "key": "field_483",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-13.jpg",
+          "alt": "Midwinter Muse — photograph 13"
+        },
+        {
+          "key": "field_484",
+          "section": "Portfolio · story 9",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-midwinter-muse-14.jpg",
+          "alt": "Midwinter Muse — photograph 14"
+        },
+        {
+          "key": "field_485",
+          "section": "Portfolio · story 9",
+          "label": "Midwinter Muse",
+          "type": "text",
+          "value": "Midwinter Muse"
+        },
+        {
+          "key": "field_486",
+          "section": "Portfolio · story 9",
+          "label": "Denver, Colorado",
+          "type": "text",
+          "value": "Denver, Colorado"
+        },
+        {
+          "key": "field_487",
+          "section": "Portfolio · story 9",
+          "label": "Photographer: Tim Williams Photography",
+          "type": "text",
+          "value": "Photographer: Tim Williams Photography"
+        },
+        {
+          "key": "field_488",
+          "section": "Portfolio · story 9",
+          "label": "NEIGHBORHOOD:",
+          "type": "text",
+          "value": "NEIGHBORHOOD:"
+        },
+        {
+          "key": "field_489",
+          "section": "Portfolio · story 9",
+          "label": "Mayfair",
+          "type": "text",
+          "value": "Mayfair"
+        },
+        {
+          "key": "field_490",
+          "section": "Portfolio · story 9",
+          "label": "Property Type:",
+          "type": "text",
+          "value": "Property Type:"
+        },
+        {
+          "key": "field_491",
+          "section": "Portfolio · story 9",
+          "label": "Single-Family Residence",
+          "type": "text",
+          "value": "Single-Family Residence"
+        },
+        {
+          "key": "field_492",
+          "section": "Portfolio · story 9",
+          "label": "SCOPE:",
+          "type": "text",
+          "value": "SCOPE:"
+        },
+        {
+          "key": "field_493",
+          "section": "Portfolio · story 9",
+          "label": "Seasonal interior styling and holiday design layered into an existing fu",
+          "type": "text",
+          "value": "Seasonal interior styling and holiday design layered into an existing full-home design."
+        },
+        {
+          "key": "field_494",
+          "section": "Portfolio · story 9",
+          "label": "Design Concept:",
+          "type": "text",
+          "value": "Design Concept:"
+        },
+        {
+          "key": "field_495",
+          "section": "Portfolio · story 9",
+          "label": "Midwinter Muse gives holiday design a richer mood than the standard red-",
+          "type": "textarea",
+          "value": "Midwinter Muse gives holiday design a richer mood than the standard red-and-green setup. Deep red trees, candlelight, garland, antique accents, patterned rooms, and dramatic styling make the Mayfair home feel dressed for a winter evening. The bar takes a calmer route with glass icicles, eucalyptus, and pine, which gives the whole project a nice shift in pace."
+        },
+        {
+          "key": "field_496",
+          "section": "Portfolio · story 9",
+          "label": "Renovation done by Rivington Marx",
+          "type": "text",
+          "value": "Renovation done by Rivington Marx"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_143"
+        },
+        "short": {
+          "$field": "field_144"
+        },
+        "description": {
+          "$field": "field_145"
+        },
+        "image": {
+          "$field": "field_146"
+        },
+        "alt": {
+          "$field": "field_146",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_147"
+            },
+            {
+              "$field": "field_148"
+            }
+          ],
+          [
+            {
+              "$field": "field_149"
+            },
+            {
+              "$field": "field_150"
+            }
+          ]
+        ],
+        "accent": "#d8a7ab",
+        "panel": {
+          "$field": "field_151"
+        },
+        "tag": {
+          "$field": "field_152"
+        },
+        "testimonial": {
+          "$field": "field_153"
+        },
+        "attribution": {
+          "$field": "field_154"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_471"
+            },
+            {
+              "$field": "field_471",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_472"
+            },
+            {
+              "$field": "field_472",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_473"
+            },
+            {
+              "$field": "field_473",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_474"
+            },
+            {
+              "$field": "field_474",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_475"
+            },
+            {
+              "$field": "field_475",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_476"
+            },
+            {
+              "$field": "field_476",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_477"
+            },
+            {
+              "$field": "field_477",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_478"
+            },
+            {
+              "$field": "field_478",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_479"
+            },
+            {
+              "$field": "field_479",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_480"
+            },
+            {
+              "$field": "field_480",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_481"
+            },
+            {
+              "$field": "field_481",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_482"
+            },
+            {
+              "$field": "field_482",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_483"
+            },
+            {
+              "$field": "field_483",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_484"
+            },
+            {
+              "$field": "field_484",
+              "alt": true
+            }
+          ]
+        ],
+        "title": {
+          "$field": "field_485"
+        },
+        "location": {
+          "$field": "field_486"
+        },
+        "photographer": {
+          "$field": "field_487"
+        },
+        "facts": [
+          [
+            {
+              "$field": "field_488"
+            },
+            {
+              "$field": "field_489"
+            }
+          ],
+          [
+            {
+              "$field": "field_490"
+            },
+            {
+              "$field": "field_491"
+            }
+          ],
+          [
+            {
+              "$field": "field_492"
+            },
+            {
+              "$field": "field_493"
+            }
+          ]
+        ],
+        "conceptLabel": {
+          "$field": "field_494"
+        },
+        "concept": [
+          {
+            "$field": "field_495"
+          }
+        ],
+        "renovation": {
+          "$field": "field_496"
+        }
+      },
+      "preview": null
+    },
+    {
+      "slug": "the-nile-nocturne",
+      "title": "The Nile Nocturne",
+      "fields": [
+        {
+          "key": "field_155",
+          "section": "work · slide 10",
+          "label": "The Nile Nocturne",
+          "type": "text",
+          "value": "The Nile Nocturne"
+        },
+        {
+          "key": "field_156",
+          "section": "work · slide 10",
+          "label": "The Nile Nocturne",
+          "type": "text",
+          "value": "The Nile Nocturne"
+        },
+        {
+          "key": "field_157",
+          "section": "work · slide 10",
+          "label": "A richly layered bedroom suite inspired by the romance and intrigue of 1",
+          "type": "text",
+          "value": "A richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo."
+        },
+        {
+          "key": "field_158",
+          "section": "work · slide 10",
+          "label": "The Nile Nocturne project photograph",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-01.jpg",
+          "alt": "The Nile Nocturne project photograph"
+        },
+        {
+          "key": "field_159",
+          "section": "work · slide 10",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_160",
+          "section": "work · slide 10",
+          "label": "To be confirmed",
+          "type": "text",
+          "value": "To be confirmed"
+        },
+        {
+          "key": "field_161",
+          "section": "work · slide 10",
+          "label": "Focus",
+          "type": "text",
+          "value": "Focus"
+        },
+        {
+          "key": "field_162",
+          "section": "work · slide 10",
+          "label": "Colour and atmosphere",
+          "type": "text",
+          "value": "Colour and atmosphere"
+        },
+        {
+          "key": "field_163",
+          "section": "work · slide 10",
+          "label": "#442827",
+          "type": "url",
+          "value": "#442827"
+        },
+        {
+          "key": "field_164",
+          "section": "work · slide 10",
+          "label": "Work / Colour and atmosphere",
+          "type": "text",
+          "value": "Work / Colour and atmosphere"
+        },
+        {
+          "key": "field_165",
+          "section": "work · slide 10",
+          "label": "From the very beginning, their design expertise stood out.",
+          "type": "text",
+          "value": "From the very beginning, their design expertise stood out."
+        },
+        {
+          "key": "field_166",
+          "section": "work · slide 10",
+          "label": "Lewis Poynter · Google review",
+          "type": "text",
+          "value": "Lewis Poynter · Google review"
+        },
+        {
+          "key": "field_497",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 1",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-01.jpg",
+          "alt": "The Nile Nocturne — photograph 1"
+        },
+        {
+          "key": "field_498",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 2",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-02.jpg",
+          "alt": "The Nile Nocturne — photograph 2"
+        },
+        {
+          "key": "field_499",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 3",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-03.jpg",
+          "alt": "The Nile Nocturne — photograph 3"
+        },
+        {
+          "key": "field_500",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 4",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-04.jpg",
+          "alt": "The Nile Nocturne — photograph 4"
+        },
+        {
+          "key": "field_501",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 5",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-05.jpg",
+          "alt": "The Nile Nocturne — photograph 5"
+        },
+        {
+          "key": "field_502",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 6",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-06.jpg",
+          "alt": "The Nile Nocturne — photograph 6"
+        },
+        {
+          "key": "field_503",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 7",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-07.jpg",
+          "alt": "The Nile Nocturne — photograph 7"
+        },
+        {
+          "key": "field_504",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 8",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-08.jpg",
+          "alt": "The Nile Nocturne — photograph 8"
+        },
+        {
+          "key": "field_505",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 9",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-09.jpg",
+          "alt": "The Nile Nocturne — photograph 9"
+        },
+        {
+          "key": "field_506",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 10",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-10.jpg",
+          "alt": "The Nile Nocturne — photograph 10"
+        },
+        {
+          "key": "field_507",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 11",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-11.jpg",
+          "alt": "The Nile Nocturne — photograph 11"
+        },
+        {
+          "key": "field_508",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 12",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-12.jpg",
+          "alt": "The Nile Nocturne — photograph 12"
+        },
+        {
+          "key": "field_509",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 13",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-13.jpg",
+          "alt": "The Nile Nocturne — photograph 13"
+        },
+        {
+          "key": "field_510",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 14",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-14.jpg",
+          "alt": "The Nile Nocturne — photograph 14"
+        },
+        {
+          "key": "field_511",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 15",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-15.jpg",
+          "alt": "The Nile Nocturne — photograph 15"
+        },
+        {
+          "key": "field_512",
+          "section": "Portfolio · story 10",
+          "label": "Gallery photograph 16",
+          "type": "image",
+          "value": "/assets/study10-the-nile-nocturne-16.jpg",
+          "alt": "The Nile Nocturne — photograph 16"
+        },
+        {
+          "key": "field_513",
+          "section": "Portfolio · story 10",
+          "label": "01 / Design concept",
+          "type": "text",
+          "value": "01 / Design concept"
+        },
+        {
+          "key": "field_514",
+          "section": "Portfolio · story 10",
+          "label": "The Nile Nocturne",
+          "type": "text",
+          "value": "The Nile Nocturne"
+        },
+        {
+          "key": "field_515",
+          "section": "Portfolio · story 10",
+          "label": "Designed by Troy Rivington of Rivington Marx Interiors, The Nile Nocturn",
+          "type": "textarea",
+          "value": "Designed by Troy Rivington of Rivington Marx Interiors, The Nile Nocturne is a richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo. Blending French Art Deco, Egyptian Revival, and English aristocratic influences, the space features custom Schumacher Chinoiserie wallcoverings, a laser-etched suede ceiling by Perennials, dark sisal carpeting, and century-old Egyptian rugs. Seven sculptural brass chandeliers, an Artistic Tile fireplace, antique carved-ivory Chinese panels, and curated artwork contribute to the room&#x27;s sophisticated, collected aesthetic."
+        },
+        {
+          "key": "field_516",
+          "section": "Portfolio · story 10",
+          "label": "The furnishings combine antique and contemporary pieces, including a dis",
+          "type": "textarea",
+          "value": "The furnishings combine antique and contemporary pieces, including a distressed chocolate leather bed by Vanguard, an oxblood dresser and bistro table by Made Goods, and upholstered furniture featuring Schumacher and Romo fabrics with Samuel &amp; Sons trims. An antique griffin-carved console, vintage sconces, sculptural accessories, and international textiles complete the design, creating an atmospheric retreat that celebrates craftsmanship, history, and the art of collecting."
+        },
+        {
+          "key": "field_517",
+          "section": "Portfolio · story 10",
+          "label": "03 / Project details",
+          "type": "text",
+          "value": "03 / Project details"
+        },
+        {
+          "key": "field_518",
+          "section": "Portfolio · story 10",
+          "label": "Project details",
+          "type": "text",
+          "value": "Project details"
+        },
+        {
+          "key": "field_519",
+          "section": "Portfolio · story 10",
+          "label": "Neighborhood",
+          "type": "text",
+          "value": "Neighborhood"
+        },
+        {
+          "key": "field_520",
+          "section": "Portfolio · story 10",
+          "label": "To be confirmed",
+          "type": "text",
+          "value": "To be confirmed"
+        },
+        {
+          "key": "field_521",
+          "section": "Portfolio · story 10",
+          "label": "Property type",
+          "type": "text",
+          "value": "Property type"
+        },
+        {
+          "key": "field_522",
+          "section": "Portfolio · story 10",
+          "label": "Bedroom suite · draft",
+          "type": "text",
+          "value": "Bedroom suite · draft"
+        },
+        {
+          "key": "field_523",
+          "section": "Portfolio · story 10",
+          "label": "Scope",
+          "type": "text",
+          "value": "Scope"
+        },
+        {
+          "key": "field_524",
+          "section": "Portfolio · story 10",
+          "label": "Bedroom suite interiors and furnishings · draft",
+          "type": "text",
+          "value": "Bedroom suite interiors and furnishings · draft"
+        }
+      ],
+      "work": {
+        "title": {
+          "$field": "field_155"
+        },
+        "short": {
+          "$field": "field_156"
+        },
+        "description": {
+          "$field": "field_157"
+        },
+        "image": {
+          "$field": "field_158"
+        },
+        "alt": {
+          "$field": "field_158",
+          "alt": true
+        },
+        "meta": [
+          [
+            {
+              "$field": "field_159"
+            },
+            {
+              "$field": "field_160"
+            }
+          ],
+          [
+            {
+              "$field": "field_161"
+            },
+            {
+              "$field": "field_162"
+            }
+          ]
+        ],
+        "accent": "#d4acaa",
+        "panel": {
+          "$field": "field_163"
+        },
+        "tag": {
+          "$field": "field_164"
+        },
+        "testimonial": {
+          "$field": "field_165"
+        },
+        "attribution": {
+          "$field": "field_166"
+        }
+      },
+      "story": {
+        "gallery": [
+          [
+            {
+              "$field": "field_497"
+            },
+            {
+              "$field": "field_497",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_498"
+            },
+            {
+              "$field": "field_498",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_499"
+            },
+            {
+              "$field": "field_499",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_500"
+            },
+            {
+              "$field": "field_500",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_501"
+            },
+            {
+              "$field": "field_501",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_502"
+            },
+            {
+              "$field": "field_502",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_503"
+            },
+            {
+              "$field": "field_503",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_504"
+            },
+            {
+              "$field": "field_504",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_505"
+            },
+            {
+              "$field": "field_505",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_506"
+            },
+            {
+              "$field": "field_506",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_507"
+            },
+            {
+              "$field": "field_507",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_508"
+            },
+            {
+              "$field": "field_508",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_509"
+            },
+            {
+              "$field": "field_509",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_510"
+            },
+            {
+              "$field": "field_510",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_511"
+            },
+            {
+              "$field": "field_511",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_512"
+            },
+            {
+              "$field": "field_512",
+              "alt": true
+            }
+          ]
+        ],
+        "chapters": [
+          {
+            "label": {
+              "$field": "field_513"
+            },
+            "title": {
+              "$field": "field_514"
+            },
+            "copy": [
+              {
+                "$field": "field_515"
+              },
+              {
+                "$field": "field_516"
+              }
+            ]
+          },
+          {
+            "label": {
+              "$field": "field_517"
+            },
+            "title": {
+              "$field": "field_518"
+            },
+            "copy": [],
+            "details": [
+              [
+                {
+                  "$field": "field_519"
+                },
+                {
+                  "$field": "field_520"
+                }
+              ],
+              [
+                {
+                  "$field": "field_521"
+                },
+                {
+                  "$field": "field_522"
+                }
+              ],
+              [
+                {
+                  "$field": "field_523"
+                },
+                {
+                  "$field": "field_524"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "preview": null
+    }
+  ]
+}

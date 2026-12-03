@@ -1,0 +1,3216 @@
+{
+  "architectural-design": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link is-active\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\">{{field_014}}</a><a href=\"{{field_015}}\">{{field_016}}</a><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\" aria-current=\"page\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button\" href=\"{{field_025}}\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"detail\">\n    <aside class=\"detail-gallery\" aria-label=\"Design photography\">\n      <div class=\"detail-gallery__track\">\n        <figure class=\"detail-art\">\n          <img src=\"{{field_033}}\" alt=\"{{field_033:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_034}}\" alt=\"{{field_034:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_036}}\" alt=\"{{field_036:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_037}}\" alt=\"{{field_037:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_038}}\" alt=\"{{field_038:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_040}}\" alt=\"{{field_040:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_041}}\" alt=\"{{field_041:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_042}}\" alt=\"{{field_042:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_043}}\" alt=\"{{field_043:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_044}}\" alt=\"{{field_044:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n      </div>\n    </aside>\n    <article class=\"detail-story\" aria-labelledby=\"detail-title-1\">\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-1\">\n        <h1 class=\"detail-title\" id=\"detail-title-1\">{{field_045}}</h1>\n        <div class=\"detail-body\">{{field_046}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-2\">\n        <h2 class=\"detail-title\" id=\"detail-title-2\">{{field_047}}</h2>\n        <div class=\"detail-body\">{{field_048}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-3\">\n        <h2 class=\"detail-title\" id=\"detail-title-3\">{{field_049}}</h2>\n        <div class=\"detail-body\">{{field_050}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-4\">\n        <h2 class=\"detail-title\" id=\"detail-title-4\">{{field_051}}</h2>\n        <div class=\"detail-body\">{{field_052}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-5\">\n        <h2 class=\"detail-title\" id=\"detail-title-5\">{{field_053}}</h2>\n        <div class=\"detail-body\">{{field_054}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-6\">\n        <h2 class=\"detail-title\" id=\"detail-title-6\">{{field_055}}</h2>\n        <div class=\"detail-body\">{{field_056}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-7\">\n        <h2 class=\"detail-title\" id=\"detail-title-7\">{{field_057}}</h2>\n        <div class=\"detail-body\">{{field_058}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-8\">\n        <h2 class=\"detail-title\" id=\"detail-title-8\">{{field_059}}</h2>\n        <div class=\"detail-body\">{{field_060}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-9\">\n        <h2 class=\"detail-title\" id=\"detail-title-9\">{{field_061}}</h2>\n        <div class=\"detail-body\">{{field_062}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-10\">\n        <h2 class=\"detail-title\" id=\"detail-title-10\">{{field_063}}</h2>\n        <div class=\"detail-body\">{{field_064}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-11\">\n        <h2 class=\"detail-title\" id=\"detail-title-11\">{{field_065}}</h2>\n        <div class=\"detail-reviews\">\n          <figure class=\"detail-review\">\n            <span class=\"detail-review__mark\" aria-hidden=\"true\">{{field_066}}</span>\n            <blockquote><p>{{field_067}}</p></blockquote>\n          </figure>\n          <figure class=\"detail-review\">\n            <span class=\"detail-review__mark\" aria-hidden=\"true\">{{field_068}}</span>\n            <blockquote><p>{{field_069}}</p></blockquote>\n            <figcaption>{{field_070}}</figcaption>\n          </figure>\n          <figure class=\"detail-review\">\n            <span class=\"detail-review__mark\" aria-hidden=\"true\">{{field_071}}</span>\n            <blockquote><p>{{field_072}}</p></blockquote>\n            <figcaption>{{field_073}}</figcaption>\n          </figure>\n          <figure class=\"detail-review\">\n            <span class=\"detail-review__mark\" aria-hidden=\"true\">{{field_074}}</span>\n            <blockquote><p>{{field_075}}</p></blockquote>\n            <figcaption>{{field_076}}</figcaption>\n          </figure>\n        </div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-12\">\n        <h2 class=\"detail-title\" id=\"detail-title-12\">{{field_077}}</h2>\n        <a class=\"quote-button detail-action\" href=\"{{field_078}}\">{{field_079}}</a>\n      </section>\n    </article>\n  </main>\n  \n\n\n"
+  },
+  "bathroom-design": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link is-active\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\">{{field_014}}</a><a href=\"{{field_015}}\">{{field_016}}</a><a href=\"{{field_017}}\" aria-current=\"page\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button\" href=\"{{field_025}}\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"detail\">\n    <aside class=\"detail-gallery\" aria-label=\"Design photography\">\n      <div class=\"detail-gallery__track\">\n        <figure class=\"detail-art\">\n          <img src=\"{{field_033}}\" alt=\"{{field_033:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_034}}\" alt=\"{{field_034:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_036}}\" alt=\"{{field_036:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n          <figcaption class=\"detail-photo-caption\">\n            <p>{{field_037}}</p>\n            <p>{{field_038}}</p>\n          </figcaption>\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_040}}\" alt=\"{{field_040:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_041}}\" alt=\"{{field_041:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_042}}\" alt=\"{{field_042:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\" inert=\"\">\n          <img src=\"{{field_043}}\" alt=\"{{field_043:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n      </div>\n    </aside>\n    <article class=\"detail-story\" aria-labelledby=\"detail-title-1\">\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-1\">\n        <h1 class=\"detail-title\" id=\"detail-title-1\">{{field_044}}</h1>\n        <div class=\"detail-body\">{{field_045}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-2\">\n        <h2 class=\"detail-title\" id=\"detail-title-2\">{{field_046}}</h2>\n        <div class=\"detail-body\">{{field_047}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-3\">\n        <h2 class=\"detail-title\" id=\"detail-title-3\">{{field_048}}</h2>\n        <div class=\"detail-body\">{{field_049}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-4\">\n        <h2 class=\"detail-title\" id=\"detail-title-4\">{{field_050}}</h2>\n        <div class=\"detail-body\">{{field_051}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-5\">\n        <h2 class=\"detail-title\" id=\"detail-title-5\">{{field_052}}</h2>\n        <div class=\"detail-body\">{{field_053}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-6\">\n        <h2 class=\"detail-title\" id=\"detail-title-6\">{{field_054}}</h2>\n        <div class=\"detail-body\">{{field_055}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-7\">\n        <h2 class=\"detail-title\" id=\"detail-title-7\">{{field_056}}</h2>\n        <div class=\"detail-body\">{{field_057}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-8\">\n        <h2 class=\"detail-title\" id=\"detail-title-8\">{{field_058}}</h2>\n        <div class=\"detail-body\">{{field_059}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-9\">\n        <h2 class=\"detail-title\" id=\"detail-title-9\">{{field_060}}</h2>\n        <a class=\"quote-button detail-action\" href=\"{{field_061}}\">{{field_062}}</a>\n      </section>\n    </article>\n  </main>\n  \n\n\n"
+  },
+  "design-build": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link is-active\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\">{{field_014}}</a><a href=\"{{field_015}}\">{{field_016}}</a><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\" aria-current=\"page\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button\" href=\"{{field_025}}\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"detail\">\n    <aside class=\"detail-gallery\" aria-label=\"Design photography\">\n      <div class=\"detail-gallery__track\">\n        <figure class=\"detail-art\">\n          <img src=\"{{field_033}}\" alt=\"{{field_033:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_034}}\" alt=\"{{field_034:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_036}}\" alt=\"{{field_036:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_037}}\" alt=\"{{field_037:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_038}}\" alt=\"{{field_038:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_040}}\" alt=\"{{field_040:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_041}}\" alt=\"{{field_041:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_042}}\" alt=\"{{field_042:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n      </div>\n    </aside>\n    <article class=\"detail-story\" aria-labelledby=\"detail-title-1\">\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-1\">\n        <h1 class=\"detail-title\" id=\"detail-title-1\">{{field_043}}</h1>\n        <div class=\"detail-body\">{{field_044}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-2\">\n        <h2 class=\"detail-title\" id=\"detail-title-2\">{{field_045}}</h2>\n        <div class=\"detail-body\">{{field_046}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-3\">\n        <h2 class=\"detail-title\" id=\"detail-title-3\">{{field_047}}</h2>\n        <div class=\"detail-body\">{{field_048}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-4\">\n        <h2 class=\"detail-title\" id=\"detail-title-4\">{{field_049}}</h2>\n        <div class=\"detail-body\">{{field_050}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-5\">\n        <h2 class=\"detail-title\" id=\"detail-title-5\">{{field_051}}</h2>\n        <div class=\"detail-body\">{{field_052}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-6\">\n        <h2 class=\"detail-title\" id=\"detail-title-6\">{{field_053}}</h2>\n        <div class=\"detail-body\">{{field_054}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-7\">\n        <h2 class=\"detail-title\" id=\"detail-title-7\">{{field_055}}</h2>\n        <div class=\"detail-body\">{{field_056}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-8\">\n        <h2 class=\"detail-title\" id=\"detail-title-8\">{{field_057}}</h2>\n        <div class=\"detail-body\">{{field_058}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-9\">\n        <h2 class=\"detail-title\" id=\"detail-title-9\">{{field_059}}</h2>\n        <div class=\"detail-body\">{{field_060}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-10\">\n        <h2 class=\"detail-title\" id=\"detail-title-10\">{{field_061}}</h2>\n        <a class=\"quote-button detail-action\" href=\"{{field_062}}\">{{field_063}}</a>\n      </section>\n    </article>\n  </main>\n  \n\n\n"
+  },
+  "home-remodeling": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link is-active\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\">{{field_014}}</a><a href=\"{{field_015}}\">{{field_016}}</a><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\" aria-current=\"page\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button\" href=\"{{field_025}}\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"detail\">\n    <aside class=\"detail-gallery\" aria-label=\"Design photography\">\n      <div class=\"detail-gallery__track\">\n        <figure class=\"detail-art\">\n          <img src=\"{{field_033}}\" alt=\"{{field_033:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_034}}\" alt=\"{{field_034:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_036}}\" alt=\"{{field_036:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_037}}\" alt=\"{{field_037:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_038}}\" alt=\"{{field_038:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_040}}\" alt=\"{{field_040:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_041}}\" alt=\"{{field_041:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_042}}\" alt=\"{{field_042:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n      </div>\n    </aside>\n    <article class=\"detail-story\" aria-labelledby=\"detail-title-1\">\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-1\">\n        <h1 class=\"detail-title\" id=\"detail-title-1\">{{field_043}}</h1>\n        <div class=\"detail-body\">{{field_044}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-2\">\n        <h2 class=\"detail-title\" id=\"detail-title-2\">{{field_045}}</h2>\n        <div class=\"detail-body\">{{field_046}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-3\">\n        <h2 class=\"detail-title\" id=\"detail-title-3\">{{field_047}}</h2>\n        <div class=\"detail-body\">{{field_048}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-4\">\n        <h2 class=\"detail-title\" id=\"detail-title-4\">{{field_049}}</h2>\n        <div class=\"detail-body\">{{field_050}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-5\">\n        <h2 class=\"detail-title\" id=\"detail-title-5\">{{field_051}}</h2>\n        <div class=\"detail-body\">{{field_052}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-6\">\n        <h2 class=\"detail-title\" id=\"detail-title-6\">{{field_053}}</h2>\n        <div class=\"detail-body\">{{field_054}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-7\">\n        <h2 class=\"detail-title\" id=\"detail-title-7\">{{field_055}}</h2>\n        <div class=\"detail-body\">{{field_056}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-8\">\n        <h2 class=\"detail-title\" id=\"detail-title-8\">{{field_057}}</h2>\n        <div class=\"detail-body\">{{field_058}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-9\">\n        <h2 class=\"detail-title\" id=\"detail-title-9\">{{field_059}}</h2>\n        <div class=\"detail-body\">{{field_060}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-10\">\n        <h2 class=\"detail-title\" id=\"detail-title-10\">{{field_061}}</h2>\n        <a class=\"quote-button detail-action\" href=\"{{field_062}}\">{{field_063}}</a>\n      </section>\n    </article>\n  </main>\n  \n\n\n"
+  },
+  "index": {
+    "html": "\n  \n\n  <section class=\"study-home\" aria-label=\"Home\">\n    <button class=\"home-view\" type=\"button\" aria-label=\"Learn more about Rivington Marx Interiors\">\n      <img src=\"{{field_541}}\" alt=\"{{field_541:alt}}\" fetchpriority=\"high\">\n      <img src=\"{{field_542}}\" alt=\"{{field_542:alt}}\">\n    </button>\n    <div class=\"home-identity\">\n      <img src=\"{{field_543}}\" alt=\"{{field_543:alt}}\">\n      <h1>{{field_544}}</h1>\n    </div>\n    <button class=\"home-brand\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"home-menu\">{{field_545}}</button>\n    <span class=\"home-learn\" aria-hidden=\"true\" hidden=\"\">{{field_546}}</span>\n    <div class=\"stage-actions home-actions\">\n      <button class=\"index-button home-index\" type=\"button\" aria-expanded=\"false\" aria-controls=\"project-index\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_547}}</button>\n      <a class=\"quote-button\" href=\"{{field_548}}\">{{field_549}}</a>\n    </div>\n    <div class=\"home-progress\" aria-hidden=\"true\"></div>\n  </section>\n  <dialog class=\"home-menu\" id=\"home-menu\" aria-label=\"Site navigation\">\n    <img class=\"home-menu__brand\" src=\"{{field_550}}\" alt=\"{{field_550:alt}}\">\n    <button class=\"home-menu__close\" type=\"button\" autofocus=\"\">{{field_551}}</button>\n    <nav class=\"home-menu__links\" aria-label=\"Site sections\">\n      <button type=\"button\" data-destination=\"intro\"><span aria-hidden=\"true\">{{field_552}}</span>{{field_553}}</button>\n      <button type=\"button\" data-destination=\"work\"><span aria-hidden=\"true\">{{field_554}}</span>{{field_555}}</button>\n      <button type=\"button\" data-destination=\"about\"><span aria-hidden=\"true\">{{field_556}}</span>{{field_557}}</button>\n      <button type=\"button\" data-destination=\"services\"><span aria-hidden=\"true\">{{field_558}}</span>{{field_559}}</button>\n      <a href=\"{{field_560}}\"><span aria-hidden=\"true\">{{field_561}}</span>{{field_562}}</a>\n      <button type=\"button\" data-destination=\"contact\"><span aria-hidden=\"true\">{{field_563}}</span>{{field_564}}</button>\n    </nav>\n  </dialog>\n\n  <main class=\"site\" inert=\"\">\n    <aside class=\"left-rail\">\n      <div class=\"brand-row\">\n        <a class=\"brand\" href=\"#\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_565}}\" alt=\"{{field_565:alt}}\"></a>\n        <span class=\"study-mark\">{{field_566}}</span>\n      </div>\n\n      <div class=\"copy-area\">\n        <div class=\"copy-stack\">\n          <h2 class=\"title title--featured\">{{field_567}}</h2>\n          <p class=\"description\">{{field_568}}</p>\n          <div class=\"meta\">\n            <div class=\"meta__item\"><span class=\"meta__key\">{{field_569}}</span><span class=\"meta__value\">{{field_570}}</span></div>\n            <div class=\"meta__item\"><span class=\"meta__key\">{{field_571}}</span><span class=\"meta__value\">{{field_572}}</span></div>\n          </div>\n        </div>\n        <div class=\"copy-viewport\" aria-live=\"polite\">\n          <div class=\"copy-track\"></div>\n        </div>\n      </div>\n\n      <div class=\"controls\">\n        <div class=\"controls__main\">\n          <button class=\"arrow arrow--prev\" type=\"button\" aria-label=\"Previous slide\">{{field_573}}</button>\n          <button class=\"arrow arrow--next\" type=\"button\" aria-label=\"Next slide\">{{field_574}}</button>\n          <span class=\"counter\" aria-live=\"polite\">{{field_575}}</span>\n          <div class=\"progress-line\" aria-hidden=\"true\"><span></span></div>\n        </div>\n      </div>\n    </aside>\n\n    <section class=\"right-stage\" aria-label=\"Interactive presentation\">\n      <nav class=\"stage-nav\" aria-label=\"Study sections\">\n        <div class=\"nav-list\">\n          <button class=\"nav-button\" type=\"button\" data-group=\"intro\">{{field_576}}</button>\n          <button class=\"nav-button is-active\" type=\"button\" data-group=\"work\">{{field_577}}</button>\n          <button class=\"nav-button\" type=\"button\" data-group=\"about\">{{field_578}}</button>\n          <div class=\"services-menu\"><a class=\"nav-button services-menu__link\" href=\"#services\">{{field_579}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"#services\">{{field_580}}</a><a href=\"{{field_581}}\">{{field_582}}</a><a href=\"{{field_583}}\">{{field_584}}</a><a href=\"{{field_585}}\">{{field_586}}</a><a href=\"{{field_587}}\">{{field_588}}</a><a href=\"{{field_589}}\">{{field_590}}</a><a href=\"{{field_591}}\">{{field_592}}</a></div></details></div>\n          <a class=\"nav-button\" href=\"{{field_593}}\">{{field_594}}</a>\n          <button class=\"nav-button\" type=\"button\" data-group=\"contact\">{{field_595}}</button>\n        </div>\n        <div class=\"stage-actions\">\n          <button class=\"index-button\" type=\"button\" aria-expanded=\"false\" aria-controls=\"project-index\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_596}}</button>\n          <a class=\"quote-button\" href=\"{{field_597}}\">{{field_598}}</a>\n        </div>\n      </nav>\n\n      <div class=\"stage-viewport\" tabindex=\"-1\">\n        <div class=\"media-track\" aria-live=\"polite\"></div>\n      </div>\n      <div class=\"stage-note\">{{field_599}}</div>\n    </section>\n\n  </main>\n\n  <aside class=\"index-overlay\" id=\"project-index\" aria-hidden=\"true\">\n    <div class=\"index-panel\">\n      <div class=\"index-head\"><strong>{{field_600}}</strong><button class=\"overlay-close index-close\" type=\"button\">{{field_601}}</button></div>\n      <div class=\"project-list\"></div>\n      <div class=\"index-foot\"><span class=\"index-count\">{{field_602}}</span><span>{{field_603}}</span></div>\n    </div>\n    <div class=\"index-preview\">\n      <img src=\"{{field_604}}\" alt=\"{{field_604:alt}}\">\n      <div class=\"index-preview__caption\"><span class=\"index-preview__title\">{{field_605}}</span><span class=\"index-preview__meta\">{{field_606}}</span></div>\n    </div>\n  </aside>\n\n  <section class=\"project-view\" role=\"dialog\" aria-modal=\"true\" aria-hidden=\"true\" aria-label=\"Project story\">\n    <div class=\"project-gallery\">\n      <div class=\"project-gallery__track\"></div>\n      <div class=\"project-gallery__position\">{{field_607}} <span>{{field_608}}</span></div>\n      <div class=\"gallery-controls\">\n        <button class=\"gallery-arrow gallery-prev\" type=\"button\" aria-label=\"Previous project image\">{{field_609}}</button>\n        <button class=\"gallery-arrow gallery-next\" type=\"button\" aria-label=\"Next project image\">{{field_610}}</button>\n      </div>\n    </div>\n    <div class=\"project-story\">\n      <div class=\"project-view__top\"><button class=\"overlay-close project-close\" type=\"button\">{{field_611}}</button></div>\n      <div class=\"project-story__viewport\" tabindex=\"0\" role=\"region\" aria-label=\"Project details and design concept\"><div class=\"project-story__track\"></div></div>\n    </div>\n  </section>\n\n  \n\n\n",
+    "homeData": {
+      "groups": {
+        "intro": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_001"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_002"
+              },
+              "alt": {
+                "$field": "field_002",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_003"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "flyout": "",
+              "links": [],
+              "feature": ""
+            },
+            {
+              "title": {
+                "$field": "field_004"
+              },
+              "short": "",
+              "description": "",
+              "meta": [],
+              "accent": "#a62a20",
+              "flyout": "",
+              "links": [],
+              "feature": "principles",
+              "principles": [
+                {
+                  "title": {
+                    "$field": "field_005"
+                  },
+                  "description": {
+                    "$field": "field_006"
+                  },
+                  "content": {
+                    "$field": "field_007"
+                  }
+                },
+                {
+                  "title": {
+                    "$field": "field_008"
+                  },
+                  "description": {
+                    "$field": "field_009"
+                  },
+                  "content": {
+                    "$field": "field_010"
+                  }
+                },
+                {
+                  "title": {
+                    "$field": "field_011"
+                  },
+                  "description": {
+                    "$field": "field_012"
+                  },
+                  "content": {
+                    "$field": "field_013"
+                  }
+                }
+              ],
+              "texture": true
+            },
+            {
+              "title": "",
+              "short": "",
+              "image": {
+                "$field": "field_014"
+              },
+              "alt": {
+                "$field": "field_014",
+                "alt": true
+              },
+              "description": "",
+              "meta": [],
+              "accent": "#a62a20",
+              "flyout": "",
+              "links": [],
+              "feature": "",
+              "railQuote": [
+                {
+                  "$field": "field_015"
+                },
+                {
+                  "$field": "field_016"
+                }
+              ]
+            }
+          ]
+        },
+        "services": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_017"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_018"
+              },
+              "alt": {
+                "$field": "field_018",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_019"
+              },
+              "meta": [],
+              "accent": "#a62a20"
+            },
+            {
+              "title": {
+                "$field": "field_020"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_021"
+              },
+              "alt": {
+                "$field": "field_021",
+                "alt": true
+              },
+              "description": "",
+              "meta": [],
+              "accent": "#a62a20",
+              "editorial": true,
+              "serviceBody": {
+                "$field": "field_022"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_023"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_024"
+              },
+              "alt": {
+                "$field": "field_024",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_025"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "slug": "interior-design",
+              "serviceBody": {
+                "$field": "field_026"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_027"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_028"
+              },
+              "alt": {
+                "$field": "field_028",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_029"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "slug": "kitchen-design",
+              "serviceBody": {
+                "$field": "field_030"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_031"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_032"
+              },
+              "alt": {
+                "$field": "field_032",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_033"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "slug": "bathroom-design",
+              "serviceBody": {
+                "$field": "field_034"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_035"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_036"
+              },
+              "alt": {
+                "$field": "field_036",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_037"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "slug": "home-remodeling",
+              "serviceBody": {
+                "$field": "field_038"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_039"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_040"
+              },
+              "alt": {
+                "$field": "field_040",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_041"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "slug": "design-build",
+              "serviceBody": {
+                "$field": "field_042"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_043"
+              },
+              "short": "",
+              "image": {
+                "$field": "field_044"
+              },
+              "alt": {
+                "$field": "field_044",
+                "alt": true
+              },
+              "description": {
+                "$field": "field_045"
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "slug": "architectural-design",
+              "serviceBody": {
+                "$field": "field_046"
+              }
+            }
+          ]
+        },
+        "work": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_047"
+              },
+              "short": {
+                "$field": "field_048"
+              },
+              "description": {
+                "$field": "field_049"
+              },
+              "image": {
+                "$field": "field_050"
+              },
+              "alt": {
+                "$field": "field_050",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_051"
+                  },
+                  {
+                    "$field": "field_052"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_053"
+                  },
+                  {
+                    "$field": "field_054"
+                  }
+                ]
+              ],
+              "accent": "#edabbf",
+              "panel": {
+                "$field": "field_055"
+              },
+              "tag": {
+                "$field": "field_056"
+              },
+              "testimonial": {
+                "$field": "field_057"
+              },
+              "attribution": {
+                "$field": "field_058"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_059"
+              },
+              "short": {
+                "$field": "field_060"
+              },
+              "description": {
+                "$field": "field_061"
+              },
+              "image": {
+                "$field": "field_062"
+              },
+              "alt": {
+                "$field": "field_062",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_063"
+                  },
+                  {
+                    "$field": "field_064"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_065"
+                  },
+                  {
+                    "$field": "field_066"
+                  }
+                ]
+              ],
+              "accent": "#e7c6a1",
+              "panel": {
+                "$field": "field_067"
+              },
+              "tag": {
+                "$field": "field_068"
+              },
+              "testimonial": {
+                "$field": "field_069"
+              },
+              "attribution": {
+                "$field": "field_070"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_071"
+              },
+              "short": {
+                "$field": "field_072"
+              },
+              "description": {
+                "$field": "field_073"
+              },
+              "image": {
+                "$field": "field_074"
+              },
+              "alt": {
+                "$field": "field_074",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_075"
+                  },
+                  {
+                    "$field": "field_076"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_077"
+                  },
+                  {
+                    "$field": "field_078"
+                  }
+                ]
+              ],
+              "accent": "#d1aeb5",
+              "panel": {
+                "$field": "field_079"
+              },
+              "tag": {
+                "$field": "field_080"
+              },
+              "testimonial": {
+                "$field": "field_081"
+              },
+              "attribution": {
+                "$field": "field_082"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_083"
+              },
+              "short": {
+                "$field": "field_084"
+              },
+              "description": {
+                "$field": "field_085"
+              },
+              "image": {
+                "$field": "field_086"
+              },
+              "alt": {
+                "$field": "field_086",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_087"
+                  },
+                  {
+                    "$field": "field_088"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_089"
+                  },
+                  {
+                    "$field": "field_090"
+                  }
+                ]
+              ],
+              "accent": "#aed0be",
+              "panel": {
+                "$field": "field_091"
+              },
+              "tag": {
+                "$field": "field_092"
+              },
+              "testimonial": {
+                "$field": "field_093"
+              },
+              "attribution": {
+                "$field": "field_094"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_095"
+              },
+              "short": {
+                "$field": "field_096"
+              },
+              "description": {
+                "$field": "field_097"
+              },
+              "image": {
+                "$field": "field_098"
+              },
+              "alt": {
+                "$field": "field_098",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_099"
+                  },
+                  {
+                    "$field": "field_100"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_101"
+                  },
+                  {
+                    "$field": "field_102"
+                  }
+                ]
+              ],
+              "accent": "#edcfaa",
+              "panel": {
+                "$field": "field_103"
+              },
+              "tag": {
+                "$field": "field_104"
+              },
+              "testimonial": {
+                "$field": "field_105"
+              },
+              "attribution": {
+                "$field": "field_106"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_107"
+              },
+              "short": {
+                "$field": "field_108"
+              },
+              "description": {
+                "$field": "field_109"
+              },
+              "image": {
+                "$field": "field_110"
+              },
+              "alt": {
+                "$field": "field_110",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_111"
+                  },
+                  {
+                    "$field": "field_112"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_113"
+                  },
+                  {
+                    "$field": "field_114"
+                  }
+                ]
+              ],
+              "accent": "#bcaed0",
+              "panel": {
+                "$field": "field_115"
+              },
+              "tag": {
+                "$field": "field_116"
+              },
+              "testimonial": {
+                "$field": "field_117"
+              },
+              "attribution": {
+                "$field": "field_118"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_119"
+              },
+              "short": {
+                "$field": "field_120"
+              },
+              "description": {
+                "$field": "field_121"
+              },
+              "image": {
+                "$field": "field_122"
+              },
+              "alt": {
+                "$field": "field_122",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_123"
+                  },
+                  {
+                    "$field": "field_124"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_125"
+                  },
+                  {
+                    "$field": "field_126"
+                  }
+                ]
+              ],
+              "accent": "#e7b993",
+              "panel": {
+                "$field": "field_127"
+              },
+              "tag": {
+                "$field": "field_128"
+              },
+              "testimonial": {
+                "$field": "field_129"
+              },
+              "attribution": {
+                "$field": "field_130"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_131"
+              },
+              "short": {
+                "$field": "field_132"
+              },
+              "description": {
+                "$field": "field_133"
+              },
+              "image": {
+                "$field": "field_134"
+              },
+              "alt": {
+                "$field": "field_134",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_135"
+                  },
+                  {
+                    "$field": "field_136"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_137"
+                  },
+                  {
+                    "$field": "field_138"
+                  }
+                ]
+              ],
+              "accent": "#b1cfdf",
+              "panel": {
+                "$field": "field_139"
+              },
+              "tag": {
+                "$field": "field_140"
+              },
+              "testimonial": {
+                "$field": "field_141"
+              },
+              "attribution": {
+                "$field": "field_142"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_143"
+              },
+              "short": {
+                "$field": "field_144"
+              },
+              "description": {
+                "$field": "field_145"
+              },
+              "image": {
+                "$field": "field_146"
+              },
+              "alt": {
+                "$field": "field_146",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_147"
+                  },
+                  {
+                    "$field": "field_148"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_149"
+                  },
+                  {
+                    "$field": "field_150"
+                  }
+                ]
+              ],
+              "accent": "#d8a7ab",
+              "panel": {
+                "$field": "field_151"
+              },
+              "tag": {
+                "$field": "field_152"
+              },
+              "testimonial": {
+                "$field": "field_153"
+              },
+              "attribution": {
+                "$field": "field_154"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_155"
+              },
+              "short": {
+                "$field": "field_156"
+              },
+              "description": {
+                "$field": "field_157"
+              },
+              "image": {
+                "$field": "field_158"
+              },
+              "alt": {
+                "$field": "field_158",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_159"
+                  },
+                  {
+                    "$field": "field_160"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_161"
+                  },
+                  {
+                    "$field": "field_162"
+                  }
+                ]
+              ],
+              "accent": "#d4acaa",
+              "panel": {
+                "$field": "field_163"
+              },
+              "tag": {
+                "$field": "field_164"
+              },
+              "testimonial": {
+                "$field": "field_165"
+              },
+              "attribution": {
+                "$field": "field_166"
+              }
+            }
+          ]
+        },
+        "about": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_167"
+              },
+              "subtitle": {
+                "$field": "field_168"
+              },
+              "paragraphs": [
+                {
+                  "$field": "field_169"
+                },
+                {
+                  "$field": "field_170"
+                },
+                {
+                  "quote": {
+                    "$field": "field_171"
+                  }
+                },
+                {
+                  "$field": "field_172"
+                }
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": {
+                "$field": "field_173"
+              },
+              "alt": {
+                "$field": "field_173",
+                "alt": true
+              }
+            },
+            {
+              "title": {
+                "$field": "field_174"
+              },
+              "subtitle": {
+                "$field": "field_175"
+              },
+              "paragraphs": [
+                {
+                  "$field": "field_176"
+                },
+                {
+                  "quote": {
+                    "$field": "field_177"
+                  }
+                },
+                {
+                  "$field": "field_178"
+                },
+                {
+                  "$field": "field_179"
+                }
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": {
+                "$field": "field_180"
+              },
+              "alt": {
+                "$field": "field_180",
+                "alt": true
+              },
+              "second": {
+                "$field": "field_181"
+              },
+              "secondAlt": {
+                "$field": "field_181",
+                "alt": true
+              }
+            },
+            {
+              "title": {
+                "$field": "field_182"
+              },
+              "subtitle": {
+                "$field": "field_183"
+              },
+              "paragraphs": [
+                {
+                  "$field": "field_184"
+                },
+                {
+                  "quote": {
+                    "$field": "field_185"
+                  }
+                },
+                {
+                  "$field": "field_186"
+                },
+                {
+                  "$field": "field_187"
+                }
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": {
+                "$field": "field_188"
+              },
+              "alt": {
+                "$field": "field_188",
+                "alt": true
+              },
+              "second": {
+                "$field": "field_189"
+              },
+              "secondAlt": {
+                "$field": "field_189",
+                "alt": true
+              }
+            },
+            {
+              "title": {
+                "$field": "field_190"
+              },
+              "subtitle": {
+                "$field": "field_191"
+              },
+              "paragraphs": [
+                {
+                  "$field": "field_192"
+                },
+                {
+                  "quote": {
+                    "$field": "field_193"
+                  }
+                },
+                {
+                  "$field": "field_194"
+                },
+                {
+                  "$field": "field_195"
+                }
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": {
+                "$field": "field_196"
+              },
+              "alt": {
+                "$field": "field_196",
+                "alt": true
+              },
+              "second": {
+                "$field": "field_197"
+              },
+              "secondAlt": {
+                "$field": "field_197",
+                "alt": true
+              }
+            },
+            {
+              "title": {
+                "$field": "field_198"
+              },
+              "subtitle": {
+                "$field": "field_199"
+              },
+              "paragraphs": [
+                {
+                  "$field": "field_200"
+                },
+                {
+                  "quote": {
+                    "$field": "field_201"
+                  }
+                },
+                {
+                  "$field": "field_202"
+                }
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": {
+                "$field": "field_203"
+              },
+              "alt": {
+                "$field": "field_203",
+                "alt": true
+              },
+              "second": {
+                "$field": "field_204"
+              },
+              "secondAlt": {
+                "$field": "field_204",
+                "alt": true
+              }
+            }
+          ]
+        },
+        "approach": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_205"
+              },
+              "short": {
+                "$field": "field_206"
+              },
+              "description": {
+                "$field": "field_207"
+              },
+              "image": {
+                "$field": "field_208"
+              },
+              "alt": {
+                "$field": "field_208",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_209"
+                  },
+                  {
+                    "$field": "field_210"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_211"
+                  },
+                  {
+                    "$field": "field_212"
+                  }
+                ]
+              ],
+              "accent": "#77513f",
+              "tag": {
+                "$field": "field_213"
+              },
+              "step": "01"
+            },
+            {
+              "title": {
+                "$field": "field_214"
+              },
+              "short": {
+                "$field": "field_215"
+              },
+              "description": {
+                "$field": "field_216"
+              },
+              "image": {
+                "$field": "field_217"
+              },
+              "alt": {
+                "$field": "field_217",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_218"
+                  },
+                  {
+                    "$field": "field_219"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_220"
+                  },
+                  {
+                    "$field": "field_221"
+                  }
+                ]
+              ],
+              "accent": "#8e6f3f",
+              "tag": {
+                "$field": "field_222"
+              },
+              "step": "02"
+            },
+            {
+              "title": {
+                "$field": "field_223"
+              },
+              "short": {
+                "$field": "field_224"
+              },
+              "description": {
+                "$field": "field_225"
+              },
+              "image": {
+                "$field": "field_226"
+              },
+              "alt": {
+                "$field": "field_226",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_227"
+                  },
+                  {
+                    "$field": "field_228"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_229"
+                  },
+                  {
+                    "$field": "field_230"
+                  }
+                ]
+              ],
+              "accent": "#526851",
+              "tag": {
+                "$field": "field_231"
+              },
+              "step": "03"
+            },
+            {
+              "title": {
+                "$field": "field_232"
+              },
+              "short": {
+                "$field": "field_233"
+              },
+              "description": {
+                "$field": "field_234"
+              },
+              "image": {
+                "$field": "field_235"
+              },
+              "alt": {
+                "$field": "field_235",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_236"
+                  },
+                  {
+                    "$field": "field_237"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_238"
+                  },
+                  {
+                    "$field": "field_239"
+                  }
+                ]
+              ],
+              "accent": "#8b3b42",
+              "tag": {
+                "$field": "field_240"
+              },
+              "step": "04"
+            }
+          ]
+        },
+        "studio": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_241"
+              },
+              "short": {
+                "$field": "field_242"
+              },
+              "description": {
+                "$field": "field_243"
+              },
+              "image": {
+                "$field": "field_244"
+              },
+              "alt": {
+                "$field": "field_244",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_245"
+                  },
+                  {
+                    "$field": "field_246"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_247"
+                  },
+                  {
+                    "$field": "field_248"
+                  }
+                ]
+              ],
+              "accent": "#80413b",
+              "tag": {
+                "$field": "field_249"
+              }
+            },
+            {
+              "title": {
+                "$field": "field_250"
+              },
+              "short": {
+                "$field": "field_251"
+              },
+              "description": {
+                "$field": "field_252"
+              },
+              "image": {
+                "$field": "field_253"
+              },
+              "alt": {
+                "$field": "field_253",
+                "alt": true
+              },
+              "meta": [
+                [
+                  {
+                    "$field": "field_254"
+                  },
+                  {
+                    "$field": "field_255"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_256"
+                  },
+                  {
+                    "$field": "field_257"
+                  }
+                ]
+              ],
+              "accent": "#74633e",
+              "tag": {
+                "$field": "field_258"
+              }
+            }
+          ]
+        },
+        "contact": {
+          "entries": [
+            {
+              "title": {
+                "$field": "field_259"
+              },
+              "short": "",
+              "description": {
+                "$field": "field_260"
+              },
+              "image": {
+                "$field": "field_261"
+              },
+              "alt": {
+                "$field": "field_261",
+                "alt": true
+              },
+              "meta": [],
+              "accent": "#a62a20",
+              "tag": {
+                "$field": "field_262"
+              },
+              "contact": true
+            }
+          ]
+        }
+      },
+      "projectStories": [
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_263"
+              },
+              {
+                "$field": "field_263",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_264"
+              },
+              {
+                "$field": "field_264",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_265"
+              },
+              {
+                "$field": "field_265",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_266"
+              },
+              {
+                "$field": "field_266",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_267"
+              },
+              {
+                "$field": "field_267",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_268"
+              },
+              {
+                "$field": "field_268",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_269"
+              },
+              {
+                "$field": "field_269",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_270"
+              },
+              {
+                "$field": "field_270",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_271"
+              },
+              {
+                "$field": "field_271",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_272"
+              },
+              {
+                "$field": "field_272",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_273"
+              },
+              {
+                "$field": "field_273",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_274"
+              },
+              {
+                "$field": "field_274",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_275"
+              },
+              {
+                "$field": "field_275",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_276"
+              },
+              {
+                "$field": "field_276",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_277"
+              },
+              {
+                "$field": "field_277",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_278"
+              },
+              {
+                "$field": "field_278",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_279"
+          },
+          "location": {
+            "$field": "field_280"
+          },
+          "photographer": {
+            "$field": "field_281"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_282"
+              },
+              {
+                "$field": "field_283"
+              }
+            ],
+            [
+              {
+                "$field": "field_284"
+              },
+              {
+                "$field": "field_285"
+              }
+            ],
+            [
+              {
+                "$field": "field_286"
+              },
+              {
+                "$field": "field_287"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_288"
+          },
+          "concept": [
+            {
+              "$field": "field_289"
+            }
+          ],
+          "renovation": {
+            "$field": "field_290"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_291"
+              },
+              {
+                "$field": "field_291",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_292"
+              },
+              {
+                "$field": "field_292",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_293"
+              },
+              {
+                "$field": "field_293",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_294"
+              },
+              {
+                "$field": "field_294",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_295"
+              },
+              {
+                "$field": "field_295",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_296"
+              },
+              {
+                "$field": "field_296",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_297"
+              },
+              {
+                "$field": "field_297",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_298"
+              },
+              {
+                "$field": "field_298",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_299"
+              },
+              {
+                "$field": "field_299",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_300"
+              },
+              {
+                "$field": "field_300",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_301"
+              },
+              {
+                "$field": "field_301",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_302"
+              },
+              {
+                "$field": "field_302",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_303"
+              },
+              {
+                "$field": "field_303",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_304"
+              },
+              {
+                "$field": "field_304",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_305"
+              },
+              {
+                "$field": "field_305",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_306"
+          },
+          "location": {
+            "$field": "field_307"
+          },
+          "photographer": {
+            "$field": "field_308"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_309"
+              },
+              {
+                "$field": "field_310"
+              }
+            ],
+            [
+              {
+                "$field": "field_311"
+              },
+              {
+                "$field": "field_312"
+              }
+            ],
+            [
+              {
+                "$field": "field_313"
+              },
+              {
+                "$field": "field_314"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_315"
+          },
+          "concept": [
+            {
+              "$field": "field_316"
+            }
+          ],
+          "renovation": {
+            "$field": "field_317"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_318"
+              },
+              {
+                "$field": "field_318",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_319"
+              },
+              {
+                "$field": "field_319",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_320"
+              },
+              {
+                "$field": "field_320",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_321"
+              },
+              {
+                "$field": "field_321",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_322"
+              },
+              {
+                "$field": "field_322",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_323"
+              },
+              {
+                "$field": "field_323",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_324"
+              },
+              {
+                "$field": "field_324",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_325"
+              },
+              {
+                "$field": "field_325",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_326"
+              },
+              {
+                "$field": "field_326",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_327"
+              },
+              {
+                "$field": "field_327",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_328"
+              },
+              {
+                "$field": "field_328",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_329"
+              },
+              {
+                "$field": "field_329",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_330"
+              },
+              {
+                "$field": "field_330",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_331"
+              },
+              {
+                "$field": "field_331",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_332"
+              },
+              {
+                "$field": "field_332",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_333"
+              },
+              {
+                "$field": "field_333",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_334"
+              },
+              {
+                "$field": "field_334",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_335"
+              },
+              {
+                "$field": "field_335",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_336"
+              },
+              {
+                "$field": "field_336",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_337"
+              },
+              {
+                "$field": "field_337",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_338"
+          },
+          "location": {
+            "$field": "field_339"
+          },
+          "photographer": {
+            "$field": "field_340"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_341"
+              },
+              {
+                "$field": "field_342"
+              }
+            ],
+            [
+              {
+                "$field": "field_343"
+              },
+              {
+                "$field": "field_344"
+              }
+            ],
+            [
+              {
+                "$field": "field_345"
+              },
+              {
+                "$field": "field_346"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_347"
+          },
+          "concept": [
+            {
+              "$field": "field_348"
+            }
+          ],
+          "renovation": {
+            "$field": "field_349"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_350"
+              },
+              {
+                "$field": "field_350",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_351"
+              },
+              {
+                "$field": "field_351",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_352"
+              },
+              {
+                "$field": "field_352",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_353"
+              },
+              {
+                "$field": "field_353",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_354"
+              },
+              {
+                "$field": "field_354",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_355"
+              },
+              {
+                "$field": "field_355",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_356"
+              },
+              {
+                "$field": "field_356",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_357"
+              },
+              {
+                "$field": "field_357",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_358"
+              },
+              {
+                "$field": "field_358",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_359"
+              },
+              {
+                "$field": "field_359",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_360"
+              },
+              {
+                "$field": "field_360",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_361"
+              },
+              {
+                "$field": "field_361",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_362"
+              },
+              {
+                "$field": "field_362",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_363"
+              },
+              {
+                "$field": "field_363",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_364"
+              },
+              {
+                "$field": "field_364",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_365"
+              },
+              {
+                "$field": "field_365",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_366"
+              },
+              {
+                "$field": "field_366",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_367"
+              },
+              {
+                "$field": "field_367",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_368"
+              },
+              {
+                "$field": "field_368",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_369"
+          },
+          "location": {
+            "$field": "field_370"
+          },
+          "photographer": {
+            "$field": "field_371"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_372"
+              },
+              {
+                "$field": "field_373"
+              }
+            ],
+            [
+              {
+                "$field": "field_374"
+              },
+              {
+                "$field": "field_375"
+              }
+            ],
+            [
+              {
+                "$field": "field_376"
+              },
+              {
+                "$field": "field_377"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_378"
+          },
+          "concept": [
+            {
+              "$field": "field_379"
+            }
+          ],
+          "renovation": {
+            "$field": "field_380"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_381"
+              },
+              {
+                "$field": "field_381",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_382"
+              },
+              {
+                "$field": "field_382",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_383"
+              },
+              {
+                "$field": "field_383",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_384"
+              },
+              {
+                "$field": "field_384",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_385"
+              },
+              {
+                "$field": "field_385",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_386"
+              },
+              {
+                "$field": "field_386",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_387"
+              },
+              {
+                "$field": "field_387",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_388"
+              },
+              {
+                "$field": "field_388",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_389"
+              },
+              {
+                "$field": "field_389",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_390"
+              },
+              {
+                "$field": "field_390",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_391"
+              },
+              {
+                "$field": "field_391",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_392"
+              },
+              {
+                "$field": "field_392",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_393"
+              },
+              {
+                "$field": "field_393",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_394"
+              },
+              {
+                "$field": "field_394",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_395"
+              },
+              {
+                "$field": "field_395",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_396"
+          },
+          "location": {
+            "$field": "field_397"
+          },
+          "photographer": {
+            "$field": "field_398"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_399"
+              },
+              {
+                "$field": "field_400"
+              }
+            ],
+            [
+              {
+                "$field": "field_401"
+              },
+              {
+                "$field": "field_402"
+              }
+            ],
+            [
+              {
+                "$field": "field_403"
+              },
+              {
+                "$field": "field_404"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_405"
+          },
+          "concept": [
+            {
+              "$field": "field_406"
+            }
+          ],
+          "renovation": {
+            "$field": "field_407"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_408"
+              },
+              {
+                "$field": "field_408",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_409"
+              },
+              {
+                "$field": "field_409",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_410"
+              },
+              {
+                "$field": "field_410",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_411"
+              },
+              {
+                "$field": "field_411",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_412"
+          },
+          "location": {
+            "$field": "field_413"
+          },
+          "photographer": {
+            "$field": "field_414"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_415"
+              },
+              {
+                "$field": "field_416"
+              }
+            ],
+            [
+              {
+                "$field": "field_417"
+              },
+              {
+                "$field": "field_418"
+              }
+            ],
+            [
+              {
+                "$field": "field_419"
+              },
+              {
+                "$field": "field_420"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_421"
+          },
+          "concept": [
+            {
+              "$field": "field_422"
+            }
+          ],
+          "renovation": {
+            "$field": "field_423"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_424"
+              },
+              {
+                "$field": "field_424",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_425"
+              },
+              {
+                "$field": "field_425",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_426"
+              },
+              {
+                "$field": "field_426",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_427"
+              },
+              {
+                "$field": "field_427",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_428"
+              },
+              {
+                "$field": "field_428",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_429"
+              },
+              {
+                "$field": "field_429",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_430"
+              },
+              {
+                "$field": "field_430",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_431"
+              },
+              {
+                "$field": "field_431",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_432"
+              },
+              {
+                "$field": "field_432",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_433"
+              },
+              {
+                "$field": "field_433",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_434"
+              },
+              {
+                "$field": "field_434",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_435"
+              },
+              {
+                "$field": "field_435",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_436"
+              },
+              {
+                "$field": "field_436",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_437"
+              },
+              {
+                "$field": "field_437",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_438"
+              },
+              {
+                "$field": "field_438",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_439"
+              },
+              {
+                "$field": "field_439",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_440"
+              },
+              {
+                "$field": "field_440",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_441"
+              },
+              {
+                "$field": "field_441",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_442"
+          },
+          "location": {
+            "$field": "field_443"
+          },
+          "photographer": {
+            "$field": "field_444"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_445"
+              },
+              {
+                "$field": "field_446"
+              }
+            ],
+            [
+              {
+                "$field": "field_447"
+              },
+              {
+                "$field": "field_448"
+              }
+            ],
+            [
+              {
+                "$field": "field_449"
+              },
+              {
+                "$field": "field_450"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_451"
+          },
+          "concept": [
+            {
+              "$field": "field_452"
+            }
+          ],
+          "renovation": {
+            "$field": "field_453"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_454"
+              },
+              {
+                "$field": "field_454",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_455"
+              },
+              {
+                "$field": "field_455",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_456"
+              },
+              {
+                "$field": "field_456",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_457"
+              },
+              {
+                "$field": "field_457",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_458"
+              },
+              {
+                "$field": "field_458",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_459"
+          },
+          "location": {
+            "$field": "field_460"
+          },
+          "photographer": {
+            "$field": "field_461"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_462"
+              },
+              {
+                "$field": "field_463"
+              }
+            ],
+            [
+              {
+                "$field": "field_464"
+              },
+              {
+                "$field": "field_465"
+              }
+            ],
+            [
+              {
+                "$field": "field_466"
+              },
+              {
+                "$field": "field_467"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_468"
+          },
+          "concept": [
+            {
+              "$field": "field_469"
+            }
+          ],
+          "renovation": {
+            "$field": "field_470"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_471"
+              },
+              {
+                "$field": "field_471",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_472"
+              },
+              {
+                "$field": "field_472",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_473"
+              },
+              {
+                "$field": "field_473",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_474"
+              },
+              {
+                "$field": "field_474",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_475"
+              },
+              {
+                "$field": "field_475",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_476"
+              },
+              {
+                "$field": "field_476",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_477"
+              },
+              {
+                "$field": "field_477",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_478"
+              },
+              {
+                "$field": "field_478",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_479"
+              },
+              {
+                "$field": "field_479",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_480"
+              },
+              {
+                "$field": "field_480",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_481"
+              },
+              {
+                "$field": "field_481",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_482"
+              },
+              {
+                "$field": "field_482",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_483"
+              },
+              {
+                "$field": "field_483",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_484"
+              },
+              {
+                "$field": "field_484",
+                "alt": true
+              }
+            ]
+          ],
+          "title": {
+            "$field": "field_485"
+          },
+          "location": {
+            "$field": "field_486"
+          },
+          "photographer": {
+            "$field": "field_487"
+          },
+          "facts": [
+            [
+              {
+                "$field": "field_488"
+              },
+              {
+                "$field": "field_489"
+              }
+            ],
+            [
+              {
+                "$field": "field_490"
+              },
+              {
+                "$field": "field_491"
+              }
+            ],
+            [
+              {
+                "$field": "field_492"
+              },
+              {
+                "$field": "field_493"
+              }
+            ]
+          ],
+          "conceptLabel": {
+            "$field": "field_494"
+          },
+          "concept": [
+            {
+              "$field": "field_495"
+            }
+          ],
+          "renovation": {
+            "$field": "field_496"
+          }
+        },
+        {
+          "gallery": [
+            [
+              {
+                "$field": "field_497"
+              },
+              {
+                "$field": "field_497",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_498"
+              },
+              {
+                "$field": "field_498",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_499"
+              },
+              {
+                "$field": "field_499",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_500"
+              },
+              {
+                "$field": "field_500",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_501"
+              },
+              {
+                "$field": "field_501",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_502"
+              },
+              {
+                "$field": "field_502",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_503"
+              },
+              {
+                "$field": "field_503",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_504"
+              },
+              {
+                "$field": "field_504",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_505"
+              },
+              {
+                "$field": "field_505",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_506"
+              },
+              {
+                "$field": "field_506",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_507"
+              },
+              {
+                "$field": "field_507",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_508"
+              },
+              {
+                "$field": "field_508",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_509"
+              },
+              {
+                "$field": "field_509",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_510"
+              },
+              {
+                "$field": "field_510",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_511"
+              },
+              {
+                "$field": "field_511",
+                "alt": true
+              }
+            ],
+            [
+              {
+                "$field": "field_512"
+              },
+              {
+                "$field": "field_512",
+                "alt": true
+              }
+            ]
+          ],
+          "chapters": [
+            {
+              "label": {
+                "$field": "field_513"
+              },
+              "title": {
+                "$field": "field_514"
+              },
+              "copy": [
+                {
+                  "$field": "field_515"
+                },
+                {
+                  "$field": "field_516"
+                }
+              ]
+            },
+            {
+              "label": {
+                "$field": "field_517"
+              },
+              "title": {
+                "$field": "field_518"
+              },
+              "copy": [],
+              "details": [
+                [
+                  {
+                    "$field": "field_519"
+                  },
+                  {
+                    "$field": "field_520"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_521"
+                  },
+                  {
+                    "$field": "field_522"
+                  }
+                ],
+                [
+                  {
+                    "$field": "field_523"
+                  },
+                  {
+                    "$field": "field_524"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "indexPreviews": [
+        {
+          "src": {
+            "$field": "field_525"
+          },
+          "alt": {
+            "$field": "field_525",
+            "alt": true
+          }
+        },
+        {
+          "src": {
+            "$field": "field_526"
+          },
+          "alt": {
+            "$field": "field_526",
+            "alt": true
+          }
+        },
+        {
+          "src": {
+            "$field": "field_527"
+          },
+          "alt": {
+            "$field": "field_527",
+            "alt": true
+          }
+        },
+        {
+          "src": {
+            "$field": "field_528"
+          },
+          "alt": {
+            "$field": "field_528",
+            "alt": true
+          }
+        },
+        {
+          "src": {
+            "$field": "field_529"
+          },
+          "alt": {
+            "$field": "field_529",
+            "alt": true
+          }
+        },
+        {
+          "src": {
+            "$field": "field_530"
+          },
+          "alt": {
+            "$field": "field_530",
+            "alt": true
+          },
+          "position": "50% 62%"
+        },
+        {
+          "src": {
+            "$field": "field_531"
+          },
+          "alt": {
+            "$field": "field_531",
+            "alt": true
+          }
+        },
+        {
+          "src": {
+            "$field": "field_532"
+          },
+          "alt": {
+            "$field": "field_532",
+            "alt": true
+          }
+        },
+        null,
+        null
+      ],
+      "studioPhotoGroups": [
+        [
+          [
+            {
+              "$field": "field_533"
+            },
+            {
+              "$field": "field_533",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_534"
+            },
+            {
+              "$field": "field_534",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_535"
+            },
+            {
+              "$field": "field_535",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_536"
+            },
+            {
+              "$field": "field_536",
+              "alt": true
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "$field": "field_537"
+            },
+            {
+              "$field": "field_537",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_538"
+            },
+            {
+              "$field": "field_538",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_539"
+            },
+            {
+              "$field": "field_539",
+              "alt": true
+            }
+          ],
+          [
+            {
+              "$field": "field_540"
+            },
+            {
+              "$field": "field_540",
+              "alt": true
+            }
+          ]
+        ]
+      ]
+    }
+  },
+  "interior-design": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link is-active\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\" aria-current=\"page\">{{field_014}}</a><a href=\"{{field_015}}\">{{field_016}}</a><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button\" href=\"{{field_025}}\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"detail\">\n    <aside class=\"detail-gallery\" aria-label=\"Interior design photography\">\n      <div class=\"detail-gallery__track\">\n        <figure class=\"detail-art\">\n          <img src=\"{{field_033}}\" alt=\"{{field_033:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_034}}\" alt=\"{{field_034:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_036}}\" alt=\"{{field_036:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art detail-art--portrait\" aria-hidden=\"true\">\n          <img src=\"{{field_037}}\" alt=\"{{field_037:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art detail-art--portrait\" aria-hidden=\"true\">\n          <img src=\"{{field_038}}\" alt=\"{{field_038:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art detail-art--portrait\" aria-hidden=\"true\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_040}}\" alt=\"{{field_040:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_041}}\" alt=\"{{field_041:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n      </div>\n    </aside>\n    <article class=\"detail-story\" aria-labelledby=\"detail-title-1\">\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-1\">\n        <h1 class=\"detail-title\" id=\"detail-title-1\">{{field_042}}</h1>\n        <div class=\"detail-body\">{{field_043}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-2\">\n        <h2 class=\"detail-title\" id=\"detail-title-2\">{{field_044}}</h2>\n        <div class=\"detail-body\">{{field_045}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-3\">\n        <h2 class=\"detail-title\" id=\"detail-title-3\">{{field_046}}</h2>\n        <div class=\"detail-body\">{{field_047}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-4\">\n        <h2 class=\"detail-title\" id=\"detail-title-4\">{{field_048}}</h2>\n        <div class=\"detail-body\">{{field_049}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-5\">\n        <h2 class=\"detail-title\" id=\"detail-title-5\">{{field_050}}</h2>\n        <div class=\"detail-body\">{{field_051}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-6\">\n        <h2 class=\"detail-title\" id=\"detail-title-6\">{{field_052}}</h2>\n        <div class=\"detail-body\">{{field_053}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-7\">\n        <h2 class=\"detail-title\" id=\"detail-title-7\">{{field_054}}</h2>\n        <div class=\"detail-body\">{{field_055}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-8\">\n        <h2 class=\"detail-title\" id=\"detail-title-8\">{{field_056}}</h2>\n        <div class=\"detail-body\">{{field_057}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-9\">\n        <h2 class=\"detail-title\" id=\"detail-title-9\">{{field_058}}</h2>\n        <a class=\"quote-button detail-action\" href=\"{{field_059}}\">{{field_060}}</a>\n      </section>\n    </article>\n  </main>\n  \n\n\n"
+  },
+  "kitchen-design": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link is-active\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\">{{field_014}}</a><a href=\"{{field_015}}\" aria-current=\"page\">{{field_016}}</a><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button\" href=\"{{field_025}}\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"detail\">\n    <aside class=\"detail-gallery\" aria-label=\"Design photography\">\n      <div class=\"detail-gallery__track\">\n        <figure class=\"detail-art\">\n          <img src=\"{{field_033}}\" alt=\"{{field_033:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_034}}\" alt=\"{{field_034:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_036}}\" alt=\"{{field_036:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_037}}\" alt=\"{{field_037:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_038}}\" alt=\"{{field_038:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_040}}\" alt=\"{{field_040:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_041}}\" alt=\"{{field_041:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_042}}\" alt=\"{{field_042:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n        <figure class=\"detail-art\" aria-hidden=\"true\">\n          <img src=\"{{field_043}}\" alt=\"{{field_043:alt}}\" fetchpriority=\"low\" decoding=\"async\">\n        </figure>\n      </div>\n    </aside>\n    <article class=\"detail-story\" aria-labelledby=\"detail-title-1\">\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-1\">\n        <h1 class=\"detail-title\" id=\"detail-title-1\">{{field_044}}</h1>\n        <div class=\"detail-body\">{{field_045}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-2\">\n        <h2 class=\"detail-title\" id=\"detail-title-2\">{{field_046}}</h2>\n        <div class=\"detail-body\">{{field_047}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-3\">\n        <h2 class=\"detail-title\" id=\"detail-title-3\">{{field_048}}</h2>\n        <div class=\"detail-body\">{{field_049}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-4\">\n        <h2 class=\"detail-title\" id=\"detail-title-4\">{{field_050}}</h2>\n        <div class=\"detail-body\">{{field_051}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-5\">\n        <h2 class=\"detail-title\" id=\"detail-title-5\">{{field_052}}</h2>\n        <div class=\"detail-body\">{{field_053}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-6\">\n        <h2 class=\"detail-title\" id=\"detail-title-6\">{{field_054}}</h2>\n        <div class=\"detail-body\">{{field_055}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-7\">\n        <h2 class=\"detail-title\" id=\"detail-title-7\">{{field_056}}</h2>\n        <div class=\"detail-body\">{{field_057}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-8\">\n        <h2 class=\"detail-title\" id=\"detail-title-8\">{{field_058}}</h2>\n        <div class=\"detail-body\">{{field_059}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-9\">\n        <h2 class=\"detail-title\" id=\"detail-title-9\">{{field_060}}</h2>\n        <div class=\"detail-body\">{{field_061}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-10\">\n        <h2 class=\"detail-title\" id=\"detail-title-10\">{{field_062}}</h2>\n        <div class=\"detail-body\">{{field_063}}</div>\n      </section>\n      <section class=\"detail-chapter\" aria-labelledby=\"detail-title-11\">\n        <h2 class=\"detail-title\" id=\"detail-title-11\">{{field_064}}</h2>\n        <a class=\"quote-button detail-action\" href=\"{{field_065}}\">{{field_066}}</a>\n      </section>\n    </article>\n  </main>\n  \n\n\n"
+  },
+  "press": {
+    "html": "\n  \n  <header class=\"detail-header\">\n    <a class=\"brand\" href=\"{{field_001}}\" aria-label=\"Rivington Marx — return to homepage\"><img class=\"study-wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <nav class=\"stage-nav\" aria-label=\"Study sections\">\n      <div class=\"nav-list\">\n        <a class=\"nav-button\" href=\"{{field_003}}\">{{field_004}}</a>\n        <a class=\"nav-button\" href=\"{{field_005}}\">{{field_006}}</a>\n        <a class=\"nav-button\" href=\"{{field_007}}\">{{field_008}}</a>\n        <div class=\"services-menu\"><a class=\"nav-button services-menu__link\" href=\"{{field_009}}\">{{field_010}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_011}}\">{{field_012}}</a><a href=\"{{field_013}}\">{{field_014}}</a><a href=\"{{field_015}}\">{{field_016}}</a><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a></div></details></div>\n        <a class=\"nav-button is-active\" href=\"{{field_025}}\" aria-current=\"page\">{{field_026}}</a>\n        <a class=\"nav-button\" href=\"{{field_027}}\">{{field_028}}</a>\n      </div>\n      <div class=\"stage-actions\">\n        <a class=\"index-button\" href=\"{{field_029}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_030}}</a>\n        <a class=\"quote-button\" href=\"{{field_031}}\">{{field_032}}</a>\n      </div>\n    </nav>\n  </header>\n  <main class=\"press-page\">\n    <h1 class=\"press-heading\">{{field_033}}</h1>\n    <div class=\"press-grid\">\n        <article class=\"press-card\">\n          <a href=\"{{field_034}}\">\n            <img src=\"{{field_035}}\" alt=\"{{field_035:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_036}}</p>\n            <h2>{{field_037}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_038}}\">\n            <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_040}}</p>\n            <h2>{{field_041}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_042}}\">\n            <img src=\"{{field_043}}\" alt=\"{{field_043:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_044}}</p>\n            <h2>{{field_045}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_046}}\">\n            <img src=\"{{field_047}}\" alt=\"{{field_047:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_048}}</p>\n            <h2>{{field_049}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_050}}\">\n            <img src=\"{{field_051}}\" alt=\"{{field_051:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_052}}</p>\n            <h2>{{field_053}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_054}}\">\n            <img src=\"{{field_055}}\" alt=\"{{field_055:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_056}}</p>\n            <h2>{{field_057}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_058}}\">\n            <img src=\"{{field_059}}\" alt=\"{{field_059:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_060}}</p>\n            <h2>{{field_061}}</h2>\n          </a>\n        </article>\n        <article class=\"press-card\">\n          <a href=\"{{field_062}}\">\n            <img src=\"{{field_063}}\" alt=\"{{field_063:alt}}\" loading=\"lazy\" decoding=\"async\">\n            <p class=\"press-date\">{{field_064}}</p>\n            <h2>{{field_065}}</h2>\n          </a>\n        </article>\n    </div>\n    <section class=\"press-awards\" aria-labelledby=\"press-awards-title\">\n      <h2 id=\"press-awards-title\">{{field_066}}</h2>\n      <div class=\"press-badges\">\n        <img src=\"{{field_067}}\" alt=\"{{field_067:alt}}\" loading=\"lazy\" decoding=\"async\">\n        <img src=\"{{field_068}}\" alt=\"{{field_068:alt}}\" loading=\"lazy\" decoding=\"async\">\n      </div>\n    </section>\n  </main>\n  \n\n\n"
+  },
+  "quote": {
+    "html": "\n  <header class=\"site-header\">\n    <a href=\"{{field_001}}\"><img class=\"wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n    <a class=\"back\" href=\"{{field_003}}\">{{field_004}}</a>\n  </header>\n\n  <main>\n    <section class=\"quote\" aria-labelledby=\"quote-title\">\n      <div class=\"intro\">\n        <h1 id=\"quote-title\">{{field_005}}</h1>\n        <p>{{field_006}}</p>\n      </div>\n\n      <form id=\"quote-form\" aria-label=\"Project inquiry\">\n        <fieldset>\n          <legend class=\"group-title\">{{field_007}}</legend>\n          <div class=\"fields\">\n            <label class=\"field\"><span class=\"field-label\">{{field_008}}</span><input name=\"fullName\" autocomplete=\"name\" required=\"\"></label>\n            <label class=\"field half\"><span class=\"field-label\">{{field_009}}</span><input name=\"phone\" type=\"tel\" autocomplete=\"tel\" required=\"\"></label>\n            <label class=\"field half\"><span class=\"field-label\">{{field_010}}</span><input name=\"email\" type=\"email\" autocomplete=\"email\" required=\"\"></label>\n            <label class=\"field\"><span class=\"field-label\">{{field_011}}</span><input name=\"street\" autocomplete=\"section-project street-address\" required=\"\"></label>\n            <label class=\"field third\"><span class=\"field-label\">{{field_012}}</span><input name=\"city\" autocomplete=\"section-project address-level2\" required=\"\"></label>\n            <label class=\"field third\"><span class=\"field-label\">{{field_013}}</span><input name=\"state\" autocomplete=\"section-project address-level1\" required=\"\"></label>\n            <label class=\"field third\"><span class=\"field-label\">{{field_014}}</span><input name=\"zip\" inputmode=\"numeric\" autocomplete=\"section-project postal-code\" required=\"\"></label>\n          </div>\n        </fieldset>\n\n        <fieldset>\n          <legend class=\"group-title\">{{field_015}}</legend>\n          <div class=\"fields\">\n            <label class=\"field half\"><span class=\"field-label\">{{field_016}}</span>\n              <select name=\"projectType\" required=\"\">\n                <option value=\"\">Select one</option>\n                <option>New Construction</option><option>Renovation/Remodel</option><option>Furnishing/Decor</option>\n              </select>\n            </label>\n            <label class=\"field half\"><span class=\"field-label\">{{field_017}}</span>\n              <select name=\"budget\" required=\"\">\n                <option value=\"\">Select one</option>\n                <option>$100,000 – $250,000</option><option>$250,000 – $500,000</option>\n                <option>$500,000 – $1,000,000</option><option>$1,000,000+</option>\n              </select>\n            </label>\n            <fieldset class=\"choices\" data-required-group=\"rooms\">\n              <legend>{{field_018}} <span>{{field_019}}</span></legend>\n              <div class=\"choices-list\">\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Entire Home\">{{field_020}}</label>\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Bath\">{{field_021}}</label>\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Bedroom\">{{field_022}}</label>\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Dining\">{{field_023}}</label>\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Kitchen\">{{field_024}}</label>\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Living\">{{field_025}}</label>\n                <label class=\"choice\"><input name=\"rooms\" type=\"checkbox\" value=\"Office\">{{field_026}}</label>\n              </div>\n            </fieldset>\n            <label class=\"field\"><span class=\"field-label\">{{field_027}}</span><textarea name=\"details\" rows=\"4\" maxlength=\"2400\"></textarea></label>\n          </div>\n        </fieldset>\n\n        <fieldset>\n          <legend class=\"group-title\">{{field_028}}</legend>\n          <div class=\"fields\">\n            <fieldset class=\"choices\" data-required-group=\"time\">\n              <legend>{{field_029}} <span>{{field_030}}</span></legend>\n              <div class=\"choices-list\">\n                <label class=\"choice\"><input name=\"time\" type=\"checkbox\" value=\"Morning\">{{field_031}}</label>\n                <label class=\"choice\"><input name=\"time\" type=\"checkbox\" value=\"Afternoon\">{{field_032}}</label>\n                <label class=\"choice\"><input name=\"time\" type=\"checkbox\" value=\"Evening\">{{field_033}}</label>\n              </div>\n            </fieldset>\n            <label class=\"field\"><span class=\"field-label\">{{field_034}}</span>\n              <select name=\"referral\" required=\"\">\n                <option value=\"\">Select one</option>\n                <option>Referral</option><option>Instagram</option><option>Pinterest</option><option>Google</option>\n                <option>Publication</option><option>ChatGPT or other AI</option><option>Other</option>\n              </select>\n            </label>\n          </div>\n        </fieldset>\n\n        <div class=\"submit-row\">\n          <button class=\"action\" type=\"submit\" disabled=\"\">{{field_035}} <span aria-hidden=\"true\">{{field_036}}</span></button>\n          <a href=\"{{field_037}}\">{{field_038}}</a>\n        </div>\n        <p class=\"status\" id=\"quote-status\" role=\"status\">{{field_039}}</p>\n        <noscript><p>{{field_040}}</p></noscript>\n      </form>\n    </section>\n\n    <section class=\"contact\" aria-labelledby=\"contact-title\">\n      <div class=\"contact-inner\">\n        <h2 id=\"contact-title\">{{field_041}}</h2>\n        <div class=\"contact-details\">\n          <div>\n            <h3>{{field_042}}</h3>\n            <address><a href=\"{{field_043}}\">{{field_044}}<br>{{field_045}}</a></address>\n            <p class=\"contact-hours\">{{field_046}}</p>\n          </div>\n          <div>\n            <h3>{{field_047}}</h3>\n            <p>{{field_048}}</p>\n            <nav class=\"social\" aria-label=\"Social profiles\">\n              <a href=\"{{field_049}}\" aria-label=\"Instagram\"><span class=\"social-icon\" aria-hidden=\"true\">{{field_050}}</span></a>\n              <a href=\"{{field_051}}\" aria-label=\"Facebook\"><span class=\"social-icon\" aria-hidden=\"true\">{{field_052}}</span></a>\n              <a href=\"{{field_053}}\" aria-label=\"Pinterest\"><span class=\"social-icon\" aria-hidden=\"true\">{{field_054}}</span></a>\n              <a href=\"{{field_055}}\" aria-label=\"Houzz\"><span class=\"social-icon\" aria-hidden=\"true\">{{field_056}}</span></a>\n              <a href=\"{{field_057}}\" aria-label=\"LinkedIn\"><span class=\"social-icon\" aria-hidden=\"true\">{{field_058}}</span></a>\n            </nav>\n          </div>\n        </div>\n      </div>\n    </section>\n  </main>\n\n  \n\n\n"
+  },
+  "reviews": {
+    "html": "\n  <main class=\"review-layout\">\n    <aside class=\"review-rail\" aria-labelledby=\"reviews-title\">\n      <div class=\"brand-row\">\n        <a href=\"{{field_001}}\"><img class=\"wordmark\" src=\"{{field_002}}\" alt=\"{{field_002:alt}}\"></a>\n        <span class=\"study-mark\">{{field_003}}</span>\n      </div>\n      <div class=\"rail-copy\">\n        <h1 id=\"reviews-title\">{{field_004}}</h1>\n        <p class=\"rail-intro\">{{field_005}}</p>\n      </div>\n      <div class=\"review-controls\" aria-label=\"Review slide controls\">\n        <button class=\"arrow\" type=\"button\" data-step=\"-1\" aria-label=\"Previous slide\" aria-controls=\"review-reel\" disabled=\"\">{{field_006}}</button>\n        <button class=\"arrow\" type=\"button\" data-step=\"1\" aria-label=\"Next slide\" aria-controls=\"review-reel\" disabled=\"\">{{field_007}}</button>\n        <span class=\"counter\" aria-live=\"polite\">{{field_008}}</span>\n      </div>\n    </aside>\n    <section class=\"review-stage\" aria-label=\"Review slides\">\n      <nav class=\"stage-nav\" aria-label=\"Study sections\">\n        <div class=\"nav-list\">\n          <a class=\"nav-button\" href=\"{{field_009}}\">{{field_010}}</a>\n          <a class=\"nav-button\" href=\"{{field_011}}\">{{field_012}}</a>\n          <a class=\"nav-button\" href=\"{{field_013}}\">{{field_014}}</a>\n          <div class=\"services-menu\"><a class=\"nav-button services-menu__link\" href=\"{{field_015}}\">{{field_016}}</a><details><summary aria-label=\"Show service pages\"><span aria-hidden=\"true\"></span></summary><div class=\"services-menu__choices\"><a href=\"{{field_017}}\">{{field_018}}</a><a href=\"{{field_019}}\">{{field_020}}</a><a href=\"{{field_021}}\">{{field_022}}</a><a href=\"{{field_023}}\">{{field_024}}</a><a href=\"{{field_025}}\">{{field_026}}</a><a href=\"{{field_027}}\">{{field_028}}</a><a href=\"{{field_029}}\">{{field_030}}</a></div></details></div>\n          <a class=\"nav-button\" href=\"{{field_031}}\">{{field_032}}</a>\n          <a class=\"nav-button\" href=\"{{field_033}}\">{{field_034}}</a>\n        </div>\n        <div class=\"stage-actions\">\n          <a class=\"index-button\" href=\"{{field_035}}\"><i aria-hidden=\"true\"><span></span><span></span><span></span><span></span></i>{{field_036}}</a>\n          <a class=\"quote-button\" href=\"{{field_037}}\">{{field_038}}</a>\n        </div>\n      </nav>\n      <div class=\"review-reel\" id=\"review-reel\" tabindex=\"0\" role=\"region\" aria-label=\"Sideways-scrolling review slides\">\n        <article class=\"quote-slide quote-slide--photo quote-slide--long\" aria-label=\"Slide 1 of 9\">\n          <img src=\"{{field_039}}\" alt=\"{{field_039:alt}}\" fetchpriority=\"high\" decoding=\"async\">\n          <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_040}}</span>\n          <blockquote class=\"quote\"><p>{{field_041}}</p></blockquote>\n          <figcaption>{{field_042}}</figcaption>\n        </figure>\n        </article>\n        <article class=\"quote-slide quote-slide--group quote-slide--blue\" aria-label=\"Slide 2 of 9\">\n          <div class=\"quote-stack\">\n            <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_043}}</span>\n          <blockquote class=\"quote\"><p>{{field_044}}</p></blockquote>\n          <figcaption>{{field_045}}</figcaption>\n        </figure> <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_046}}</span>\n          <blockquote class=\"quote\"><p>{{field_047}}</p></blockquote>\n          <figcaption>{{field_048}}</figcaption>\n        </figure>\n          </div>\n          <img class=\"quote-side-image\" src=\"{{field_049}}\" alt=\"{{field_049:alt}}\" loading=\"lazy\" decoding=\"async\">\n        </article>\n        <article class=\"quote-slide quote-slide--group quote-slide--wine\" aria-label=\"Slide 3 of 9\">\n          <div class=\"quote-stack\">\n            <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_050}}</span>\n          <blockquote class=\"quote\"><p>{{field_051}}</p></blockquote>\n          <figcaption>{{field_052}}</figcaption>\n        </figure> <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_053}}</span>\n          <blockquote class=\"quote\"><p>{{field_054}}</p></blockquote>\n          <figcaption>{{field_055}}</figcaption>\n        </figure>\n          </div>\n          <img class=\"quote-side-image\" src=\"{{field_056}}\" alt=\"{{field_056:alt}}\" loading=\"lazy\" decoding=\"async\">\n        </article>\n        <article class=\"quote-slide quote-slide--group quote-slide--green\" aria-label=\"Slide 4 of 9\">\n          <div class=\"quote-stack\">\n            <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_057}}</span>\n          <blockquote class=\"quote\"><p>{{field_058}}</p></blockquote>\n          <figcaption>{{field_059}}</figcaption>\n        </figure> <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_060}}</span>\n          <blockquote class=\"quote\"><p>{{field_061}}</p></blockquote>\n          <figcaption>{{field_062}}</figcaption>\n        </figure>\n          </div>\n          <img class=\"quote-side-image\" src=\"{{field_063}}\" alt=\"{{field_063:alt}}\" loading=\"lazy\" decoding=\"async\">\n        </article>\n        <article class=\"quote-slide quote-slide--photo quote-slide--long\" aria-label=\"Slide 5 of 9\">\n          <img src=\"{{field_064}}\" alt=\"{{field_064:alt}}\" loading=\"lazy\" decoding=\"async\">\n          <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_065}}</span>\n          <blockquote class=\"quote\"><p>{{field_066}}</p></blockquote>\n          <figcaption>{{field_067}}</figcaption>\n        </figure>\n        </article>\n        <article class=\"quote-slide quote-slide--group quote-slide--umber\" aria-label=\"Slide 6 of 9\">\n          <div class=\"quote-stack\">\n            <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_068}}</span>\n          <blockquote class=\"quote\"><p>{{field_069}}</p></blockquote>\n          <figcaption>{{field_070}}</figcaption>\n        </figure> <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_071}}</span>\n          <blockquote class=\"quote\"><p>{{field_072}}</p></blockquote>\n          <figcaption>{{field_073}}</figcaption>\n        </figure>\n          </div>\n          <img class=\"quote-side-image\" src=\"{{field_074}}\" alt=\"{{field_074:alt}}\" loading=\"lazy\" decoding=\"async\">\n        </article>\n        <article class=\"quote-slide quote-slide--group quote-slide--plum\" aria-label=\"Slide 7 of 9\">\n          <div class=\"quote-stack\">\n            <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_075}}</span>\n          <blockquote class=\"quote\"><p>{{field_076}}</p></blockquote>\n          <figcaption>{{field_077}}</figcaption>\n        </figure> <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_078}}</span>\n          <blockquote class=\"quote\"><p>{{field_079}}</p></blockquote>\n          <figcaption>{{field_080}}</figcaption>\n        </figure>\n          </div>\n          <img class=\"quote-side-image\" src=\"{{field_081}}\" alt=\"{{field_081:alt}}\" loading=\"lazy\" decoding=\"async\">\n        </article>\n        <article class=\"quote-slide quote-slide--photo quote-slide--long\" aria-label=\"Slide 8 of 9\">\n          <img src=\"{{field_082}}\" alt=\"{{field_082:alt}}\" loading=\"lazy\" decoding=\"async\">\n          <figure>\n          <span class=\"quote-mark\" aria-hidden=\"true\">{{field_083}}</span>\n          <blockquote class=\"quote\"><p>{{field_084}}</p></blockquote>\n          <figcaption>{{field_085}}</figcaption>\n        </figure>\n        </article>\n        <section class=\"quote-slide quote-slide--photo\" aria-label=\"Slide 9 of 9\">\n          <img src=\"{{field_086}}\" alt=\"{{field_086:alt}}\" loading=\"lazy\" decoding=\"async\">\n          <div>\n            <h2>{{field_087}}</h2>\n            <a class=\"action\" href=\"{{field_088}}\">{{field_089}} <span aria-hidden=\"true\">{{field_090}}</span></a>\n          </div>\n        </section>\n      </div>\n    </section>\n  </main>\n  \n\n\n"
+  }
+}

@@ -1,0 +1,77 @@
+# Test report
+
+Run date: December 3, 2026. Environment: Windows, Node.js 22.14.0, Next.js 16.4.6.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Prototype and asset integrity | PASS | All 12 prototype files and 403 asset files have the same SHA-256 hashes as the preceding conversion inputs. The extractor regenerated an identical template and WordPress seed in a temporary directory. |
+| Clean dependency install | PASS | `npm ci --offline --no-audit --no-fund` succeeded in a separate empty directory after adding the cached tarball URLs and integrity hashes for the two existing parser dependencies. |
+| Production build | PASS | `npm run build` compiled and generated the route manifest, including all four API routes. |
+| TypeScript | PASS | `npm run typecheck` exited 0 after the build. |
+| Lint | PASS | `npm run lint` exited 0. |
+| WordPress integration fixture | PASS | `node --test tests/integration/*.test.mjs` passed both tests. The production server exercised published content, AIOSEO metadata, protected draft preview, route redirects, outage behavior and signed invalidation. First observed content plus SEO refresh took 47 ms on the local fixture. |
+| Quote delivery fixture | PASS | The production server validated submissions and forwarded the valid synthetic payload to the mocked delivery provider. |
+| Chromium browser tests | PASS | `node node_modules/@playwright/test/cli.js test --project=chromium` passed 7 tests. It covered 120 route-width combinations, navigation and redirects, gallery keyboard controls, touch and landscape, motion preferences, and quote validation. |
+| Chromium visual comparison | PASS | Across 20 initial desktop captures, 0.000–0.012% of pixels differed above tolerance. Across 13 matched interaction captures, 0.000–0.127% differed. Eight fully responsive mobile routes replace the prototype desktop gate. Reviews and Quote matched at 390px. |
+| Automated accessibility | PASS | Axe reported zero violations across seven desktop page and interaction states. This covers the audited states and automated rules. |
+| Cross-engine browser tests | BLOCKED | Firefox and WebKit executables were unavailable in this environment. |
+| WordPress backend | BLOCKED | Public GraphQL and REST probes to the supplied WP Engine host timed out. Live plugin versions, schema, imported media and pages, preview, and publication freshness remain unverified. |
+| Staging and production | BLOCKED | Live CMS setup and deployment were outside the authorized work. No remote changes were performed. |
+
+See [visual QA](VISUAL_QA_REPORT.md) for browser evidence. Local fixture timings do not establish a freshness target on WP Engine.
+
+
+
+
+## Live WordPress connection retest
+
+December 3, 2026. A public GraphQL request reached the supplied WP Engine host. WPGraphQL returned `Cannot query field "rivingtonPage" on type "RootQuery".` Public schema introspection was disabled. The REST page-list request and follow-up GraphQL page-list requests timed out. This confirms a missing homepage query in the public schema as well as intermittent reachability from the test environment. The integration plugin needs to expose the Rivington page contract and the target needs published, mapped pages before live rendering can be verified. No WordPress settings or records were changed.
+
+## WP Engine prototype draft import
+
+The WordPress importer preflight reported no conflicts. All 19 archives imported successfully, and the subsequent preflight recognized 185 of 185 approved Media Library images. WordPress created ten prototype pages as drafts. The existing published Sample Page and draft Privacy Policy remained present.
+
+Compared the saved ACF editor values against the versioned prototype seed on all ten drafts. All 1,220 fields matched, including 289 image placements and their alternative-text overrides. The comparison normalized editor whitespace and compared WordPress thumbnail filenames to their original asset names. This is a CMS content comparison. Next.js rendering of these remote drafts remains unverified.
+
+## Authenticated Next.js draft preview attempt
+
+The local production server picked up the ignored preview settings. The signed homepage preview returned 502 while Node experienced upstream connection timeouts. The separate authenticated curl probes reached the host: WPGraphQL returned a null viewer and null homepage draft, and WordPress application-password introspection returned HTTP 401 with `rest_not_logged_in`. The HTTP path therefore did not establish an authenticated WordPress user. The local signed-preview integration test passed against its fixture. Live visual comparisons remain blocked pending working application-password authentication and reliable upstream connectivity. No WordPress writes were made.
+
+## WordPress draft rendering and visual comparison
+
+A replacement WordPress application password authenticated after using its owner account's username. An authenticated WPGraphQL request returned all ten drafts and all 1,220 fields. No publication or WordPress content writes occurred.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Direct Node-to-WP Engine preview | Blocked | The production build repeatedly returned HTTP 502 on signed requests. The Node transport experienced upstream connection timeouts. |
+| Live preview via temporary loopback curl relay | Partial | Seven layouts rendered at 1440 and 390 CSS pixels with no missing visible images. Quote rendered but its image did not load in this run. Press entered Draft Mode and timed out on the render. Architectural Design did not complete the signed request. See `qa/live-draft/relay-measurements.json`. |
+| Repeatable Next.js preview from authenticated WordPress snapshot | Pass | All ten drafts rendered through the production build's signed preview at 1440 and 390 CSS pixels. Each had one H1, noindex, no measured overflow, no detected page error, and no missing visible images. The snapshot was removed after the run. |
+| Screenshot comparison with verified prototype implementation | Pass with minor pixel differences | All 20 pairs had identical dimensions. Desktop differences above the 20/255 per-channel tolerance ranged from 0.006% to 0.286%. Mobile differences ranged from 0.069% to 1.227%. The homepage had the largest difference at both widths. Only the editor's exit-preview control was hidden for comparison. See `qa/draft-snapshot/comparison.json`. |
+
+The temporary relay and preview servers were stopped. Repeat direct preview checks from the intended frontend host before treating the WP Engine connection as reliable.
+
+## Portfolio CPT migration
+
+The full ten-project fixture produced an identical Work deck, Portfolio Index, project stories, and other homepage data when the production Next.js build switched from the legacy Home slots to Portfolio. The integration suite exercised editor changes, order, subsets, an empty portfolio, authorized draft reads and backwards compatibility with the existing WordPress schema. Both integration tests passed. Build, typecheck and lint passed. Prototype files and the original generated page field keys and templates were preserved.
+
+PHP lint passed on all 14 plugin PHP files with an isolated PHP runtime. The plugin upgrade and CPT migration were not performed on WP Engine.
+
+Fresh Chromium ran 7 of 7 E2E tests successfully. The production-build visual sweep covered 120 route/viewport combinations and generated 43 screenshots with no observed page errors, HTTP failures, layout overflow, or interaction-state errors.
+
+An isolated WordPress, ACF and WPGraphQL run passed 20 assertions. It verified conflict preflight without writes, a one-record admin-sized batch, resumable migration, ten draft statuses, idempotence, draft authorization, parity for every GraphQL field and image, publication isolation, explicit cutover, ordering, cache invalidation, unpublishing, empty Portfolio behavior, and restoring the legacy source.
+
+For the latest desktop homepage interaction captures, the largest pixel difference against the preserved prototype was 0.134% above the comparison tolerance, on the focused Portfolio Index state. The selected Work and project-story states measured 0.063% and 0.062%.
+
+## WP Engine Portfolio draft migration
+
+WordPress reported Rivington Headless 1.1.0 already installed and exposed the Portfolio migration screen. An equivalent upload was not used to replace the installed version. Preflight cleared ten projects. Draft-only mutation batches completed and the Portfolio list showed exactly ten drafts. The migration screen confirmed public Work still uses the original homepage fields.
+
+An authenticated WPGraphQL read returned the ten Portfolio projects in prototype order. Compared all 390 fields to the previously verified live homepage Work fields, including 160 media placements, alternative text, and image dimensions. Every value matched. The public query exposed no Portfolio records. A fresh hosted Next.js screenshot run was not part of this check. The earlier production-build visual comparison covers the same template mapping and fields.
+
+## Portfolio publication and public Work cutover
+
+WordPress Bulk Edit confirmed ten published Portfolio posts. The migration screen confirmed that public Work uses the published Portfolio source. Anonymous WPGraphQL returned the published Home page and its ten Portfolio records in prototype order.
+
+Compared 390 public fields and 160 image placements with the original homepage. All images and all but one text field matched. Beyond the Pale field 106 has a saved testimonial attribution ending in `reviewv2`, where the prototype version ends in `review`. That editorial value was preserved.
+
+The local Next.js production build rendered the anonymous public payload without draft mode or browser errors. Chromium verified ten Work cards, opened every gallery, matched all ten gallery counts to the prototype, and advanced each gallery to its second image. The temporary public-content test endpoint and snapshot were removed. The public rivingtonmarx.com homepage still shows its existing frontend. This task did not deploy Next.js to the public domain.

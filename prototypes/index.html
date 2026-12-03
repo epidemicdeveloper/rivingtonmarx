@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rivington Marx — Study Ten, The Project Story, featuring The Nile Nocturne. Desktop interactive design concept.">
+  <link rel="icon" href="data:,">
+  <title>Rivington Marx — Study Ten / The Project Story</title>
+  <style>
+    :root {
+      --paper: #ece9df;
+      --paper-deep: #e3ded1;
+      --ink: #191a17;
+      --stage: #141512;
+      --cream: #f2efe6;
+      --muted: #77766e;
+      --accent: #a64635;
+      --line: rgba(25, 26, 23, .2);
+      --serif: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+      --ease: cubic-bezier(.22, .77, .24, 1);
+      --rail: clamp(355px, 31vw, 560px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; }
+    html { background: var(--stage); }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { color: inherit; font: inherit; }
+    button { border: 0; }
+    a { text-decoration: none; }
+    img { display: block; width: 100%; }
+    ::selection { color: var(--cream); background: var(--accent); }
+
+    .mobile-gate {
+      display: none;
+      min-height: 100svh;
+      align-items: center;
+      justify-content: center;
+      padding: 38px;
+      color: var(--cream);
+      background: var(--stage);
+      text-align: center;
+    }
+    .mobile-gate__inner { max-width: 440px; }
+    .mobile-gate__label { margin-bottom: 30px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    .mobile-gate h1 { margin: 0 0 20px; font: 400 46px/.98 var(--serif); letter-spacing: -.035em; }
+    .mobile-gate p { margin: 0; color: #aaa99f; font: 17px/1.65 var(--serif); }
+
+    .site { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: var(--rail) 1fr; }
+    .left-rail {
+      --rail-padding: clamp(34px, 3.5vw, 64px);
+      position: relative;
+      z-index: 20;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 31px var(--rail-padding) 34px;
+      color: var(--rail-ink, var(--ink));
+      border-right: 1px solid var(--rail-line, rgba(25, 26, 23, .35));
+      background: var(--rail-bg, var(--paper));
+      transition: color .55s ease, background-color .9s var(--ease), border-color .55s ease, transform .95s var(--ease);
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand {
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .study-mark { color: var(--rail-muted, var(--muted)); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+
+    .copy-area {
+      min-height: 0;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      padding: 9vh 0 4vh;
+    }
+    .copy-stack { width: 100%; transition: opacity .28s ease, transform .5s var(--ease); }
+    .copy-stack.is-switching { opacity: 0; transform: translateX(-16px); }
+    .copy-viewport { display: none; width: 100%; overflow: hidden; opacity: 1; transition: opacity .28s ease; }
+    .copy-viewport.is-switching { opacity: 0; }
+    .copy-track { display: flex; width: 100%; will-change: transform; transition: transform .9s var(--ease); }
+    .copy-panel { flex: 0 0 100%; min-width: 0; }
+    .left-rail.has-horizontal-copy .copy-stack { display: none; }
+    .left-rail.has-horizontal-copy .copy-viewport { display: block; }
+    .title {
+      margin: 0;
+      max-width: 450px;
+      font: 400 clamp(48px, 4.8vw, 78px)/.94 var(--serif);
+      letter-spacing: -.052em;
+      text-wrap: balance;
+    }
+    .title em { font-weight: 400; }
+    .title--featured em, .copy-track[data-group="studio"] .title em { color: var(--accent); }
+    .editorial-quote em, .copy-track[data-group="approach"] .title em { color: #a62a20; font-weight: 400; }
+    .copy-panel--editorial .description { margin-top: 20px; }
+
+    @media (max-height: 760px) {
+      .title.editorial-quote { font-size: clamp(43px, 4.6vw, 59px); }
+      .copy-panel--editorial .description { margin-top: 16px; }
+    }
+    .description { max-width: 375px; margin: clamp(22px, 3.4vh, 38px) 0 0; font: 17px/1.58 var(--serif); }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 30px;
+      max-width: 385px;
+      margin-top: clamp(27px, 4.8vh, 54px);
+      padding-top: 19px;
+      border-top: 1px solid var(--rail-line, var(--line));
+    }
+    .meta__item { min-width: 0; }
+    .meta__key { display: block; margin-bottom: 6px; color: var(--rail-muted, var(--muted)); font-size: 8px; letter-spacing: .18em; text-transform: uppercase; }
+    .meta__value { display: block; font: 13px/1.25 var(--serif); }
+
+    .controls { margin-top: auto; }
+    .controls__main { display: flex; align-items: center; gap: 11px; }
+    .arrow {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rail-line, rgba(25, 26, 23, .38));
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font: 19px/1 var(--serif);
+      transition: color .3s ease, background .3s ease, border-color .3s ease, transform .3s var(--ease), opacity .3s ease;
+    }
+    .arrow:hover:not(:disabled) { color: var(--cream); border-color: var(--accent); background: var(--accent); transform: translateY(-2px); }
+    .arrow:disabled { opacity: .25; cursor: default; }
+    .counter { min-width: 70px; margin-left: 7px; font-size: 9px; letter-spacing: .16em; }
+    .progress-line { position: relative; height: 1px; flex: 1; overflow: hidden; background: var(--rail-line, rgba(25, 26, 23, .19)); }
+    .progress-line span { position: absolute; inset: 0; background: var(--accent); transform: scaleX(.15); transform-origin: left; transition: transform .85s var(--ease), background .5s ease; }
+    .left-rail.is-contact .arrow { display: none; }
+
+    .right-stage { position: relative; min-width: 0; height: 100vh; overflow: hidden; color: var(--cream); background: var(--stage); }
+    .right-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: .34;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    .stage-nav {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 15;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(28px, 3.5vw, 58px);
+      border-bottom: 1px solid rgba(242, 239, 230, .18);
+      background: linear-gradient(180deg, rgba(20,21,18,.88), rgba(20,21,18,.38));
+      backdrop-filter: blur(7px);
+    }
+    .nav-list { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 46px); }
+    .nav-button, .index-button {
+      position: relative;
+      padding: 8px 0;
+      color: rgba(242,239,230,.55);
+      background: transparent;
+      cursor: pointer;
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      transition: color .3s ease;
+    }
+    .nav-button::after { content: ""; position: absolute; right: 0; bottom: 2px; left: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease), background .5s ease; }
+    .nav-button:hover, .nav-button.is-active, .index-button:hover { color: var(--cream); }
+    .nav-button.is-active::after { transform: scaleX(1); }
+    .index-button { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); }
+    .index-button i { width: 18px; height: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .index-button i span { border: 1px solid currentColor; }
+
+    .stage-viewport { position: absolute; inset: 64px 0 0; overflow: hidden; }
+    .media-track {
+      height: 100%;
+      display: flex;
+      gap: 0;
+      transform: translate3d(0,0,0);
+      transition: transform .95s var(--ease), opacity .42s ease, filter .42s ease;
+      will-change: transform;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .media-track.is-dragging { cursor: grabbing; transition: none; }
+    .right-stage.is-swapping .media-track { opacity: 0; filter: blur(4px); }
+    .slide {
+      position: relative;
+      flex: 0 0 100%;
+      height: 100%;
+      overflow: hidden;
+      color: var(--cream);
+      background: #23231f;
+      opacity: .42;
+      transform: scale(.985);
+      transform-origin: center;
+      transition: opacity .8s ease, transform 1s var(--ease), box-shadow .6s ease;
+    }
+    .slide.is-active { opacity: 1; transform: scale(1); box-shadow: 0 22px 70px rgba(0,0,0,.28); }
+    .slide__media, .slide__media img { width: 100%; height: 100%; }
+    .slide__media { overflow: hidden; }
+    .slide__media img { object-fit: cover; transform: scale(1.018); transition: transform 1.6s var(--ease), filter .6s ease; pointer-events: none; }
+    .slide.is-active:hover .slide__media img { transform: scale(1.045); }
+    .slide.is-active { cursor: pointer; }
+    .slide__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(9,10,8,.67)); pointer-events: none; }
+    .slide__caption { position: absolute; right: 24px; bottom: 22px; left: 24px; display: flex; justify-content: space-between; align-items: end; gap: 25px; font-size: 8px; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; }
+    .slide__caption strong { font-weight: 500; }
+    .slide__open {
+      position: absolute; bottom: 22px; right: 24px;
+      color: white; font: 500 10px/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+      text-shadow: 0 1px 8px #000;
+    }
+    .slide--work .slide__caption { font: 500 10px/1.5 var(--sans); letter-spacing: .14em; text-shadow: 0 1px 8px #000; }
+    .slide--diptych { display: grid; grid-template-columns: 1.22fr .78fr; gap: 1px; background: #dedad0; }
+    .slide--diptych .slide__media { position: relative; }
+    .slide--diptych .slide__media:nth-child(2) { margin-top: 12%; height: 76%; }
+    .slide--diptych .slide__media img { object-fit: cover; }
+    .slide__testimonial {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      margin: 0;
+      padding: 46px clamp(24px, 3vw, 54px) 68px;
+      color: var(--cream);
+      background: linear-gradient(to top, rgba(12, 10, 9, .94), rgba(12, 10, 9, .8) 58%, transparent);
+      pointer-events: none;
+    }
+    .slide__testimonial blockquote {
+      max-width: 24ch;
+      margin: 0;
+      font: italic 400 clamp(27px, 2.9vw, 46px)/1.04 var(--serif);
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    .slide__testimonial figcaption {
+      margin-top: 13px;
+      color: var(--cream);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .slide:has(.slide__testimonial) .slide__caption { z-index: 2; }
+    .slide--step::after { content: attr(data-step); position: absolute; left: 28px; bottom: 40px; z-index: 2; color: rgba(255,255,255,.82); font: 400 clamp(95px, 11vw, 180px)/.7 var(--serif); letter-spacing: -.07em; }
+    .slide--contact.is-active { cursor: default; }
+    .slide--contact .slide__cta a { cursor: pointer; }
+    .slide--contact .slide__media img { filter: brightness(.54) saturate(.72); }
+    .slide--contact .slide__cta { position: absolute; top: 50%; left: 50%; z-index: 3; text-align: center; transform: translate(-50%,-50%); }
+    .slide__cta span { display: block; margin-bottom: 22px; font: 400 clamp(48px, 5vw, 82px)/.95 var(--serif); letter-spacing: -.04em; }
+    .slide__cta a { display: inline-flex; align-items: center; gap: 15px; padding: 14px 22px; border: 1px solid rgba(255,255,255,.7); border-radius: 100px; font-size: 9px; letter-spacing: .17em; text-transform: uppercase; transition: color .3s ease, background .3s ease; }
+    .slide__cta a:hover { color: var(--ink); background: var(--cream); }
+
+    .stage-note { position: absolute; right: 15px; bottom: 14px; z-index: 5; color: rgba(242,239,230,.35); font-size: 7px; letter-spacing: .13em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+    .index-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: var(--rail) 1fr;
+      color: var(--cream);
+      background: #121310;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .45s ease, visibility .45s;
+    }
+    .index-overlay.is-open { opacity: 1; visibility: visible; }
+    .index-panel { display: flex; flex-direction: column; padding: 31px clamp(34px, 3.5vw, 64px) 34px; border-right: 1px solid rgba(242,239,230,.2); }
+    .index-head { display: flex; align-items: center; justify-content: space-between; }
+    .index-head strong { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+    .overlay-close { padding: 8px 0; color: rgba(242,239,230,.6); background: transparent; cursor: pointer; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; transition: color .3s ease; }
+    .overlay-close:hover { color: white; }
+    .project-list { min-height: 0; overflow-y: auto; margin: auto 0; border-top: 1px solid rgba(242,239,230,.22); }
+    .project-link { width: 100%; display: grid; grid-template-columns: 32px 1fr auto; gap: 15px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid rgba(242,239,230,.18); color: rgba(242,239,230,.62); background: transparent; cursor: pointer; text-align: left; transition: color .3s ease, padding .4s var(--ease); }
+    .project-link:hover, .project-link:focus, .project-link.is-active { padding-left: 10px; color: white; }
+    .project-link__no { color: #6f7069; font-size: 8px; }
+    .project-link__title { font: 400 clamp(22px, 2vw, 34px)/1 var(--serif); letter-spacing: -.025em; }
+    .project-link__type { font-size: 7px; letter-spacing: .15em; text-transform: uppercase; }
+    .index-foot { display: flex; justify-content: space-between; color: #77786f; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
+    .index-preview { position: relative; overflow: hidden; background: #24241f; }
+    .index-preview img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.025); transition: opacity .4s ease, transform 1s var(--ease); }
+    .index-preview.is-changing img { opacity: .25; transform: scale(1.055); }
+    .index-preview__caption { position: absolute; right: 38px; bottom: 33px; left: 38px; display: flex; justify-content: space-between; gap: 30px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.5); font-size: 8px; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 10px #000; }
+
+    .project-view {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      grid-template-columns: 68% 32%;
+      color: var(--cream);
+      background: #121310;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: opacity .45s ease, transform .65s var(--ease), visibility .45s;
+    }
+    .project-view.is-open { opacity: 1; visibility: visible; transform: none; }
+    .project-gallery { position: relative; height: 100vh; overflow: hidden; background: #24241f; }
+    .project-gallery__track { height: 100%; will-change: transform; transition: transform .9s var(--ease); }
+    .project-gallery__slide { position: relative; width: 100%; height: 100vh; margin: 0; overflow: hidden; }
+    .project-gallery__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.025); transition: transform 1.1s var(--ease); }
+    .project-gallery__slide.is-active img { transform: scale(1); }
+    .project-gallery__slide img[width][height] { object-fit: contain; }
+    .project-gallery__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,7,.42), transparent 35%); pointer-events: none; }
+    .project-gallery__position { position: absolute; z-index: 3; top: 28px; left: 30px; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; text-shadow: 0 1px 12px #000; }
+    .gallery-controls { position: absolute; z-index: 4; top: 50%; right: 22px; display: grid; gap: 7px; opacity: 0; transform: translateY(-50%) translateX(8px); transition: opacity .35s ease, transform .45s var(--ease); }
+    .project-gallery:hover .gallery-controls, .gallery-controls:focus-within { opacity: 1; transform: translateY(-50%); }
+    .gallery-arrow { width: 46px; height: 46px; display: grid; place-items: center; color: var(--cream); background: rgba(18,19,16,.76); border: 1px solid rgba(242,239,230,.55); border-radius: 50%; cursor: pointer; font: 18px/1 var(--serif); backdrop-filter: blur(8px); transition: color .3s ease, background .3s ease, opacity .3s ease; }
+    .gallery-arrow:hover { color: var(--ink); background: var(--cream); }
+    .gallery-arrow:disabled { opacity: .25; cursor: default; }
+
+    .project-story { position: relative; height: 100vh; overflow: hidden; border-left: 1px solid rgba(242,239,230,.2); }
+    .project-view__top { position: absolute; z-index: 4; top: 0; right: 0; left: 0; display: flex; justify-content: flex-end; padding: 31px clamp(30px, 3vw, 52px) 0; }
+    .project-story__viewport { position: absolute; inset: 86px 0 0; overflow-y: auto; overscroll-behavior: contain; }
+    .project-story__track { padding: 18px clamp(30px, 3vw, 52px) 42px; }
+    .story-panel + .story-panel { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(242,239,230,.2); }
+    .story-panel h2, .story-panel h3 { max-width: 7.5ch; margin: 24px 0; font: 400 clamp(40px, 4.2vw, 68px)/.92 var(--serif); letter-spacing: -.045em; }
+    .story-panel h2 { max-width: 9ch; }
+    .story-panel h3 { font-size: clamp(34px, 3.35vw, 54px); }
+    .story-panel p { max-width: 370px; margin: 0; color: rgba(242,239,230,.7); font: 17px/1.62 var(--serif); }
+    .story-panel p + p { margin-top: 16px; }
+    .project-view__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; padding-top: 17px; border-top: 1px solid rgba(242,239,230,.22); }
+    .project-view__meta span { font-size: 8px; line-height: 1.55; letter-spacing: .13em; text-transform: uppercase; }
+
+    @media (max-width: 1120px) {
+      :root { --rail: 360px; }
+      .left-rail { --rail-padding: 38px; }
+      .title { font-size: 50px; }
+      .nav-list { gap: 18px; }
+      .stage-nav { padding-right: 28px; padding-left: 28px; }
+    }
+    @media (max-width: 979px) {
+      .site, .index-overlay, .project-view { display: none; }
+      .mobile-gate { display: flex; }
+      body { overflow: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    .study-home { position: fixed; inset: 0; z-index: 30; overflow: hidden; color: var(--cream); background: var(--stage); transition: transform .95s var(--ease), visibility 0s; }
+    .study-home.is-away { transform: translateX(-100%); visibility: hidden; transition-delay: 0s, .95s; }
+    .home-view { position: absolute; inset: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: minmax(0,1fr); padding: 0; background: var(--stage); cursor: default; }
+    .home-view img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+    .home-view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(14,12,9,.52), transparent 53%), linear-gradient(0deg, rgba(14,12,9,.65), transparent 25%, transparent 78%, rgba(14,12,9,.5)); }
+    .home-identity { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(86%, 920px); text-align: center; pointer-events: none; }
+    .home-identity img { width: clamp(210px, 24vw, 345px); height: auto; margin-inline: auto; filter: drop-shadow(0 3px 15px #141512); }
+    .home-identity h1 { margin: 21px 0 0; color: var(--cream); font: 400 clamp(28px, 4.15vw, 64px)/1.02 var(--serif); letter-spacing: -.035em; text-shadow: 0 2px 18px #090806; }
+    .home-identity h1 span { display: block; margin-top: 6px; font-size: .67em; }
+    .home-brand { position: absolute; z-index: 3; top: 22px; left: clamp(25px, 4vw, 62px); padding: 10px 0; background: transparent; cursor: pointer; color: var(--cream); font: 600 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .home-learn { position: fixed; z-index: 4; width: 61px; aspect-ratio: 1; display: grid; place-items: center; padding: 7px; border-radius: 50%; background: var(--paper); color: var(--ink); text-align: center; font: 500 9px/1.15 var(--sans); letter-spacing: .08em; pointer-events: none; transform: translate(-50%, -50%); }
+    .home-learn[hidden] { display: none; }
+    @media (hover: hover) and (pointer: fine) { .home-view { cursor: none; } }
+    .home-actions { position: absolute; z-index: 2; top: 22px; right: clamp(25px, 4vw, 62px); }
+    .home-progress { position: absolute; z-index: 2; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: none; }
+    .home-progress span { display: block; width: clamp(12px, 1.5vw, 22px); height: 1px; background: rgba(242,239,230,.45); }
+    .home-progress span::after { content: ""; display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
+    .home-progress .is-current::after { animation: home-progress-fill 4s linear both; }
+    @keyframes home-progress-fill { to { transform: scaleX(1); } }
+    @keyframes home-photo-appear { from { opacity: 0; } to { opacity: 1; } }
+    .home-view img { animation: home-photo-appear 1.6s ease-out both; }
+    .home-view .home-photo-outgoing {
+      position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+      pointer-events: none; animation: none;
+    }
+    .home-view .home-photo-outgoing--right { left: 50%; }
+    .home-menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 46px; border: 0; background: var(--paper); color: var(--ink); }
+    .home-menu[open] { display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: auto; }
+    .home-menu__brand { height: auto; }
+    .home-menu__close { position: absolute; top: 28px; right: clamp(25px, 4vw, 62px); padding: 8px 0; background: transparent; cursor: pointer; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .home-menu__links { display: grid; align-content: center; justify-items: center; gap: clamp(9px, 2.3vh, 25px); }
+    .home-menu__links :is(button, a) { padding: 2px 10px; background: transparent; cursor: pointer; font: 400 clamp(41px, 6.2vw, 97px)/.94 var(--serif); letter-spacing: -.05em; }
+    .home-menu__links :is(button, a):hover, .home-menu__links :is(button, a):focus-visible, .home-menu__close:hover { color: #a62a20; }
+    .slide--work .slide__media { position: relative; }
+    .work-view { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; background: transparent; pointer-events: none; }
+    .slide.is-active .work-view { pointer-events: auto; cursor: default; }
+    .home-view:focus-visible, .work-view:focus-visible { outline-offset: -5px; }
+    @media (max-width: 979px) { .study-home { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .study-home.is-away { transition-delay: 0s; } }
+    .home-menu { padding: clamp(26px, 5vh, 52px) clamp(36px, 6vw, 86px); }
+    .home-menu[open] { align-content: center; grid-template-rows: auto auto; row-gap: clamp(32px, 8vh, 90px); }
+    .home-menu__brand { width: clamp(255px, 32vw, 390px); max-width: 82%; }
+    .home-menu__links { width: min(100%, 540px); gap: 0; justify-items: stretch; border-top: 1px solid var(--line); }
+    .home-menu__links :is(button, a) { display: grid; grid-template-columns: 36px 1fr; align-items: baseline; gap: 13px; text-align: left; padding: clamp(10px, 2vh, 15px) 0; text-decoration: none; border-bottom: 1px solid var(--line); color: #4d4b43; font: 400 clamp(27px, 3vw, 43px)/1 var(--serif); letter-spacing: -.035em; }
+    .home-menu__links :is(button, a) span { color: #68665d; font: 10px/1 var(--sans); letter-spacing: .12em; }
+    .study-wordmark { width: clamp(106px, 12vw, 174px); height: auto; }
+    .stage-nav { gap: clamp(12px, 2vw, 32px); }
+    .stage-nav .nav-list { gap: clamp(12px, 1.8vw, 32px); }
+    .stage-nav :is(.nav-button, .index-button, .quote-button), .home-actions :is(.index-button, .quote-button), .home-brand { white-space: nowrap; font-size: clamp(10px, 1vw, 14px); font-weight: 600; letter-spacing: .12em; }
+    .stage-nav .nav-button { color: rgba(242,239,230,.81); }
+    .stage-nav .nav-button.is-active, .stage-nav .nav-button:hover { color: white; }
+    @media (max-width: 1120px) {
+      .stage-nav { gap: 12px; padding-inline: 16px; }
+      .stage-nav .nav-list { gap: 9px; }
+      .stage-nav .stage-actions { gap: 9px; }
+    }
+    .stage-actions { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 24px); white-space: nowrap; }
+    .quote-button { padding: 10px clamp(9px, 1.25vw, 19px); border: 1px solid var(--paper); color: var(--ink); background: var(--paper); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .quote-button:hover, .quote-button:focus-visible { background: var(--cream); box-shadow: inset 0 0 0 1px var(--ink); }
+    .slide--work .slide__shade {
+      background: linear-gradient(to bottom, rgba(12,10,9,.53), rgba(12,10,9,.12) 38%, rgba(12,10,9,.26) 60%, rgba(12,10,9,.86)),
+                  radial-gradient(ellipse at 100% 100%, rgba(12,10,9,.34), transparent 53%);
+    }
+    .slide--work .slide__testimonial { inset: 0 0 auto auto; width: min(62%, 590px); padding: 28px 24px 34px 42px; text-align: right; background: none; }
+    .slide--work .slide__testimonial blockquote { margin-left: auto; font-size: clamp(23px, 2.65vw, 40px); }
+    .project-gallery__slide img { object-fit: contain; }
+    .story-panel h2 { max-width: none; font-size: clamp(32px, 3vw, 54px); }
+    .story-panel p { max-width: none; color: rgba(242,239,230,.86); }
+    .story-panel .project-credits { display: grid; gap: 5px; margin: -8px 0 36px; }
+    .story-panel .project-credits p { color: rgba(242,239,230,.76); font: 13px/1.45 var(--sans); }
+    .story-panel .project-credits p + p { margin: 0; }
+    .story-panel .project-concept-title { max-width: none; margin: 0 0 9px; }
+    .story-panel .project-renovation { margin-top: 18px; font-style: italic; }
+    .left-rail.is-contact .meta { display: block; }
+    .contact-list { display: grid; gap: 17px; padding: 0; margin: 0; list-style: none; }
+    .contact-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font: 16px/1.45 var(--serif); }
+    .contact-list svg { color: var(--accent); margin-top: 1px; }
+    .contact-list a:is(:hover, :focus-visible) { color: var(--accent); }
+    .project-facts { margin: 0; }
+    .project-facts > div { padding-block: 16px; border-top: 1px solid rgba(242,239,230,.2); }
+    .story-panel.story-panel--facts { padding-top: 0; }
+    .story-panel--facts .project-facts > :first-child { border-top: 0; }
+    .story-panel .project-concept-title, .project-facts dt {
+      color: var(--project-accent); font: 400 11px/1.4 var(--sans);
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .project-facts dt { margin-bottom: 6px; }
+    .project-facts dd { margin: 0; font: 17px/1.4 var(--serif); }
+    .services-menu { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+    .services-menu summary {
+      display: grid; place-items: center; width: 24px; height: 30px; list-style: none;
+      color: var(--cream); cursor: pointer;
+    }
+    .services-menu summary::-webkit-details-marker { display: none; }
+    .services-menu summary span {
+      width: 6px; height: 6px; border-right: 1px solid; border-bottom: 1px solid;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .services-menu details[open] summary span { transform: translateY(1px) rotate(225deg); }
+    .services-menu__choices { position: absolute; z-index: 25; top: 100%; left: 0; min-width: 196px; padding: 6px 0; color: var(--ink); background: var(--paper); border: 1px solid rgba(25,26,23,.2); box-shadow: 0 8px 26px rgba(0,0,0,.25); }
+    .stage-nav .services-menu__choices a { display: block; padding: 10px 14px; color: var(--ink); font: 500 12px/1.3 var(--sans); letter-spacing: .01em; text-transform: none; }
+    .stage-nav .services-menu__choices a:hover, .stage-nav .services-menu__choices a:focus-visible { color: var(--cream); background: #442827; }
+    @media (max-width: 1700px) {
+      .stage-nav { gap: 8px; padding-inline: 12px; }
+      .stage-nav .nav-list, .stage-nav .stage-actions { gap: 8px; }
+      .stage-nav .index-button { gap: 5px; }
+    }
+    .editorial-links { display: grid; gap: 7px 15px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 24px; }
+    .editorial-links a { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font: 600 11px/1.5 var(--sans); }
+    .editorial-links a:hover { color: var(--ink); }
+    .copy-track:is([data-group="intro"], [data-group="about"], [data-group="services"]) :is(h1, h2).title,
+    .left-rail.is-contact .copy-stack .title { font-size: clamp(35px, 4vw, 68px); }
+    .copy-track:is([data-group="intro"],[data-group="services"]) .title em { color: var(--accent); }
+    .copy-area:has(.copy-track[data-group="services"]) {
+      padding: clamp(34px, 6vh, 66px) 0 clamp(12px, 2.4vh, 30px);
+    }
+    .copy-viewport:has(.copy-track:is([data-group="services"], [data-group="about"])) {
+      width: auto; height: 100%; margin-inline-end: calc(-1 * var(--rail-padding)); overflow: clip;
+    }
+    .copy-track:is([data-group="services"], [data-group="about"]) { height: 100%; }
+    .copy-area:has(.copy-track[data-group="about"]) {
+      padding: clamp(18px, 4vh, 44px) 0 clamp(12px, 2.4vh, 30px);
+    }
+    .copy-panel--about {
+      display: flex; flex-direction: column; overflow: hidden auto;
+      overscroll-behavior-y: contain; padding: 4px calc(12px + var(--rail-padding)) 4px 0;
+      --scrollbar-ink: #777168;
+    }
+    .copy-panel--about > :first-child { margin-top: auto; }
+    .copy-panel--about > :last-child { margin-bottom: auto; }
+    .about-first-name { color: var(--accent); }
+    .copy-panel--about .title { line-height: 1; }
+    .about-subtitle { margin: 14px 0 0; color: #615a50; font: 500 13px/1.5 var(--sans); }
+    h2.about-subtitle { color: var(--ink); font: 400 clamp(20px, 1.65vw, 27px)/1.18 var(--serif); }
+    p.about-subtitle { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .about-body { margin-top: 20px; font: 17px/1.53 var(--serif); }
+    .about-body > * { margin: 0; }
+    .about-body > * + * { margin-top: 14px; }
+    .about-body a { color: var(--accent); text-decoration: none; }
+    .about-body a:hover { color: #77251e; }
+    .about-body a:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+    .about-quote {
+      display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px;
+      color: #63352e; font-style: italic;
+    }
+    .about-quote p { margin: 0; }
+    .about-quote__mark { color: var(--accent); font: 400 48px/.9 var(--serif); }
+    .slide--about .slide__shade { display: none; }
+    .slide--about .slide__media:first-child img { object-position: center 38%; }
+    .copy-panel--service {
+      --scrollbar-ink: #777168;
+      display: flex; flex-direction: column; overflow: hidden auto;
+      overscroll-behavior-y: contain; padding: 4px 10px 4px 0;
+      flex-basis: calc(100% - var(--rail-padding)); margin-inline-end: var(--rail-padding);
+    }
+    .copy-panel--service-detail {
+      flex-basis: 100%; margin-inline-end: 0;
+      padding-inline-end: calc(10px + var(--rail-padding));
+    }
+    .copy-track.is-sliding .copy-panel--service, :is(.copy-panel--service, .copy-panel--about)[aria-hidden="true"] {
+      --scrollbar-ink: transparent;
+    }
+    .project-story__viewport { --scrollbar-ink: #fff; }
+    :is(.copy-panel--service, .copy-panel--about)::-webkit-scrollbar { width: 9px; height: 0; }
+    .project-story__viewport::-webkit-scrollbar { width: 5px; height: 0; }
+    :is(.copy-panel--service, .copy-panel--about, .project-story__viewport)::-webkit-scrollbar-track { background: transparent; }
+    :is(.copy-panel--service, .copy-panel--about)::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-ink); background-clip: content-box;
+      border-inline: 4px solid transparent;
+    }
+    :is(.copy-panel--service-detail, .copy-panel--about)::-webkit-scrollbar-thumb { border-inline-width: 8px 0; }
+    .project-story__viewport::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-ink); background-clip: content-box;
+      border-inline-start: 4px solid transparent;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      .copy-panel--service, .copy-panel--about, .project-story__viewport {
+        scrollbar-width: thin; scrollbar-color: var(--scrollbar-ink) transparent;
+      }
+    }
+    .copy-panel--service > :first-child { margin-top: auto; }
+    .copy-panel--service > :last-child { margin-bottom: auto; }
+    .copy-track[data-group="services"] .editorial-quote {
+      font-size: clamp(27px,2.53vw,45px); font-style: italic; line-height: 1.06; color: var(--ink);
+    }
+    .copy-panel--service .description { max-width: none; margin-top: 18px; }
+    .service-body { margin-top: 18px; font: 17px/1.58 var(--serif); }
+    .service-body p { margin: 0; }
+    .service-body p + p { margin-top: 16px; }
+    .service-scope {
+      margin: 6px 0 24px; padding: 23px 0;
+      border-block: 1px solid rgba(25,26,23,.23);
+    }
+    .service-scope h2 {
+      margin: 0 0 16px;
+      font: 400 clamp(21px,1.75vw,27px)/1.15 var(--serif);
+      letter-spacing: -.018em;
+    }
+    .service-scope ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .service-scope li { position: relative; padding-inline-start: 23px; }
+    .service-scope li::before {
+      content: ""; position: absolute; inset-inline-start: 0; top: .78em;
+      width: 10px; height: 1px; background: var(--accent);
+    }
+    .slide__media--woven {
+      background:
+        radial-gradient(ellipse at 48% 42%, rgba(186,130,101,.18), transparent 72%),
+        repeating-linear-gradient(87deg, rgba(241,195,156,.065) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(2deg, rgba(0,0,0,.16) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #4b342f, #261d1b 85%);
+    }
+    .home-rail-quote { margin: 0; }
+    .home-rail-quote blockquote { margin: 0; color: var(--ink); font: italic 400 clamp(19px,2vw,33px)/1.19 var(--serif); letter-spacing: -.025em; }
+    .home-rail-quote figcaption { margin-top: 24px; color: var(--accent); font: 600 11px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    .slide__feature {
+      position: absolute; z-index: 5; inset: 0;
+      display: flex; flex-direction: column;
+      padding: clamp(14px, 2vw, 36px);
+      padding-block-start: clamp(72px, calc(50vh - 120px), 460px);
+      overflow-y: auto; overscroll-behavior-y: contain;
+    }
+    .slide__feature.has-open-card {
+      padding-block-start: clamp(14px, 2vw, 36px);
+    }
+    .slide__feature.has-open-card .principle-cards {
+      margin-block: auto;
+    }
+    .principle-cards {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: auto auto;
+      column-gap: clamp(10px,1.35vw,22px); flex: none; width: min(100%, 1120px); margin: 0 auto;
+    }
+    .principle-card {
+      --card-color: #482e2c;
+      display: grid; grid-row: span 2; grid-template-rows: subgrid; color: var(--cream);
+      filter: drop-shadow(0 14px 20px rgba(0,0,0,.22));
+    }
+    .principle-card:nth-child(2) { --card-color: #283c37; }
+    .principle-card:nth-child(3) { --card-color: #514036; }
+    .principle-card__toggle {
+      position: relative; display: flex; flex-direction: column; width: 100%; text-align: left; cursor: pointer;
+      color: inherit; background: var(--card-color); padding: clamp(13px, 1.35vw, 24px);
+      border-top: 2px solid #f1ad8b;
+    }
+    .principle-card__toggle:hover { background: color-mix(in srgb, var(--card-color), white 5%); }
+    .principle-card__toggle:focus-visible { outline: 2px solid #f1ad8b; outline-offset: -4px; }
+    .principle-card__title {
+      display: block; padding-inline-end: 21px;
+      font: 400 clamp(18px,1.65vw,30px)/1.05 var(--serif); letter-spacing: -.025em;
+    }
+    .principle-card__tagline {
+      display: block; margin-top: 13px; color: #f5d2bf;
+      font: 400 clamp(14px,1.04vw,17px)/1.38 var(--serif);
+    }
+    .principle-card__icon {
+      position: absolute; top: clamp(13px, 1.35vw, 24px); right: clamp(13px, 1.35vw, 24px);
+      width: 13px; height: 13px; color: #f1ad8b;
+    }
+    .principle-card__icon::before, .principle-card__icon::after {
+      content: ""; position: absolute; inset: 6px 0 auto; height: 1px; background: currentColor;
+    }
+    .principle-card__icon::after {
+      transform: rotate(90deg);
+      transition: transform .38s var(--ease), opacity .38s var(--ease);
+    }
+    .principle-card__toggle[aria-expanded="true"] .principle-card__icon::after {
+      transform: rotate(0); opacity: 0;
+    }
+    .principle-card__reveal {
+      display: grid; grid-template-rows: 0fr;
+      opacity: 0; visibility: hidden;
+      transition: grid-template-rows .46s var(--ease), opacity .32s ease, visibility 0s .46s;
+    }
+    .principle-card__toggle[aria-expanded="true"] + .principle-card__reveal {
+      grid-template-rows: 1fr; opacity: 1; visibility: visible;
+      transition: grid-template-rows .46s var(--ease), opacity .36s ease .07s;
+    }
+    .principle-card__reveal { align-self: start; background: var(--card-color); }
+    .principle-card__reveal > div { min-height: 0; overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .principle-card .principle-card__toggle + .principle-card__reveal,
+      .principle-card .principle-card__icon::after { transition: none; }
+    }
+    .principle-card p, .principle-card ol { margin: 0; }
+    .principle-card__content {
+      display: grid; gap: .65em; padding: 0 clamp(13px, 1.35vw, 24px) clamp(13px, 1.35vw, 24px);
+      font: 400 clamp(13px,1vw,16px)/1.37 var(--serif);
+    }
+    .principle-card ol { padding-inline-start: 1.15em; }
+    .principle-card li + li { margin-top: .22em; }
+    .copy-panel--principles { display: flex; flex-direction: column; justify-content: center; }
+    .copy-area:has(.copy-panel--principles[aria-hidden="false"]) { padding-block: 0; }
+    .copy-track[data-group="intro"] .description:first-child { margin-top: 0; }
+    @media (max-width: 1700px) {
+      .stage-nav .nav-list, .stage-nav .stage-actions { gap: 7px; }
+      .stage-nav :is(.nav-button, .index-button, .quote-button) { letter-spacing: .09em; }
+    }
+    @media (min-width: 980px) and (max-width: 1120px) {
+      .stage-nav { padding-inline: 10px; }
+      .stage-nav .nav-list, .stage-nav .stage-actions { gap: 6px; }
+      .stage-nav :is(.nav-button, .index-button, .quote-button) { letter-spacing: .07em; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="mobile-gate" aria-label="Desktop study notice">
+    <div class="mobile-gate__inner">
+      <div class="mobile-gate__label">Rivington Marx / Study 10</div>
+      <h1>The Project Story is a desktop study.</h1>
+      <p>The mobile experience is intentionally deferred until the selected desktop direction has been approved.</p>
+    </div>
+  </aside>
+
+  <section class="study-home" aria-label="Home">
+    <button class="home-view" type="button" aria-label="Learn more about Rivington Marx Interiors">
+      <img src="../assets/study10-the-nile-nocturne-01.jpg" alt="" fetchpriority="high">
+      <img src="../assets/study10-the-nile-nocturne-02.jpg" alt="">
+    </button>
+    <div class="home-identity">
+      <img src="../assets/study10-rivington-marx-logo-white.png" alt="Rivington Marx Interiors">
+      <h1>Luxury Interior Design. <span>Denver Based. Projects Nationwide.</span></h1>
+    </div>
+    <button class="home-brand" type="button" aria-haspopup="dialog" aria-controls="home-menu">Menu</button>
+    <span class="home-learn" aria-hidden="true" hidden>LEARN MORE</span>
+    <div class="stage-actions home-actions">
+      <button class="index-button home-index" type="button" aria-expanded="false" aria-controls="project-index"><i aria-hidden="true"><span></span><span></span><span></span><span></span></i>Portfolio</button>
+      <a class="quote-button" href="./quote.html">Get a quote</a>
+    </div>
+    <div class="home-progress" aria-hidden="true"></div>
+  </section>
+  <dialog class="home-menu" id="home-menu" aria-label="Site navigation">
+    <img class="home-menu__brand" src="../assets/study10-rivington-marx-logo.png" alt="Rivington Marx Interiors">
+    <button class="home-menu__close" type="button" autofocus>Close</button>
+    <nav class="home-menu__links" aria-label="Site sections">
+      <button type="button" data-destination="intro"><span aria-hidden="true">01</span>Home</button>
+      <button type="button" data-destination="work"><span aria-hidden="true">02</span>Work</button>
+      <button type="button" data-destination="about"><span aria-hidden="true">03</span>About</button>
+      <button type="button" data-destination="services"><span aria-hidden="true">04</span>Services</button>
+      <a href="./press.html"><span aria-hidden="true">05</span>Press</a>
+      <button type="button" data-destination="contact"><span aria-hidden="true">06</span>Contact</button>
+    </nav>
+  </dialog>
+
+  <main class="site" inert>
+    <aside class="left-rail">
+      <div class="brand-row">
+        <a class="brand" href="#" aria-label="Rivington Marx — return to homepage"><img class="study-wordmark" src="../assets/study10-rivington-marx-logo.png" alt=""></a>
+        <span class="study-mark">Study 10</span>
+      </div>
+
+      <div class="copy-area">
+        <div class="copy-stack">
+          <h1 class="title title--featured">The Pink Pony</h1>
+          <p class="description">Cream, pink, deep blue and soft grey form the palette of this new-build home.</p>
+          <div class="meta">
+            <div class="meta__item"><span class="meta__key">Neighborhood</span><span class="meta__value">Hilltop</span></div>
+            <div class="meta__item"><span class="meta__key">Focus</span><span class="meta__value">Expressive colour</span></div>
+          </div>
+        </div>
+        <div class="copy-viewport" aria-live="polite">
+          <div class="copy-track"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="controls__main">
+          <button class="arrow arrow--prev" type="button" aria-label="Previous slide">←</button>
+          <button class="arrow arrow--next" type="button" aria-label="Next slide">→</button>
+          <span class="counter" aria-live="polite">01 — 10</span>
+          <div class="progress-line" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="right-stage" aria-label="Interactive presentation">
+      <nav class="stage-nav" aria-label="Study sections">
+        <div class="nav-list">
+          <button class="nav-button" type="button" data-group="intro">Home</button>
+          <button class="nav-button is-active" type="button" data-group="work">Work</button>
+          <button class="nav-button" type="button" data-group="about">About</button>
+          <div class="services-menu"><a class="nav-button services-menu__link" href="#services">Services</a><details><summary aria-label="Show service pages"><span aria-hidden="true"></span></summary><div class="services-menu__choices"><a href="#services">All services</a><a href="./interior-design.html">Interior Design</a><a href="./kitchen-design.html">Kitchen Design</a><a href="./bathroom-design.html">Bathroom Design</a><a href="./home-remodeling.html">Home Remodeling</a><a href="./design-build.html">Design Build</a><a href="./architectural-design.html">Architectural Design</a></div></details></div>
+          <a class="nav-button" href="./press.html">Press</a>
+          <button class="nav-button" type="button" data-group="contact">Contact</button>
+        </div>
+        <div class="stage-actions">
+          <button class="index-button" type="button" aria-expanded="false" aria-controls="project-index"><i aria-hidden="true"><span></span><span></span><span></span><span></span></i>Portfolio</button>
+          <a class="quote-button" href="./quote.html">Get a quote</a>
+        </div>
+      </nav>
+
+      <div class="stage-viewport" tabindex="-1">
+        <div class="media-track" aria-live="polite"></div>
+      </div>
+      <div class="stage-note">Horizontal study / Client imagery only</div>
+    </section>
+
+  </main>
+
+  <aside class="index-overlay" id="project-index" aria-hidden="true">
+    <div class="index-panel">
+      <div class="index-head"><strong>Project index</strong><button class="overlay-close index-close" type="button">Close — Esc</button></div>
+      <div class="project-list"></div>
+      <div class="index-foot"><span class="index-count">10 selected stories</span><span>Hover to preview</span></div>
+    </div>
+    <div class="index-preview">
+      <img src="../assets/study10-the-pink-pony-05.jpg" alt="A wide view of the dining room with a chandelier, full table and tall windows">
+      <div class="index-preview__caption"><span class="index-preview__title">The Pink Pony</span><span class="index-preview__meta">Work / Expressive colour</span></div>
+    </div>
+  </aside>
+
+  <section class="project-view" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project story">
+    <div class="project-gallery">
+      <div class="project-gallery__track"></div>
+      <div class="project-gallery__position">Image <span>01 / 04</span></div>
+      <div class="gallery-controls">
+        <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous project image">↑</button>
+        <button class="gallery-arrow gallery-next" type="button" aria-label="Next project image">↓</button>
+      </div>
+    </div>
+    <div class="project-story">
+      <div class="project-view__top"><button class="overlay-close project-close" type="button">Close — Esc</button></div>
+      <div class="project-story__viewport" tabindex="0" role="region" aria-label="Project details and design concept"><div class="project-story__track"></div></div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const indexPreviews = {
+        "The Pink Pony": {
+          "src": "../assets/study10-the-pink-pony-05.jpg",
+          "alt": "A wide view of the dining room with a chandelier, full table and tall windows"
+        },
+        "Tailored In Stone": {
+          "src": "../assets/study10-tailored-in-stone-04.jpg",
+          "alt": "A wide kitchen view with the stone island, surrounding cabinets and sculptural lighting"
+        },
+        "Adventures in Moodsetting": {
+          "src": "../assets/study10-adventures-in-moodsetting-10.jpg",
+          "alt": "A wide view of the gold-toned living room with two seating areas and a chandelier"
+        },
+        "Parlors &amp; Power": {
+          "src": "../assets/study10-parlors-power-05.jpg",
+          "alt": "The full sitting area with dark trim, windows and layered seating"
+        },
+        "Beyond the Pale": {
+          "src": "../assets/study10-beyond-the-pale-02.jpg",
+          "alt": "A wide view of the pale living room with a fireplace, tall windows and layered seating"
+        },
+        "Midcentury Globetrotter": {
+          "src": "../assets/study10-midcentury-globetrotter-03.jpg",
+          "alt": "The dining area with a timber table, black chairs and a long black wall light",
+          "position": "50% 62%"
+        },
+        "In the Studio": {
+          "src": "../assets/study10-in-the-studio-01.jpg",
+          "alt": "A wide view of the studio lounge with patterned walls, seating and a rug"
+        },
+        "East Meets Rest": {
+          "src": "../assets/study10-east-meets-rest-01.jpg",
+          "alt": "A wide view of the living room with a brass coffee table and blue seating"
+        }
+      };
+
+      const groups = {
+        intro: {entries: [{"title": "<em>Luxury Interior Design.</em><br>Denver Based. Projects Nationwide.", "short": "", "image": "../assets/study10-beyond-the-pale-02.jpg", "alt": "Light-filled living room with a fireplace and layered seating", "description": "Rivington Marx Interiors is a nationally recognized, award-winning boutique studio for residential interiors and interior architecture. The Denver team takes on new homes and thoughtful refreshes in Colorado and nationwide.", "meta": [], "accent": "#a62a20", "flyout": "", "links": [], "feature": ""}, {"title": "Rivington Marx – <em>Design Done Differently</em>", "short": "", "description": "", "meta": [], "accent": "#a62a20", "flyout": "", "links": [], "feature": "principles", "principles": [{"title": "Bespoke Design Intelligence", "description": "We believe a home should do more than impress. It should reveal something true.", "content": "<p>Too often, interior design is reduced to surface decisions and borrowed aesthetics. Spaces are styled for approval rather than lived experience, shaped by trends instead of intention. We reject that approach entirely.</p><p>Design, to us, is an act of intention. Every environment we create is informed by how life actually unfolds: quiet mornings, evolving rituals, moments of gathering and retreat. Every line, material, and proportion is chosen with purpose. Nothing exists to serve aesthetic performance alone.</p><p>Our work is deeply bespoke and rooted in clarity. We do not impose a signature style or recycle concepts. Instead, we translate personal narratives, architecture, and long-term use into spaces that feel considered, enduring, and quietly confident.</p>"}, {"title": "Specialized Workflow Systems", "description": "Exceptional design requires disciplined execution. From the outset, we map out what matters, what comes next, and where teams can work more efficiently.", "content": "<p>The result is a smoother creative process with fewer hold-ups and less unnecessary spending.</p><p><strong>This system allows us to:</strong></p><ol><li>Reduce unnecessary revisions</li><li>Control costs without compromising quality</li><li>Streamline approvals and selections</li><li>Maintain momentum throughout the project</li></ol><p>Efficiency, for us, is not a shortcut. It is a form of respect. For the client, the design, and the process itself.</p>"}, {"title": "Integrated Design + Construction", "description": "Fragmentation is the enemy of great outcomes. We match vision with execution from the start by combining design and construction.", "content": "<p>Our teams bring different areas of expertise to the same table. This helps protect the original design, catch issues early, and carry the vision through construction.</p><p><strong>This integrated approach creates:</strong></p><ol><li>Fewer handoffs and clearer accountability</li><li>Reduced redundancies and delays</li><li>Greater budget transparency</li><li>A more seamless client experience</li></ol><p>Design and construction are not separate conversations. We ensure they speak the same language.</p><p>Together, these principles result in a more mindful way of working. One that values innovation, appreciates the process, and creates long-lasting environments.</p>"}], "texture": true}, {"title": "", "short": "", "image": "../assets/study10-midcentury-globetrotter-03.jpg", "alt": "Timber dining table with black chairs and an artful wall light", "description": "", "meta": [], "accent": "#a62a20", "flyout": "", "links": [], "feature": "", "railQuote": ["Rather than go with a traditional arrangement in one of the rooms, as we wanted, Troy influenced our decision and took us out of our comfort zone. We are so grateful that he did. To this day, it is the most complimented and appreciated part of the design.", "Matt &amp; Lance, Denver, CO"]}]},
+        services: {entries: [{"title": "Our Luxury Interior Design Services <em>in Denver</em>", "short": "", "image": "../assets/study10-in-the-studio-01.jpg", "alt": "Rivington Marx studio lounge with art and layered furnishings", "description": "At Rivington Marx Interiors, our celebrated team of designers specializes in transforming homes into highly personalized works of art, shaped with precision and intention. Every project begins with a deep appreciation for context, architecture, and individual expression, helping each home reflect both its setting and the lifestyle of its owner.", "meta": [], "accent": "#a62a20"}, {"title": "“Our specialty is using <em>inspiring and transformative designs</em> to enhance the lives of our clients everywhere.”", "short": "", "image": "../assets/study10-adventures-in-moodsetting-10.jpg", "alt": "A richly furnished room with a chandelier and antiques", "description": "", "meta": [], "accent": "#a62a20", "editorial": true, "serviceBody": "<p>Our process is comprehensive and highly curated. From thoughtfully appointed furnishings to full-scale renovations and new-build residences, we bring expertise and exacting attention to projects of every scale.</p><p>For more complex undertakings, we integrate interior design, architectural planning, construction, and project management to create results that feel functional, cohesive, and timeless.</p><p>Our promise is to shape spaces that reflect who you are today while standing as enduring expressions of beauty, elegance, and possibility.</p>"}, {"title": "Interior <em>Design</em>", "short": "", "image": "../assets/study10-the-pink-pony-05.jpg", "alt": "Dining room with a sculptural chandelier", "description": "Begin your design journey with a private consultation at Rivington Marx Interiors, where we listen closely to your aspirations and explore how they can shape a personalized approach to your home. Together, we consider every aspect of the project, from the larger design vision and spatial flow to the curated furnishings, lighting, art, and accessories that bring each room to life.", "meta": [], "accent": "#a62a20", "slug": "interior-design", "serviceBody": "<section class=\"service-scope\"><h2>Our interior design services include:</h2><ul role=\"list\"><li>Full-home space planning and furniture layouts</li><li>Color palette development</li><li>Decorative and architectural lighting specifications</li><li>Tile, stone, and flooring selection, including pattern design</li><li>Hardware, plumbing fixture, and finish coordination</li><li>Paint and wall finish selection</li><li>Furniture selection and custom upholstery</li><li>Window treatment selection and detailing</li><li>Art curation, placement, and installation coordination</li><li>Styling with accessories, objects, and soft goods</li><li>Procurement support and installation oversight</li></ul></section><p>We keep the experience clear, collaborative, and enjoyable from beginning to end. Your preferences help shape the creative direction, while we pay close attention to how each room needs to look, feel, and function. The finished home feels polished and welcoming, with details that belong together rather than competing for attention.</p>"}, {"title": "Kitchen <em>Design</em>", "short": "", "image": "../assets/study10-tailored-in-stone-04.jpg", "alt": "Kitchen with a stone island and custom cabinetry", "description": "Collaborate with Rivington Marx Interiors’ award-winning kitchen design team to create a space that feels beautiful, highly functional, and closely connected to the rest of your home. From cabinetry and appliance placement to lighting and material selections, every detail is considered as part of one cohesive design.", "meta": [], "accent": "#a62a20", "slug": "kitchen-design", "serviceBody": "<section class=\"service-scope\"><h2>Our kitchen design expertise includes:</h2><ul role=\"list\"><li>Fully custom cabinetry design, specification, supply, and installation</li><li>Space planning and layout optimization</li><li>Kitchen lighting design</li><li>Material, countertop, hardware, and fixture selection</li><li>Appliance integration and ergonomic planning</li><li>Construction documents and cabinetry elevations</li><li>Plumbing, electrical, and trade coordination</li><li>Remodel management from concept through construction</li><li>Styling and final installation coordination</li></ul></section><p>With kitchen design handled in-house, architecture, cabinetry, construction, and the finishing details stay connected from the start. Clients get a clearer process, and the design carries through more consistently from the first plans to the final installation.</p>"}, {"title": "Bathroom <em>Design</em>", "short": "", "image": "../assets/study10-tailored-in-stone-12.jpg", "alt": "Bathroom with a large window and stone finishes", "description": "A well-designed bathroom should support the rhythms of daily life while still feeling considered and restorative. Our bathroom design team develops personalized spaces that balance comfort, storage, lighting, materials, and long-term functionality.", "meta": [], "accent": "#a62a20", "slug": "bathroom-design", "serviceBody": "<section class=\"service-scope\"><h2>Our bathroom design services include:</h2><ul role=\"list\"><li>Bathroom layout planning and space optimization</li><li>Custom vanity and cabinetry design</li><li>Tile, stone, flooring, and surface selection</li><li>Decorative and architectural lighting design</li><li>Plumbing fixture, hardware, and finish specification</li><li>Shower, tub, and wet-area planning</li><li>Construction drawings and elevations</li><li>Plumbing, electrical, and construction coordination</li><li>Remodel oversight and installation coordination</li></ul></section><p>Each bathroom is designed in relation to the architecture and character of the larger home. Our team guides every selection with care so the finished space feels polished, purposeful, and distinctly personal.</p>"}, {"title": "Home <em>Remodeling</em>", "short": "", "image": "../assets/study10-parlors-power-05.jpg", "alt": "Renovated sitting room with preserved historic trim", "description": "Rivington Marx Interiors manages home remodeling projects with careful planning, structured oversight, and close coordination between the design and construction teams. By considering architecture, interiors, and field execution together, we help protect the larger design vision throughout every phase of the remodel.", "meta": [], "accent": "#a62a20", "slug": "home-remodeling", "serviceBody": "<section class=\"service-scope\"><h2>Our home remodeling services include:</h2><ul role=\"list\"><li>Full-home and multi-room renovations</li><li>Kitchen and bathroom remodeling</li><li>Interior reconfigurations and additions</li><li>Construction planning and sequencing</li><li>Coordination with builders, subcontractors, and tradespeople</li><li>Review of drawings, elevations, and specifications</li><li>Quality control and installation oversight</li><li>Timeline and project coordination</li><li>On-site problem-solving with a design-led approach</li></ul></section><p>By keeping design decisions and field execution closely connected, we help each phase move forward with greater clarity and alignment.</p>"}, {"title": "Design <em>Build</em>", "short": "", "image": "../assets/study10-the-pink-pony-02.jpg", "alt": "Blue lounge with brass lighting and layered seating", "description": "Our design-build approach brings design and construction together from the earliest stages of a project. Rather than treating each discipline as a separate process, Rivington Marx Interiors coordinates creative direction, architectural planning, budgeting, construction, and installation as parts of one complete vision.", "meta": [], "accent": "#a62a20", "slug": "design-build", "serviceBody": "<section class=\"service-scope\"><h2>Our design-build services include:</h2><ul role=\"list\"><li>Early project evaluation and feasibility planning</li><li>Integrated interior design and construction coordination</li><li>Preliminary scope, budget, and scheduling guidance</li><li>Architectural and interior drawing development</li><li>Material, finish, fixture, and furnishing specifications</li><li>Coordination with architects, engineers, builders, and fabricators</li><li>Construction management and quality oversight</li><li>Coordination of custom cabinetry and architectural details</li><li>Procurement and installation coordination</li><li>Final styling and project completion</li></ul></section><p>This integrated model helps reduce gaps between what is designed and what is built. Clients benefit from clearer communication, stronger continuity, and a team that remains closely involved from the first concept through the final reveal.</p>"}, {"title": "Architectural <em>Design</em>", "short": "", "image": "../assets/foyer.jpg", "alt": "Foyer with a staircase, artwork and historic detail", "description": "Rivington Marx Interiors works closely with architects and builders to ensure that interior architecture is considered with precision from the beginning. Every component, including flooring, cabinetry, lighting, millwork, hardware, and spatial relationships, is carefully designed to support the long-term functionality of the house as well as the architectural objective.", "meta": [], "accent": "#a62a20", "slug": "architectural-design", "serviceBody": "<section class=\"service-scope\"><h2>Our interior architectural design and drafting services include:</h2><ul role=\"list\"><li>Comprehensive drawing sets for remodels and interior space reconfigurations</li><li>Floor plans, reflected ceiling plans, elevations, and custom details</li><li>Lighting, electrical, plumbing, and audiovisual layout coordination</li><li>Window and door coordination as part of the interior architectural plan</li><li>CAD-drafted plans</li><li>Detailed millwork and cabinetry drawings</li><li>Oversight of custom architectural fabrication</li><li>Collaboration with architects, builders, engineers, and specialty fabricators</li><li>Review of architectural plans through an interior design lens</li></ul></section><p>Careful planning keeps architecture, construction, and interior design moving in the same direction. That coordination shows in the finished home, where the layout, details, and everyday function feel naturally connected.</p>"}]},
+        work: {
+          label: 'Selected work',
+          entries: [
+            {"title":"The Pink Pony","short":"The Pink Pony","description":"Cream, pink, deep blue and soft grey form the palette of this new-build home.","image":"../assets/study10-the-pink-pony-01.jpg","alt":"The Pink Pony project photograph","meta":[["Neighborhood","Hilltop"],["Focus","Expressive colour"]],"accent":"#edabbf","panel":"#5d3846","tag":"Work / Expressive colour","testimonial":"Their team is exceptionally organized, communicative, passionate and dedicated to their craft.","attribution":"Bryony Brandt · Google review"},
+            {"title":"Tailored In Stone","short":"Tailored In Stone","description":"The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture.","image":"../assets/study10-tailored-in-stone-01.jpg","alt":"Tailored In Stone project photograph","meta":[["Neighborhood","Cherry Hills Village"],["Focus","Material and craft"]],"accent":"#e7c6a1","panel":"#474037","tag":"Work / Material and craft","testimonial":"Troy is so easy to work with.","attribution":"Bryson Clark · Google review"},
+            {"title":"Adventures in Moodsetting","short":"Adventures in Moodsetting","description":"Deep reds, antiques, portraiture and low lighting play up the character of this 1939 Tudor.","image":"../assets/study10-adventures-in-moodsetting-01.jpg","alt":"Adventures in Moodsetting project photograph","meta":[["Neighborhood","Mayfair"],["Focus","Historic character"]],"accent":"#d1aeb5","panel":"#432b30","tag":"Work / Historic character","testimonial":"From start to finish, a seamless process.","attribution":"Nick Firth · Google review"},
+            {"title":"Parlors &amp; Power","short":"Parlors &amp; Power","description":"An 1880 Second Empire house pairs stained glass, dark trim and mural walls with boldly patterned textiles and dramatic lighting.","image":"../assets/study10-parlors-power-01.jpg","alt":"Parlors &amp; Power project photograph","meta":[["Neighborhood","Curtis Park"],["Focus","Historic architecture"]],"accent":"#aed0be","panel":"#2b3630","tag":"Work / Historic architecture","testimonial":"The entire team is competent, diligent and easy to work with.","attribution":"Garrett Smith · Google review"},
+            {"title":"Beyond the Pale","short":"Beyond the Pale","description":"Soft taupe, misty grey and cream sit alongside brass and natural materials.","image":"../assets/study10-beyond-the-pale-01.jpg","alt":"Beyond the Pale project photograph","meta":[["Neighborhood","Castle Pines"],["Focus","Quiet texture"]],"accent":"#edcfaa","panel":"#504840","tag":"Work / Quiet texture","testimonial":"From the very beginning, their design expertise stood out.","attribution":"Lewis Poynter · Google review"},
+            {"title":"Midcentury Globetrotter","short":"Midcentury Globetrotter","description":"Clean midcentury shapes meet warm wood, black accents and pieces collected on travels.","image":"../assets/study10-midcentury-globetrotter-01.jpg","alt":"Midcentury Globetrotter project photograph","meta":[["Neighborhood","Wash Park"],["Focus","Collected modernism"]],"accent":"#bcaed0","panel":"#37353a","tag":"Work / Collected modernism","testimonial":"Their team is exceptionally organized, communicative, passionate and dedicated to their craft.","attribution":"Bryony Brandt · Google review"},
+            {"title":"In the Studio","short":"In the Studio","description":"The Rivington Marx workspace puts the firm’s approach on display.","image":"../assets/study10-in-the-studio-01.jpg","alt":"In the Studio project photograph","meta":[["Neighborhood","Speer Neighborhood"],["Focus","Studio interiors"]],"accent":"#e7b993","panel":"#3b3029","tag":"Work / Studio interiors","testimonial":"Troy is so easy to work with.","attribution":"Bryson Clark · Google review"},
+            {"title":"East Meets Rest","short":"East Meets Rest","description":"Warm neutrals, deep blues and brass set the tone.","image":"../assets/study10-east-meets-rest-01.jpg","alt":"East Meets Rest project photograph","meta":[["Neighborhood","Buffalo Ridge Estates in Castle Pines"],["Focus","Layered furnishings"]],"accent":"#b1cfdf","panel":"#25394b","tag":"Work / Layered furnishings","testimonial":"From start to finish, a seamless process.","attribution":"Nick Firth · Google review"},
+            {"title":"Midwinter Muse","short":"Midwinter Muse","description":"Saturated red trees, candlelight, antiques and garlands dress the Mayfair home for winter evenings.","image":"../assets/study10-midwinter-muse-01.jpg","alt":"Midwinter Muse project photograph","meta":[["Neighborhood","Mayfair"],["Focus","Seasonal styling"]],"accent":"#d8a7ab","panel":"#4e282b","tag":"Work / Seasonal styling","testimonial":"The entire team is competent, diligent and easy to work with.","attribution":"Garrett Smith · Google review"},
+            {"title":"The Nile Nocturne","short":"The Nile Nocturne","description":"A richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo.","image":"../assets/study10-the-nile-nocturne-01.jpg","alt":"The Nile Nocturne project photograph","meta":[["Neighborhood","To be confirmed"],["Focus","Colour and atmosphere"]],"accent":"#d4acaa","panel":"#442827","tag":"Work / Colour and atmosphere","testimonial":"From the very beginning, their design expertise stood out.","attribution":"Lewis Poynter · Google review"}
+          ]
+        },
+        about: {
+          label: 'About',
+          entries: [
+            {
+              "title": "About the Rivington Marx Team",
+              "subtitle": "Every decision blends creativity, logic, and wonder",
+              "paragraphs": [
+                "Founded in Denver, Rivington Marx Interiors is a nationally recognized boutique <a href=\"https://rivingtonmarx.com/services/interior-architectural-design/\">interior architecture and design firm</a>. Our skilled team of award-winning professionals provides unmatched residential <a href=\"https://rivingtonmarx.com/services/\">design services</a> locally and nationwide.",
+                "Unlike some other interior designers, Rivington Marx Interiors looks beyond common retail offerings, providing our clients with pieces not to be found in local chains or (<i>gasp!</i>) in your neighbor’s home. If you are looking for a design team who avoids trends in favor of designing something newly iconic, Rivington Marx Interiors is for you.",
+                { "quote": "In every project we have one goal in mind: creating something unexpected, awe-inspiring, and deeply personal." },
+                "Dedicated to timeless home design, <a href=\"https://rivingtonmarx.com/projects/\">we create indelible interior spaces</a> that blend bespoke and avant-garde styles with classical and modern inspirations. Our refined approach incorporates your personal preferences into an elevated design that complements your lifestyle, resulting in a well-appointed home that is distinctly your own."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-the-pink-pony-01.jpg",
+              "alt": "Blue Chinoiserie bar cabinet with a round gold table in a blue room."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Troy</span> Rivington",
+              "subtitle": "Principal | Chief Creative Officer | Dream Maker",
+              "paragraphs": [
+                "Troy is the co-founder of Rivington Marx Interiors and brings decades of experience in interior design and unique home decor to the firm. Troy’s dedication to excellence and client satisfaction has established him as a respected figure in the interior design community.",
+                { "quote": "Clients trust us with their sacred spaces. We honor that trust by ensuring every decision we make blends creativity, logic, and wonder." },
+                "Before founding Rivington Marx Interiors, Troy was a business owner and entrepreneur and led design projects of all sizes for a prominent Colorado firm as creative director, earning industry awards and collaborating on notable projects such as the reimagining of a historic Curtis Park mansion in Denver, which was prominently featured in <a href=\"https://luxesource.com/article/historic-home-renovation-denver-andrea-schumacher\"><em>LUXE</em> magazine</a>.",
+                "At Rivington Marx Interiors, Troy leads the creative vision of interior design projects, ensuring each one reflects his commitment to innovative and sophisticated design. Clients especially value his ability to seamlessly blend modern aesthetics with timeless, storied elements, delivering beautiful spaces that are both functional and captivating."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-troy-rivington.jpg",
+              "alt": "Troy Rivington, Denver interior designer, sitting in a chair.",
+              "second": "../assets/study10-parlors-power-18.jpg",
+              "secondAlt": "Dining room at Parlors & Power."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Chandra</span> Marx",
+              "subtitle": "Principal | Chief Executive Officer | Focus Keeper",
+              "paragraphs": [
+                "As co-founder of Rivington Marx Interiors, Chandra provides years of expertise and passion to her role. She ensures each project meets the highest standards of quality and service, with a sharp focus on client satisfaction, operational efficiency, and relationship-building.",
+                { "quote": "The foundation of great interior design firms is a well-managed and thoughtfully-organized system of support for clients and design teams." },
+                "After graduating from the University of Colorado Boulder, Chandra found early success in leadership roles within national corporations. She spent 12 years managing operations across seven offices in three states and honed her expertise in scaling businesses and fostering client relationships.",
+                "Chandra later transitioned to the interior design world, where she’s been for more than 10 years, playing a pivotal role in business growth and client relations. Chandra’s meticulous approach to planning showcases her deep understanding of interior design operations and Rivington Marx Interiors’ commitment to excellence."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-chandra-marx.jpg",
+              "alt": "Chandra Marx, luxury interior design firm executive, sitting in a chair.",
+              "second": "../assets/study10-parlors-power-06.jpg",
+              "secondAlt": "Interior at Parlors & Power."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Annie</span> Martin",
+              "subtitle": "Partner | Director of Interior Architecture | Style Bringer",
+              "paragraphs": [
+                "Annie is a visionary designer whose holistic approach is expertly complemented by her attention to detail. Her expertise spans the entire design process—from architectural planning to finishing touches—with a focus on fostering connection and expressing individuality through design.",
+                { "quote": "The transformative power of design can improve daily life, create emotional connections, and turn visions into reality." },
+                "Annie earned her bachelor’s degree in residential interior design from the University of Georgia. Before joining the Rivington Marx design team, she worked on luxury home projects alongside renowned architects and designers in Atlanta, where she mastered the intricacies of ground-up project management and construction.",
+                "Annie is known for her meticulous attention to detail, and she views her work as both an honor and a responsibility. Annie’s ability to conceptualize and execute designs makes her a trusted partner for clients looking to elevate their space."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-annie-martin.jpg",
+              "alt": "Annie Martin, Denver interior designer, standing in a doorway in front of an opulent room.",
+              "second": "../assets/study10-beyond-the-pale-03.jpg",
+              "secondAlt": "Interior at Beyond the Pale."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Eric</span> Knuth",
+              "subtitle": "Partner | Director of Operations | Canvas Creator",
+              "paragraphs": [
+                "Eric’s role as the director of operations at Rivington Marx Interiors helps bridge the gap between concept and reality, and his extensive experience ensures our design team has a perfect canvas on which to showcase our designs. Clients feel confident knowing that Eric considers their homes cherished spaces and that every part of a project is carefully considered before a single hammer swings or a paint brush touches a wall.",
+                { "quote": "Carefully planned and executed construction creates the space in which brilliant interior designs come to life." },
+                "A true Colorado native, Eric’s enthusiasm for working with his hands began early in life. He spent his younger years in rural Douglas County, developing his talents on construction projects alongside his father and brother. Today, Eric upholds the highest quality standards for our clients and projects."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-eric-knuth.jpg",
+              "alt": "Eric Knuth, Denver interior designer, standing behind a table with construction and architectural materials.",
+              "second": "../assets/study10-parlors-power-05.jpg",
+              "secondAlt": "Living room at Parlors & Power."
+            }
+          ]
+        },
+        approach: {
+          label: 'Design + build',
+          entries: [
+            { title: 'First, we <em>listen.</em>', short: 'Discover', description: 'How you live, what you collect and how the house should feel set the direction.', image: '../assets/foyer.jpg', alt: 'Layered foyer with staircase, artwork and flowers', meta: [['Stage','01 / Discover'],['Output','A clear point of view']], accent: '#77513f', tag: 'Approach / Discover', step: '01' },
+            { title: 'Then, we <em>compose.</em>', short: 'Design', description: 'Space, colour, material and light are developed as one connected idea.', image: '../assets/desk.jpg', alt: 'Tailored desk in front of stained glass window', meta: [['Stage','02 / Design'],['Output','Space + material']], accent: '#8e6f3f', tag: 'Approach / Design', step: '02' },
+            { title: 'We find what belongs <em>nowhere else.</em>', short: 'Collect', description: 'Art, antiques and custom pieces bring individuality into the architectural frame.', image: '../assets/portrait-vignette.jpg', alt: 'Portrait artwork above a collected wood cabinet', meta: [['Stage','03 / Collect'],['Output','Art + objects']], accent: '#526851', tag: 'Approach / Collect', step: '03' },
+            { title: 'Every line is <em>resolved.</em>', short: 'Deliver', description: 'Documentation, coordination and construction fluency protect the final experience.', image: '../assets/powder-detail.jpg', alt: 'Refined powder room detail with stone, mirror and red flowers', meta: [['Stage','04 / Deliver'],['Output','A complete interior']], accent: '#8b3b42', tag: 'Approach / Deliver', step: '04' }
+          ]
+        },
+        studio: {
+          label: 'The studio',
+          entries: [
+            { title: 'One studio. <em>Many disciplines.</em>', short: 'Rivington Marx Studio', description: 'Interior design, architectural thinking and construction fluency working as one.', image: '../assets/studio.jpg', alt: 'Rivington Marx studio with material boards and reception desk', meta: [['Based in','Denver, Colorado'],['Working','Nationwide']], accent: '#80413b', tag: 'Studio / Denver' },
+            { title: 'Bold ideas. <em>Precisely delivered.</em>', short: 'Integrated Practice', description: 'A single creative thread carries the project from early concept to the final object.', image: '../assets/dark-kitchen.jpg', alt: 'Tailored dark and cream kitchen with art and patterned ceiling', meta: [['Practice','Design + architecture'],['Capability','Project delivery']], accent: '#74633e', tag: 'Studio / Integrated practice' }
+          ]
+        },
+        contact: {
+          label: 'Begin a project',
+          entries: [
+            { title: 'Contact Us', short: '', description: 'A conversation is the first step toward a home with character, clarity and a life of its own.', image: '../assets/gold-dining.jpg', alt: 'Atmospheric gold dining room', meta: [], accent: '#a62a20', tag: 'Contact / New enquiries', contact: true }
+          ]
+        }
+      };
+
+      const projectStories = [
+        {"gallery":[["../assets/study10-the-pink-pony-01.jpg","The Pink Pony — photograph 1"],["../assets/study10-the-pink-pony-02.jpg","The Pink Pony — photograph 2"],["../assets/study10-the-pink-pony-03.jpg","The Pink Pony — photograph 3"],["../assets/study10-the-pink-pony-04.jpg","The Pink Pony — photograph 4"],["../assets/study10-the-pink-pony-05.jpg","The Pink Pony — photograph 5"],["../assets/study10-the-pink-pony-06.jpg","The Pink Pony — photograph 6"],["../assets/study10-the-pink-pony-07.jpg","The Pink Pony — photograph 7"],["../assets/study10-the-pink-pony-08.jpg","The Pink Pony — photograph 8"],["../assets/study10-the-pink-pony-09.jpg","The Pink Pony — photograph 9"],["../assets/study10-the-pink-pony-10.jpg","The Pink Pony — photograph 10"],["../assets/study10-the-pink-pony-11.jpg","The Pink Pony — photograph 11"],["../assets/study10-the-pink-pony-12.jpg","The Pink Pony — photograph 12"],["../assets/study10-the-pink-pony-13.jpg","The Pink Pony — photograph 13"],["../assets/study10-the-pink-pony-14.jpg","The Pink Pony — photograph 14"],["../assets/study10-the-pink-pony-15.jpg","The Pink Pony — photograph 15"],["../assets/study10-the-pink-pony-16.jpg","The Pink Pony — photograph 16"]],"title":"The Pink Pony","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Hilltop"],["Property Type:","New Build, Single-Family Residence"],["SCOPE:","Whole-home interior design and full-service furnishings for a new build residence, including added color, custom character, expanded kitchen storage, and a more distinctive interior direction."]],"conceptLabel":"Design Concept:","concept":["The Pink Pony brings personality to a new build through a confident mix of cream, pink, deep blue, soft gray, brass, pattern, and collected pieces. The design moves between calm and dramatic moments, from richly colored rooms to tailored furnishings and playful details, creating a home that feels polished, personal, and anything but expected."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-tailored-in-stone-01.jpg","Tailored In Stone — photograph 1"],["../assets/study10-tailored-in-stone-02.jpg","Tailored In Stone — photograph 2"],["../assets/study10-tailored-in-stone-03.jpg","Tailored In Stone — photograph 3"],["../assets/study10-tailored-in-stone-04.jpg","Tailored In Stone — photograph 4"],["../assets/study10-tailored-in-stone-05.jpg","Tailored In Stone — photograph 5"],["../assets/study10-tailored-in-stone-06.jpg","Tailored In Stone — photograph 6"],["../assets/study10-tailored-in-stone-07.jpg","Tailored In Stone — photograph 7"],["../assets/study10-tailored-in-stone-08.jpg","Tailored In Stone — photograph 8"],["../assets/study10-tailored-in-stone-09.jpg","Tailored In Stone — photograph 9"],["../assets/study10-tailored-in-stone-10.jpg","Tailored In Stone — photograph 10"],["../assets/study10-tailored-in-stone-11.jpg","Tailored In Stone — photograph 11"],["../assets/study10-tailored-in-stone-12.jpg","Tailored In Stone — photograph 12"],["../assets/study10-tailored-in-stone-13.jpg","Tailored In Stone — photograph 13"],["../assets/study10-tailored-in-stone-14.jpg","Tailored In Stone — photograph 14"],["../assets/study10-tailored-in-stone-15.jpg","Tailored In Stone — photograph 15"]],"title":"Tailored In Stone","location":"Cherry Hills Village","photographer":"Photographer: Eric Lucero Photography","facts":[["NEIGHBORHOOD:","Cherry Hills Village"],["Property Type:","Large single-family residence"],["SCOPE:","Full gut renovation with a complete re-configuration of the main floor"]],"conceptLabel":"Design Concept:","concept":["The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture. The kitchen cabinetry incorporated a mix of materials across slab-style doors, including bleached walnut, velvet matte laminate, bronze metal, glass, and a plaster hood. Together, these elements introduced warmer, softer finishes within a contemporary application. In the primary bathroom, the soaking tub was clad in slabs of Calacatta Bluette marble. Vintage glass light fixtures were incorporated throughout the home to balance the more contemporary elements."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-adventures-in-moodsetting-01.jpg","Adventures in Moodsetting — photograph 1"],["../assets/study10-adventures-in-moodsetting-02.jpg","Adventures in Moodsetting — photograph 2"],["../assets/study10-adventures-in-moodsetting-03.jpg","Adventures in Moodsetting — photograph 3"],["../assets/study10-adventures-in-moodsetting-04.jpg","Adventures in Moodsetting — photograph 4"],["../assets/study10-adventures-in-moodsetting-05.jpg","Adventures in Moodsetting — photograph 5"],["../assets/study10-adventures-in-moodsetting-06.jpg","Adventures in Moodsetting — photograph 6"],["../assets/study10-adventures-in-moodsetting-07.jpg","Adventures in Moodsetting — photograph 7"],["../assets/study10-adventures-in-moodsetting-08.jpg","Adventures in Moodsetting — photograph 8"],["../assets/study10-adventures-in-moodsetting-09.jpg","Adventures in Moodsetting — photograph 9"],["../assets/study10-adventures-in-moodsetting-10.jpg","Adventures in Moodsetting — photograph 10"],["../assets/study10-adventures-in-moodsetting-11.jpg","Adventures in Moodsetting — photograph 11"],["../assets/study10-adventures-in-moodsetting-12.jpg","Adventures in Moodsetting — photograph 12"],["../assets/study10-adventures-in-moodsetting-13.jpg","Adventures in Moodsetting — photograph 13"],["../assets/study10-adventures-in-moodsetting-14.jpg","Adventures in Moodsetting — photograph 14"],["../assets/study10-adventures-in-moodsetting-15.jpg","Adventures in Moodsetting — photograph 15"],["../assets/study10-adventures-in-moodsetting-16.jpg","Adventures in Moodsetting — photograph 16"],["../assets/study10-adventures-in-moodsetting-17.jpg","Adventures in Moodsetting — photograph 17"],["../assets/study10-adventures-in-moodsetting-18.jpg","Adventures in Moodsetting — photograph 18"],["../assets/study10-adventures-in-moodsetting-19.jpg","Adventures in Moodsetting — photograph 19"],["../assets/study10-adventures-in-moodsetting-20.jpg","Adventures in Moodsetting — photograph 20"]],"title":"Adventures in Moodsetting","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Mayfair"],["Property Type:","Single-Family Residence"],["SCOPE:","Complete renovation and full-service furnishings, including the kitchen, baths, interior selections, and historic design updates."]],"conceptLabel":"Design Concept:","concept":["Adventures in Moodsetting honors the character of a 1939 Tudor while adding a layered, moody, and artful point of view. Deep reds, antique pieces, portrait art, patterned surfaces, and dramatic lighting give the home a collected feel, with each room shaped to support intimate everyday living and memorable evenings with guests."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-parlors-power-01.jpg","Parlors &amp; Power — photograph 1"],["../assets/study10-parlors-power-02.jpg","Parlors &amp; Power — photograph 2"],["../assets/study10-parlors-power-03.jpg","Parlors &amp; Power — photograph 3"],["../assets/study10-parlors-power-04.jpg","Parlors &amp; Power — photograph 4"],["../assets/study10-parlors-power-05.jpg","Parlors &amp; Power — photograph 5"],["../assets/study10-parlors-power-06.jpg","Parlors &amp; Power — photograph 6"],["../assets/study10-parlors-power-07.jpg","Parlors &amp; Power — photograph 7"],["../assets/study10-parlors-power-08.jpg","Parlors &amp; Power — photograph 8"],["../assets/study10-parlors-power-09.jpg","Parlors &amp; Power — photograph 9"],["../assets/study10-parlors-power-10.jpg","Parlors &amp; Power — photograph 10"],["../assets/study10-parlors-power-11.jpg","Parlors &amp; Power — photograph 11"],["../assets/study10-parlors-power-12.jpg","Parlors &amp; Power — photograph 12"],["../assets/study10-parlors-power-13.jpg","Parlors &amp; Power — photograph 13"],["../assets/study10-parlors-power-14.jpg","Parlors &amp; Power — photograph 14"],["../assets/study10-parlors-power-15.jpg","Parlors &amp; Power — photograph 15"],["../assets/study10-parlors-power-16.jpg","Parlors &amp; Power — photograph 16"],["../assets/study10-parlors-power-17.jpg","Parlors &amp; Power — photograph 17"],["../assets/study10-parlors-power-18.jpg","Parlors &amp; Power — photograph 18"],["../assets/study10-parlors-power-19.jpg","Parlors &amp; Power — photograph 19"]],"title":"Parlors &amp; Power","location":"Denver, Colorado","photographer":"Photographer: Emily Minton Redfield","facts":[["NEIGHBORHOOD:","Curtis Park"],["Property Type:","Historic Single Family Residence"],["SCOPE:","Complete home renovation and full-service furnishings"]],"conceptLabel":"Design Concept:","concept":["Parlors &amp; Power reimagines an 1880 Second Empire-style residence with bold color, historic character, patterned textiles, dramatic lighting, and a strong mix of vintage and contemporary pieces. Dark trim, stained glass, mural walls, rich finishes, and expressive furnishings give the home a powerful sense of story while still respecting its original architecture."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-beyond-the-pale-01.jpg","Beyond the Pale — photograph 1"],["../assets/study10-beyond-the-pale-02.jpg","Beyond the Pale — photograph 2"],["../assets/study10-beyond-the-pale-03.jpg","Beyond the Pale — photograph 3"],["../assets/study10-beyond-the-pale-04.jpg","Beyond the Pale — photograph 4"],["../assets/study10-beyond-the-pale-05.jpg","Beyond the Pale — photograph 5"],["../assets/study10-beyond-the-pale-06.jpg","Beyond the Pale — photograph 6"],["../assets/study10-beyond-the-pale-07.jpg","Beyond the Pale — photograph 7"],["../assets/study10-beyond-the-pale-08.jpg","Beyond the Pale — photograph 8"],["../assets/study10-beyond-the-pale-09.jpg","Beyond the Pale — photograph 9"],["../assets/study10-beyond-the-pale-10.jpg","Beyond the Pale — photograph 10"],["../assets/study10-beyond-the-pale-11.jpg","Beyond the Pale — photograph 11"],["../assets/study10-beyond-the-pale-12.jpg","Beyond the Pale — photograph 12"],["../assets/study10-beyond-the-pale-13.jpg","Beyond the Pale — photograph 13"],["../assets/study10-beyond-the-pale-14.jpg","Beyond the Pale — photograph 14"],["../assets/study10-beyond-the-pale-15.jpg","Beyond the Pale — photograph 15"]],"title":"Beyond the Pale","location":"Castle Pines, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Castle Pines"],["Property Type:","Single-Family Residence"],["SCOPE:","Complete home renovation and full-service furnishings, including the kitchen, baths, space planning, and interior selections."]],"conceptLabel":"Design Concept:","concept":["Beyond the Pale was designed as a calm, textural retreat with soft taupes, misty grays, creamy whites, brass accents, and organic materials throughout. The redesigned flow opens the home for easier living. At the same time, layered fabrics, sculptural details, and refined furnishings create a quiet sense of luxury that feels relaxed, warm, and connected to the Castle Pines setting."],"renovation":"Renovation by: Stone Draft Homes LLC"},
+        {"gallery":[["../assets/study10-midcentury-globetrotter-01.jpg","Midcentury Globetrotter — photograph 1"],["../assets/study10-midcentury-globetrotter-02.jpg","Midcentury Globetrotter — photograph 2"],["../assets/study10-midcentury-globetrotter-03.jpg","Midcentury Globetrotter — photograph 3"],["../assets/study10-midcentury-globetrotter-04.jpg","Midcentury Globetrotter — photograph 4"]],"title":"Midcentury Globetrotter","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Wash Park"],["Property Type:","Single-Family Residence"],["SCOPE:","Overall Interior Design in a Multi-phased Project"]],"conceptLabel":"Design Concept:","concept":["Midcentury Globetrotter blends clean midcentury lines with warm wood, black accents, sculptural objects, and collected pieces from around the globe. The design stays edited and refined, allowing the furnishings, art, and travel-inspired details to bring character without overwhelming the home’s calm, modern rhythm."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-in-the-studio-01.jpg","In the Studio — photograph 1"],["../assets/study10-in-the-studio-02.jpg","In the Studio — photograph 2"],["../assets/study10-in-the-studio-03.jpg","In the Studio — photograph 3"],["../assets/study10-in-the-studio-04.jpg","In the Studio — photograph 4"],["../assets/study10-in-the-studio-05.jpg","In the Studio — photograph 5"],["../assets/study10-in-the-studio-06.jpg","In the Studio — photograph 6"],["../assets/study10-in-the-studio-07.jpg","In the Studio — photograph 7"],["../assets/study10-in-the-studio-08.jpg","In the Studio — photograph 8"],["../assets/study10-in-the-studio-09.jpg","In the Studio — photograph 9"],["../assets/study10-in-the-studio-10.jpg","In the Studio — photograph 10"],["../assets/study10-in-the-studio-11.jpg","In the Studio — photograph 11"],["../assets/study10-in-the-studio-12.jpg","In the Studio — photograph 12"],["../assets/study10-in-the-studio-13.jpg","In the Studio — photograph 13"],["../assets/study10-in-the-studio-14.jpg","In the Studio — photograph 14"],["../assets/study10-in-the-studio-15.jpg","In the Studio — photograph 15"],["../assets/study10-in-the-studio-16.jpg","In the Studio — photograph 16"],["../assets/study10-in-the-studio-17.jpg","In the Studio — photograph 17"],["../assets/study10-in-the-studio-18.jpg","In the Studio — photograph 18"]],"title":"In the Studio","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Speer Neighborhood"],["Property Type:","Commercial"],["SCOPE:","Complete Renovation and Furnishings"]],"conceptLabel":"Design Concept:","concept":["In The Studio turns the Rivington Marx workspace into a living expression of the firm’s design point of view. Handwoven wall-coverings, specialty paint finishes, dramatic lighting, vintage pieces, one-of-a-kind objects, and a jewel-box powder room create a studio that feels creative, tactile, and deeply personal."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-east-meets-rest-01.jpg","East Meets Rest — photograph 1"],["../assets/study10-east-meets-rest-02.jpg","East Meets Rest — photograph 2"],["../assets/study10-east-meets-rest-03.jpg","East Meets Rest — photograph 3"],["../assets/study10-east-meets-rest-04.jpg","East Meets Rest — photograph 4"],["../assets/study10-east-meets-rest-05.jpg","East Meets Rest — photograph 5"]],"title":"East Meets Rest","location":"Castle Pines, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Buffalo Ridge Estates in Castle Pines"],["Property Type:","Single-Family Residence"],["SCOPE:","Complete Home Renovation and Furnishings"]],"conceptLabel":"Design Concept:","concept":["East Meets Rest creates a calm, collected home with warm neutrals, deep blues, brass, embroidered drapery, porcelain accents, and Asian-inspired pieces. A brass cocktail table, blue seating, vintage dining chairs, and a gilt-wood Buddha statue bring balance between serenity and visual interest, giving the home a polished global feel."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-midwinter-muse-01.jpg","Midwinter Muse — photograph 1"],["../assets/study10-midwinter-muse-02.jpg","Midwinter Muse — photograph 2"],["../assets/study10-midwinter-muse-03.jpg","Midwinter Muse — photograph 3"],["../assets/study10-midwinter-muse-04.jpg","Midwinter Muse — photograph 4"],["../assets/study10-midwinter-muse-05.jpg","Midwinter Muse — photograph 5"],["../assets/study10-midwinter-muse-06.jpg","Midwinter Muse — photograph 6"],["../assets/study10-midwinter-muse-07.jpg","Midwinter Muse — photograph 7"],["../assets/study10-midwinter-muse-08.jpg","Midwinter Muse — photograph 8"],["../assets/study10-midwinter-muse-09.jpg","Midwinter Muse — photograph 9"],["../assets/study10-midwinter-muse-10.jpg","Midwinter Muse — photograph 10"],["../assets/study10-midwinter-muse-11.jpg","Midwinter Muse — photograph 11"],["../assets/study10-midwinter-muse-12.jpg","Midwinter Muse — photograph 12"],["../assets/study10-midwinter-muse-13.jpg","Midwinter Muse — photograph 13"],["../assets/study10-midwinter-muse-14.jpg","Midwinter Muse — photograph 14"]],"title":"Midwinter Muse","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Mayfair"],["Property Type:","Single-Family Residence"],["SCOPE:","Seasonal interior styling and holiday design layered into an existing full-home design."]],"conceptLabel":"Design Concept:","concept":["Midwinter Muse gives holiday design a richer mood than the standard red-and-green setup. Deep red trees, candlelight, garland, antique accents, patterned rooms, and dramatic styling make the Mayfair home feel dressed for a winter evening. The bar takes a calmer route with glass icicles, eucalyptus, and pine, which gives the whole project a nice shift in pace."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-the-nile-nocturne-01.jpg","The Nile Nocturne — photograph 1"],["../assets/study10-the-nile-nocturne-02.jpg","The Nile Nocturne — photograph 2"],["../assets/study10-the-nile-nocturne-03.jpg","The Nile Nocturne — photograph 3"],["../assets/study10-the-nile-nocturne-04.jpg","The Nile Nocturne — photograph 4"],["../assets/study10-the-nile-nocturne-05.jpg","The Nile Nocturne — photograph 5"],["../assets/study10-the-nile-nocturne-06.jpg","The Nile Nocturne — photograph 6"],["../assets/study10-the-nile-nocturne-07.jpg","The Nile Nocturne — photograph 7"],["../assets/study10-the-nile-nocturne-08.jpg","The Nile Nocturne — photograph 8"],["../assets/study10-the-nile-nocturne-09.jpg","The Nile Nocturne — photograph 9"],["../assets/study10-the-nile-nocturne-10.jpg","The Nile Nocturne — photograph 10"],["../assets/study10-the-nile-nocturne-11.jpg","The Nile Nocturne — photograph 11"],["../assets/study10-the-nile-nocturne-12.jpg","The Nile Nocturne — photograph 12"],["../assets/study10-the-nile-nocturne-13.jpg","The Nile Nocturne — photograph 13"],["../assets/study10-the-nile-nocturne-14.jpg","The Nile Nocturne — photograph 14"],["../assets/study10-the-nile-nocturne-15.jpg","The Nile Nocturne — photograph 15"],["../assets/study10-the-nile-nocturne-16.jpg","The Nile Nocturne — photograph 16"]],"chapters":[{"label":"01 / Design concept","title":"The Nile Nocturne","copy":["Designed by Troy Rivington of Rivington Marx Interiors, The Nile Nocturne is a richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo. Blending French Art Deco, Egyptian Revival, and English aristocratic influences, the space features custom Schumacher Chinoiserie wallcoverings, a laser-etched suede ceiling by Perennials, dark sisal carpeting, and century-old Egyptian rugs. Seven sculptural brass chandeliers, an Artistic Tile fireplace, antique carved-ivory Chinese panels, and curated artwork contribute to the room&#x27;s sophisticated, collected aesthetic.","The furnishings combine antique and contemporary pieces, including a distressed chocolate leather bed by Vanguard, an oxblood dresser and bistro table by Made Goods, and upholstered furniture featuring Schumacher and Romo fabrics with Samuel &amp; Sons trims. An antique griffin-carved console, vintage sconces, sculptural accessories, and international textiles complete the design, creating an atmospheric retreat that celebrates craftsmanship, history, and the art of collecting."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","To be confirmed"],["Property type","Bedroom suite · draft"],["Scope","Bedroom suite interiors and furnishings · draft"]]}]}
+      ];
+
+      let activeGroup = 'work';
+      let activeIndex = 0;
+      let dragStart = 0;
+      let dragBase = 0;
+      let dragDistance = 0;
+      let dragging = false;
+      let swapTimer = null;
+      let sectionWheelLock = false;
+      let readingWheel;
+      const wheelGestureGap = 160;
+      let copyEdgeScrolls = 0;
+      let copyEdgeScrollStartedAt = 0;
+      const copyScrollsToChangeSlide = 10;
+      const copyEdgeScrollDuration = 350;
+
+      const root = document.documentElement;
+      const site = document.querySelector('.site');
+      const leftRail = document.querySelector('.left-rail');
+      const stage = document.querySelector('.right-stage');
+      const viewport = document.querySelector('.stage-viewport');
+      const track = document.querySelector('.media-track');
+      const copy = document.querySelector('.copy-stack');
+      const copyViewport = document.querySelector('.copy-viewport');
+      const copyTrack = document.querySelector('.copy-track');
+      const title = document.querySelector('.title');
+      const description = document.querySelector('.description');
+      const meta = document.querySelector('.meta');
+      const counter = document.querySelector('.counter');
+      const progress = document.querySelector('.progress-line span');
+      const prev = document.querySelector('.arrow--prev');
+      const next = document.querySelector('.arrow--next');
+      const navButtons = [...document.querySelectorAll('.nav-button[data-group]')];
+      const indexOverlay = document.querySelector('.index-overlay');
+      const indexButton = document.querySelector('.stage-nav .index-button');
+      const home = document.querySelector('.study-home');
+      const homeView = document.querySelector('.home-view');
+      const homeBrand = document.querySelector('.home-brand');
+      const homeLearn = document.querySelector('.home-learn');
+      const services = document.querySelector('.services-menu');
+      const servicesMenu = services.querySelector('details');
+      services.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') servicesMenu.open = true;
+      });
+      services.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) {
+          servicesMenu.open = false;
+        }
+      });
+      const servicesLink = document.querySelector('.services-menu__link');
+      const hideHomeLearn = () => { homeLearn.hidden = true; };
+      homeView.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        homeLearn.style.left = Math.max(32, Math.min(innerWidth - 32, event.clientX)) + 'px';
+        homeLearn.style.top = Math.max(32, Math.min(innerHeight - 32, event.clientY)) + 'px';
+        homeLearn.hidden = false;
+      });
+      homeView.addEventListener('pointerleave', hideHomeLearn);
+      const homeIndex = document.querySelector('.home-index');
+      const homeMenu = document.querySelector('.home-menu');
+      const returnHome = document.querySelector('.left-rail .brand');
+      const enterSite = () => {
+        if (home.inert) return;
+        hideHomeLearn();
+        home.inert = true;
+        site.inert = false;
+        home.classList.add('is-away');
+      };
+      const openHomeDestination = (group, index = 0) => {
+        if (homeMenu.open) homeMenu.close();
+        setGroup(group, index);
+        enterSite();
+        const navTarget = navButtons.find(button => button.dataset.group === group);
+        (navTarget ?? (group === 'services' ? servicesLink : viewport)).focus({ preventScroll: true });
+      };
+      const indexClose = document.querySelector('.index-close');
+      const projectList = document.querySelector('.project-list');
+      const indexPreview = document.querySelector('.index-preview');
+      const indexImage = indexPreview.querySelector('img');
+      const indexCount = document.querySelector('.index-count');
+      const indexTitle = document.querySelector('.index-preview__title');
+      const indexMeta = document.querySelector('.index-preview__meta');
+      const projectView = document.querySelector('.project-view');
+      const projectClose = document.querySelector('.project-close');
+      const projectGallery = document.querySelector('.project-gallery');
+      const projectGalleryTrack = document.querySelector('.project-gallery__track');
+      const projectGalleryPosition = document.querySelector('.project-gallery__position span');
+      const galleryPrev = document.querySelector('.gallery-prev');
+      const galleryNext = document.querySelector('.gallery-next');
+      const projectStory = document.querySelector('.project-story');
+      const projectStoryTrack = document.querySelector('.project-story__track');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let openProjectIndex = 0;
+      let galleryIndex = 0;
+      let galleryWheelLock = false;
+
+      const pad = (value) => String(value).padStart(2, '0');
+      const horizontalCopyGroups = new Set(['work', 'about', 'approach', 'studio', 'intro', 'services']);
+      const studioEntries = groups.studio.entries;
+      const studioPhotoGroups = [
+        [
+          ['studio-lounge-wide.jpg', 'The studio lounge with a mural, antique cabinet and paired armchairs'],
+          ['studio-samples.jpg', 'Material samples at the Rivington Marx studio'],
+          ['studio-conference.jpg', 'The studio meeting room with a long table'],
+          ['studio-gallery.jpg', 'The studio gallery with framed portraits and a sculptural console']
+        ],
+        [
+          ['studio-workroom.jpg', 'The studio workroom set up for design development'],
+          ['studio-red-room.jpg', 'The studio’s red room with dark joinery and warm table lamps'],
+          ['studio-cabinet.jpg', 'The studio’s vintage cabinet and collected pieces'],
+          ['studio-powder.jpg', 'The studio powder room with decorative finishes']
+        ]
+      ];
+      const studioSlides = studioPhotoGroups.flatMap((photos, copyIndex) => [
+        { ...studioEntries[copyIndex], copyIndex },
+        ...photos.map(([file, alt]) => ({
+          ...studioEntries[copyIndex], copyIndex, image: '../assets/' + file, alt
+        }))
+      ]);
+      const currentEntries = () => activeGroup === 'studio' ? studioSlides : groups[activeGroup].entries;
+      const activeCopyIndex = () => currentEntries()[activeIndex]?.copyIndex ?? activeIndex;
+      const usesHorizontalCopy = () => horizontalCopyGroups.has(activeGroup);
+      const slideStep = () => viewport.clientWidth;
+      const targetX = () => -(activeIndex * slideStep());
+      const copyTargetX = () => -(activeCopyIndex() * 100);
+
+      const copyPanelMarkup = (entry, index) => {
+        if (activeGroup === 'about') {
+          const titleTag = index === 0 ? 'h1' : 'h2';
+          const subtitleTag = index === 0 ? 'h2' : 'p';
+          const paragraphs = entry.paragraphs.map(paragraph => {
+            if (typeof paragraph === 'string') return `<p>${paragraph}</p>`;
+            return `<blockquote class="about-quote">
+              <span class="about-quote__mark" aria-hidden="true">“</span>
+              <p>${paragraph.quote}</p>
+            </blockquote>`;
+          }).join('');
+          return `<section class="copy-panel copy-panel--about" tabindex="0" aria-hidden="${index !== activeCopyIndex()}">
+            <${titleTag} class="title">${entry.title}</${titleTag}>
+            <${subtitleTag} class="about-subtitle">${entry.subtitle}</${subtitleTag}>
+            <div class="about-body">${paragraphs}</div>
+          </section>`;
+        }
+        const isService = activeGroup === 'services';
+        const serviceBody = entry.serviceBody ? `<div class="service-body">${entry.serviceBody}</div>` : '';
+        const heading = entry.editorial
+          ? `<blockquote class="title editorial-quote">${entry.title}</blockquote>`
+          : entry.principles ? `<h2 class="title">${entry.title}</h2>`
+          : entry.title ? `<h1 class="title${entry.featured ? ' title--featured' : ''}">${entry.title}</h1>` : '';
+        const links = entry.links?.length ? '<div class="editorial-links">' + entry.links.map(([label, href]) => '<a href="' + href + '">' + label + '</a>').join('') + '</div>' : '';
+        const details = entry.editorial || !entry.meta.length ? '' : `<div class="meta">${entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('')}</div>`;
+        const railQuote = entry.railQuote ? `<figure class="home-rail-quote"><blockquote>“${entry.railQuote[0]}”</blockquote><figcaption>${entry.railQuote[1]}</figcaption></figure>` : '';
+        return `<section class="copy-panel${isService ? ' copy-panel--service' : ''}${isService && entry.slug ? ' copy-panel--service-detail' : ''}${entry.editorial ? ' copy-panel--editorial' : ''}${entry.principles ? ' copy-panel--principles' : ''}"${isService ? ' tabindex="0"' : ''} aria-hidden="${index === activeCopyIndex() ? 'false' : 'true'}">${heading}${entry.description ? `<p class="description">${entry.description}</p>` : ""}${details}${railQuote}${serviceBody}${links}</section>`;
+      };
+
+      let serviceSlideTransition;
+      const renderCopyTrack = () => {
+        serviceSlideTransition = undefined;
+        copyTrack.classList.remove('is-sliding');
+        copyTrack.innerHTML = groups[activeGroup].entries.map(copyPanelMarkup).join('');
+        copyTrack.dataset.group = activeGroup;
+      };
+
+      const updateCopyTrack = () => {
+        if (copyTrack.dataset.group !== activeGroup) renderCopyTrack();
+        const target = `translate3d(${copyTargetX()}%, 0px, 0px)`;
+        if (copyTrack.style.transform !== target) {
+          const slidingService = activeGroup === 'services' && !reduceMotion;
+          copyTrack.classList.toggle('is-sliding', slidingService);
+          copyTrack.style.transform = target;
+          if (slidingService) {
+            const transition = copyTrack.getAnimations().find(animation => animation.transitionProperty === 'transform');
+            serviceSlideTransition = transition;
+            const revealScrollbar = () => {
+              if (serviceSlideTransition === transition) copyTrack.classList.remove('is-sliding');
+            };
+            if (transition) transition.finished.then(revealScrollbar, revealScrollbar);
+            else revealScrollbar();
+          }
+        }
+        [...copyTrack.children].forEach((panel, index) => {
+          panel.inert = index !== activeCopyIndex();
+          panel.setAttribute('aria-hidden', String(panel.inert));
+        });
+      };
+
+      const buildSlide = (entry, index) => {
+        const node = document.createElement('article');
+        node.className = 'slide';
+        node.dataset.index = index;
+        if (entry.second) node.classList.add('slide--diptych');
+        if (activeGroup === 'about') node.classList.add('slide--about');
+        if (entry.step) { node.classList.add('slide--step'); node.dataset.step = entry.step; }
+        if (entry.contact) node.classList.add('slide--contact');
+        const isWork = activeGroup === 'work';
+        const quote = entry.testimonial;
+        if (isWork) node.classList.add('slide--work');
+        const testimonial = quote ? `<figure class="slide__testimonial"><blockquote>“${quote}”</blockquote>${entry.attribution ? `<figcaption>${entry.attribution}</figcaption>` : ''}</figure>` : '';
+        const firstMedia = entry.texture
+          ? '<div class="slide__media slide__media--woven" aria-hidden="true"></div>'
+          : `<div class="slide__media"><img src="${entry.image}" alt="${entry.alt}"${entry.contact ? ' draggable="false"' : ''} ${index ? 'loading="lazy"' : ''} decoding="async">${testimonial}</div>`;
+        const secondMedia = entry.second ? `<div class="slide__media"><img src="${entry.second}" alt="${entry.secondAlt ?? ''}" loading="lazy" decoding="async"></div>` : '';
+        const contact = entry.contact ? `<div class="slide__cta"><span>Begin a conversation.</span><a href="./quote.html">Contact the studio <b aria-hidden="true">↗</b></a></div>` : '';
+        const overlay = entry.principles ? '<div class="slide__feature" tabindex="0" role="region" aria-label="Design principles" inert><div class="principle-cards">' + entry.principles.map((item, cardIndex) =>
+          `<section class="principle-card"><button class="principle-card__toggle" type="button" aria-expanded="false" aria-controls="principle-copy-${cardIndex}"><span class="principle-card__title">${item.title}</span><span class="principle-card__tagline">${item.description}</span><span class="principle-card__icon" aria-hidden="true"></span></button><div class="principle-card__reveal" id="principle-copy-${cardIndex}" inert><div><div class="principle-card__content">${item.content}</div></div></div></section>`
+        ).join('') + '</div></div>' : '';
+        node.innerHTML = `${firstMedia}${secondMedia}<div class="slide__shade"></div>${contact}${overlay}${entry.short ? `<div class="slide__caption"><strong>${entry.short}</strong></div>` : ""}`;
+        if (isWork) {
+          const view = document.createElement('button');
+          view.type = 'button';
+          view.className = 'work-view';
+          view.innerHTML = '<span class="slide__open" aria-hidden="true">Open project ↗</span>';
+          view.tabIndex = -1;
+          view.setAttribute('aria-label', 'View ' + entry.short);
+          view.addEventListener('click', (event) => {
+            if (index === activeIndex && (event.detail === 0 || dragDistance < 8)) {
+              openProject(index);
+            }
+          });
+          node.append(view);
+        }
+        return node;
+      };
+
+      const renderTrack = () => {
+        track.innerHTML = '';
+        currentEntries().forEach((entry, index) => track.appendChild(buildSlide(entry, index)));
+        requestAnimationFrame(() => {
+          track.style.transform = `translate3d(${targetX()}px,0,0)`;
+          updateActiveSlides();
+        });
+      };
+
+      const renderCopy = (immediate = false) => {
+        const entry = currentEntries()[activeIndex];
+        const apply = () => {
+          returnHome.querySelector('img').src = activeGroup === 'work' ? '../assets/study10-rivington-marx-logo-white.png' : '../assets/study10-rivington-marx-logo.png';
+          root.style.setProperty('--accent', entry.accent);
+          leftRail.classList.toggle('has-horizontal-copy', usesHorizontalCopy());
+          leftRail.classList.toggle('is-contact', activeGroup === 'contact');
+          if (activeGroup === 'work') {
+            leftRail.style.setProperty('--rail-bg', entry.panel);
+            leftRail.style.setProperty('--rail-ink', 'var(--cream)');
+            leftRail.style.setProperty('--rail-muted', 'rgba(242,239,230,.58)');
+            leftRail.style.setProperty('--rail-line', 'rgba(242,239,230,.28)');
+          } else {
+            ['--rail-bg', '--rail-ink', '--rail-muted', '--rail-line'].forEach((property) => leftRail.style.removeProperty(property));
+          }
+          if (usesHorizontalCopy()) updateCopyTrack();
+          else {
+            title.innerHTML = entry.title;
+            description.textContent = entry.description;
+            meta.innerHTML = entry.contact ? `<ul class="contact-list" aria-label="Contact details"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://maps.app.goo.gl/zu8nsJPJ4UFvSqjD6">450 Lincoln Street, Suite 102<br>Denver, CO 80203</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:hello@rivingtonmarx.com">hello@rivingtonmarx.com</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.9a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3h2.9l1.4 4.7-2 1.7a13 13 0 0 0 7.3 7.3l1.7-2z"/></svg><a href="tel:+13032254448">Phone: 303-225-4448</a></li></ul>` : entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('');
+          }
+          counter.textContent = `${pad(activeIndex + 1)} — ${pad(currentEntries().length)}`;
+          progress.style.transform = `scaleX(${(activeIndex + 1) / currentEntries().length})`;
+          prev.disabled = activeIndex === 0;
+          next.disabled = activeIndex === currentEntries().length - 1;
+          copy.classList.remove('is-switching');
+          copyViewport.classList.remove('is-switching');
+        };
+        if (immediate || reduceMotion || usesHorizontalCopy()) apply();
+        else {
+          copy.classList.add('is-switching');
+          setTimeout(apply, 230);
+        }
+      };
+
+      const updateActiveSlides = () => {
+        [...track.children].forEach((slide, index) => {
+          const active = index === activeIndex;
+          slide.classList.toggle('is-active', active);
+          const feature = slide.querySelector('.slide__feature');
+          if (feature) feature.inert = !active;
+          const view = slide.querySelector('.work-view');
+          if (view) view.tabIndex = active ? 0 : -1;
+        });
+      };
+
+      const goTo = (index) => {
+        const max = currentEntries().length - 1;
+        const target = Math.max(0, Math.min(max, index));
+        if (target === activeIndex) return;
+        readingWheel = undefined;
+        copyEdgeScrolls = 0;
+        activeIndex = target;
+        track.style.transform = `translate3d(${targetX()}px,0,0)`;
+        updateActiveSlides();
+        renderCopy();
+        preloadNearby();
+      };
+
+      const setGroup = (name, index = 0) => {
+        if (!Object.hasOwn(groups, name)) return;
+        if (name === activeGroup) { goTo(index); return; }
+        clearTimeout(swapTimer);
+        readingWheel = undefined;
+        copyEdgeScrolls = 0;
+        stage.classList.add('is-swapping');
+        copy.classList.add('is-switching');
+        copyViewport.classList.add('is-switching');
+        activeGroup = name;
+        activeIndex = index;
+        servicesLink.classList.toggle('is-active', name === 'services');
+        navButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.group === name));
+        swapTimer = setTimeout(() => {
+          renderTrack();
+          renderCopy(true);
+          requestAnimationFrame(() => stage.classList.remove('is-swapping'));
+        }, reduceMotion ? 0 : 360);
+      };
+
+      const preloadNearby = () => {
+        [activeIndex - 1, activeIndex + 1].forEach((index) => {
+          const entry = currentEntries()[index];
+          if (entry) [entry.image, entry.second].filter(Boolean).forEach((src) => { const image = new Image(); image.src = src; });
+        });
+      };
+
+      const renderIndex = () => {
+        projectList.innerHTML = '';
+        indexCount.textContent = `${pad(groups.work.entries.length)} selected stories`;
+        groups.work.entries.forEach((entry, index) => {
+          const button = document.createElement('button');
+          button.className = `project-link${index === activeIndex && activeGroup === 'work' ? ' is-active' : ''}`;
+          button.type = 'button';
+          button.innerHTML = `<span class="project-link__no">${pad(index + 1)}</span><span class="project-link__title">${entry.short}</span><span class="project-link__type">${entry.tag.split('/')[1]}</span>`;
+          const preview = () => showIndexPreview(index);
+          button.addEventListener('mouseenter', preview);
+          button.addEventListener('focus', preview);
+          button.addEventListener('click', () => {
+            activeGroup = 'work';
+            activeIndex = index;
+            servicesLink.classList.remove('is-active');
+            navButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.group === 'work'));
+            renderTrack();
+            renderCopy(true);
+            enterSite();
+            setIndex(false);
+          });
+          projectList.appendChild(button);
+        });
+      };
+
+      let indexPreviewTimer;
+      const showIndexPreview = (index) => {
+        const entry = groups.work.entries[index];
+        const preview = indexPreviews[entry.short];
+        clearTimeout(indexPreviewTimer);
+        indexPreview.classList.add('is-changing');
+        indexPreviewTimer = setTimeout(() => {
+          indexImage.style.objectPosition = preview?.position ?? '';
+          indexImage.src = preview?.src ?? entry.image;
+          indexImage.alt = preview?.alt ?? entry.alt;
+          indexTitle.textContent = entry.short;
+          indexMeta.textContent = entry.tag;
+          indexPreview.classList.remove('is-changing');
+        }, reduceMotion ? 0 : 190);
+        [...projectList.children].forEach((item, itemIndex) => item.classList.toggle('is-active', itemIndex === index));
+      };
+
+      const setIndex = (open) => {
+        if (open) renderIndex();
+        indexOverlay.classList.toggle('is-open', open);
+        indexOverlay.setAttribute('aria-hidden', String(!open));
+        [indexButton, homeIndex].forEach(button => button.setAttribute('aria-expanded', String(open)));
+        if (open) { showIndexPreview(activeGroup === 'work' ? activeIndex : 0); indexClose.focus(); }
+        else (home.inert ? indexButton : homeIndex).focus();
+      };
+
+      const renderProjectGallery = () => {
+        const story = projectStories[openProjectIndex];
+        projectGalleryTrack.innerHTML = story.gallery.map(([src, alt, width, height], imageIndex) => `<figure class="project-gallery__slide${imageIndex === 0 ? ' is-active' : ''}"><img src="${src}" alt="${alt}" ${width ? `width="${width}" height="${height}"` : ''} ${imageIndex ? 'loading="lazy"' : ''} decoding="async"><span class="project-gallery__shade"></span></figure>`).join('');
+      };
+
+      const projectFactsMarkup = details => `<dl class="project-facts">${details.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+      const renderProjectStory = () => {
+        const story = projectStories[openProjectIndex];
+        if (story.facts) {
+          projectStoryTrack.innerHTML = `<section class="story-panel">
+            <h2>${story.title}</h2>
+            <div class="project-credits">
+              <p>${story.location}</p>
+              <p>${story.photographer}</p>
+            </div>
+            <h3 class="project-concept-title">${story.conceptLabel}</h3>
+            ${story.concept.map(paragraph => `<p>${paragraph}</p>`).join('')}
+          </section>
+          <section class="story-panel story-panel--facts">
+            ${projectFactsMarkup(story.facts)}
+            <p class="project-renovation">${story.renovation}</p>
+          </section>`;
+          return;
+        }
+        projectStoryTrack.innerHTML = story.chapters.map((chapter, chapterIndex) => `<section class="story-panel"><${chapterIndex ? 'h3' : 'h2'}>${chapter.title}</${chapterIndex ? 'h3' : 'h2'}>${chapter.copy.map(paragraph => `<p>${paragraph}</p>`).join('')}${chapter.details ? projectFactsMarkup(chapter.details) : ''}</section>`).join('');
+      };
+
+      const updateGallery = (index) => {
+        const total = projectStories[openProjectIndex].gallery.length;
+        galleryIndex = Math.max(0, Math.min(total - 1, index));
+        projectGalleryTrack.style.transform = `translate3d(0,${-(galleryIndex * 100)}%,0)`;
+        [...projectGalleryTrack.children].forEach((slide, slideIndex) => slide.classList.toggle('is-active', slideIndex === galleryIndex));
+        projectGalleryPosition.textContent = `${pad(galleryIndex + 1)} / ${pad(total)}`;
+        galleryPrev.disabled = galleryIndex === 0;
+        galleryNext.disabled = galleryIndex === total - 1;
+      };
+
+      const stepGalleryOnWheel = (event) => {
+        if (!projectView.classList.contains('is-open')) return;
+        event.preventDefault();
+        const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+        if (Math.abs(delta) < 8 || galleryWheelLock) return;
+        galleryWheelLock = true;
+        updateGallery(galleryIndex + (delta > 0 ? 1 : -1));
+        setTimeout(() => { galleryWheelLock = false; }, reduceMotion ? 50 : 780);
+      };
+
+      const openProject = (index) => {
+        openProjectIndex = index;
+        projectView.style.setProperty('--project-accent', groups.work.entries[index].accent);
+        galleryIndex = 0;
+        renderProjectGallery();
+        renderProjectStory();
+        projectStory.querySelector('.project-story__viewport').scrollTop = 0;
+        updateGallery(0);
+        projectView.classList.add('is-open');
+        projectView.setAttribute('aria-hidden', 'false');
+        projectClose.focus();
+      };
+
+      const closeProject = () => {
+        projectView.classList.remove('is-open');
+        projectView.setAttribute('aria-hidden', 'true');
+        track.querySelector('.slide.is-active .work-view')?.focus({ preventScroll: true });
+      };
+
+      prev.addEventListener('click', () => goTo(activeIndex - 1));
+      next.addEventListener('click', () => goTo(activeIndex + 1));
+      navButtons.forEach((button) => button.addEventListener('click', () => setGroup(button.dataset.group)));
+      indexButton.addEventListener('click', () => setIndex(true));
+      homeIndex.addEventListener('click', () => setIndex(true));
+      homeView.addEventListener('click', () => openHomeDestination('intro'));
+      homeBrand.addEventListener('click', () => homeMenu.showModal());
+      homeMenu.querySelector('.home-menu__close').addEventListener('click', () => homeMenu.close());
+      homeMenu.querySelectorAll('[data-destination]').forEach(button => {
+        button.addEventListener('click', () => openHomeDestination(button.dataset.destination));
+      });
+      returnHome.addEventListener('click', (event) => {
+        event.preventDefault();
+        home.classList.remove('is-away');
+        home.inert = false;
+        site.inert = true;
+        homeBrand.focus({ preventScroll: true });
+      });
+      indexClose.addEventListener('click', () => setIndex(false));
+      projectClose.addEventListener('click', closeProject);
+      galleryPrev.addEventListener('click', () => updateGallery(galleryIndex - 1));
+      galleryNext.addEventListener('click', () => updateGallery(galleryIndex + 1));
+      projectGallery.addEventListener('wheel', stepGalleryOnWheel, { passive: false });
+      const route = hash => {
+        const routeName = hash === '#point' ? 'about' : hash.slice(1);
+        if (routeName === 'portfolio') {
+          enterSite();
+          setIndex(true);
+          return true;
+        }
+        if (routeName.startsWith('services-')) {
+          const entries = groups.services.entries;
+          const service = routeName.slice('services-'.length);
+          const index = /^\d+$/.test(service)
+            ? [0, 2, 3, 4, 5, 6, 7, 1][Number(service)]
+            : entries.findIndex(entry => entry.slug === service);
+          if (index === undefined || index < 0) return false;
+          openHomeDestination('services', index);
+          return true;
+        }
+        const match = /^(intro|about|services)(?:-(\d+))?$/.exec(routeName);
+        if (match) {
+          const index = Number(match[2] || 0);
+          if (index >= groups[match[1]].entries.length) return false;
+          openHomeDestination(match[1], index);
+          return true;
+        }
+        if (Object.hasOwn(groups, routeName)) {
+          openHomeDestination(routeName);
+          return true;
+        }
+        return false;
+      };
+      site.addEventListener('click', event => {
+        const toggle = event.target.closest('.principle-card__toggle');
+        if (toggle) {
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(expand));
+          toggle.nextElementSibling.inert = !expand;
+          const feature = toggle.closest('.slide__feature');
+          feature.classList.toggle('has-open-card', !!feature.querySelector('.principle-card__toggle[aria-expanded="true"]'));
+          return;
+        }
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!route(link.getAttribute('href'))) return;
+        event.preventDefault();
+        servicesMenu.open = false;
+      });
+      document.addEventListener('click', event => {
+        if (!services.contains(event.target)) servicesMenu.open = false;
+      });
+      site.addEventListener('wheel', (event) => {
+        if (event.ctrlKey || event.target.closest('.services-menu')) return;
+        if (!usesHorizontalCopy() || projectView.classList.contains('is-open') || indexOverlay.classList.contains('is-open')) return;
+        const deltaMode = event.deltaMode;
+        const vertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
+        const delta = vertical ? event.deltaY : event.deltaX;
+        const scrollArea = event.target.closest('.slide__feature, .copy-panel--service, .copy-panel--about');
+        const readingCopy = vertical && delta !== 0 && scrollArea?.matches('.copy-panel--service-detail, .copy-panel--about');
+        if (!readingCopy) copyEdgeScrolls = 0;
+        if (vertical && scrollArea) {
+          const { scrollTop, scrollHeight, clientHeight } = scrollArea;
+          const canScroll = delta < 0 ? scrollTop > 0 : scrollTop + clientHeight < scrollHeight - 1;
+          if (readingCopy) {
+            const direction = Math.sign(delta);
+            if (canScroll || Math.sign(copyEdgeScrolls) !== direction) copyEdgeScrolls = 0;
+            if (canScroll) return;
+            event.preventDefault();
+            if ((deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(delta) < 8) || sectionWheelLock) return;
+            if (copyEdgeScrolls === 0) copyEdgeScrollStartedAt = event.timeStamp;
+            copyEdgeScrolls += direction;
+            // A single burst of wheel events can arrive before the reader notices the edge.
+            if (Math.abs(copyEdgeScrolls) < copyScrollsToChangeSlide ||
+                event.timeStamp - copyEdgeScrollStartedAt < copyEdgeScrollDuration) return;
+            copyEdgeScrolls = 0;
+          }
+          const isReading = delta > 0 && scrollArea.classList.contains('has-open-card');
+          if (isReading) {
+            // Momentum events belong to the gesture that reached the bottom.
+            const freshGesture = readingWheel?.area === scrollArea &&
+              event.timeStamp - readingWheel.time > wheelGestureGap;
+            readingWheel = { area: scrollArea, time: event.timeStamp };
+            if (!canScroll && !freshGesture) {
+              event.preventDefault();
+              return;
+            }
+          } else {
+            readingWheel = undefined;
+          }
+          if (canScroll) return;
+        } else {
+          readingWheel = undefined;
+        }
+        if (!readingCopy && Math.abs(delta) < 8) return;
+        event.preventDefault();
+        if (sectionWheelLock) return;
+        sectionWheelLock = true;
+        goTo(activeIndex + (delta > 0 ? 1 : -1));
+        setTimeout(() => { sectionWheelLock = false; }, reduceMotion ? 50 : 760);
+      }, { passive: false });
+
+      track.addEventListener('pointerdown', (event) => {
+        if (activeGroup === 'contact' || event.target.closest('.slide__feature')) return;
+        dragging = true;
+        dragDistance = 0;
+        dragStart = event.clientX;
+        dragBase = targetX();
+        track.classList.add('is-dragging');
+      });
+      track.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const delta = event.clientX - dragStart;
+        dragDistance = Math.abs(delta);
+        if (dragDistance > 8 && !track.hasPointerCapture(event.pointerId)) track.setPointerCapture(event.pointerId);
+        track.style.transform = `translate3d(${dragBase + delta}px,0,0)`;
+      });
+      const endDrag = (event) => {
+        if (!dragging) return;
+        const delta = event.clientX - dragStart;
+        dragging = false;
+        track.classList.remove('is-dragging');
+        if (Math.abs(delta) > 70) goTo(activeIndex + (delta < 0 ? 1 : -1));
+        else track.style.transform = `translate3d(${targetX()}px,0,0)`;
+        setTimeout(() => { dragging = false; }, 30);
+      };
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+
+      addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          if (servicesMenu.open) {
+            servicesMenu.open = false;
+            servicesMenu.querySelector('summary').focus();
+            return;
+          }
+          if (projectView.classList.contains('is-open')) closeProject();
+          else if (indexOverlay.classList.contains('is-open')) setIndex(false);
+        }
+        if (projectView.classList.contains('is-open')) {
+          if (projectStory.contains(event.target)) return;
+          if (event.key === 'ArrowUp') updateGallery(galleryIndex - 1);
+          if (event.key === 'ArrowDown') updateGallery(galleryIndex + 1);
+          return;
+        }
+        if (home.inert && !projectView.classList.contains('is-open') && !indexOverlay.classList.contains('is-open')) {
+          if (event.key === 'ArrowLeft') goTo(activeIndex - 1);
+          if (event.key === 'ArrowRight') goTo(activeIndex + 1);
+        }
+      });
+      addEventListener('resize', () => { track.style.transform = `translate3d(${targetX()}px,0,0)`; });
+
+      const homePhotos = [...homeView.querySelectorAll('img')];
+      const homeProgress = document.querySelector('.home-progress');
+      const homeTicks = projectStories.map(() => homeProgress.appendChild(document.createElement('span')));
+      let homeProject = projectStories.length - 1;
+      let homeLoading = false;
+      const homeVisible = () => !home.inert && !homeMenu.open && !document.hidden && !indexOverlay.classList.contains('is-open');
+      const markHomeProject = () => {
+        homeTicks.forEach((tick, index) => tick.classList.toggle('is-current', index === homeProject));
+      };
+      markHomeProject();
+
+      if (!reduceMotion) setInterval(async () => {
+        if (homeLoading || !homeVisible()) return;
+        homeLoading = true;
+        const nextProject = (homeProject + 1) % projectStories.length;
+        const entry = groups.work.entries[nextProject];
+        const gallery = projectStories[nextProject].gallery;
+        const cover = indexPreviews[entry.short]?.src ?? gallery[0][0];
+        const pair = [cover, gallery.find(([src]) => src !== cover)[0]];
+        try {
+          const images = await Promise.all(pair.map(async src => {
+            const image = new Image();
+            image.src = src;
+            await image.decode();
+            return image;
+          }));
+          if (homeVisible()) {
+            homePhotos.forEach((photo, index) => {
+              const outgoing = photo.cloneNode();
+              outgoing.classList.add('home-photo-outgoing');
+              outgoing.classList.toggle('home-photo-outgoing--right', index === 1);
+              outgoing.removeAttribute('fetchpriority');
+              homeView.append(outgoing);
+              photo.src = images[index].src;
+              const fade = outgoing.animate([{ opacity: 1 }, { opacity: 0 }], {
+                duration: 2400,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+              });
+              fade.finished.then(() => outgoing.remove(), () => outgoing.remove());
+            });
+            homeProject = nextProject;
+            markHomeProject();
+          }
+        } catch {
+          homeProject = nextProject;
+          markHomeProject();
+        } finally {
+          homeLoading = false;
+        }
+      }, 4000);
+
+      renderTrack();
+      renderCopy(true);
+      preloadNearby();
+
+      route(location.hash);
+    })();
+  </script>
+</body>
+</html>
