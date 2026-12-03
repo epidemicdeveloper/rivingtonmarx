@@ -22,3 +22,15 @@ All ten prototype paths render through `src/app/[[...segments]]/page.tsx`. `src/
 ## Portfolio posts
 
 The homepage still renders the original Work deck, Portfolio Index and project-story overlays through `getPresentation` and `public/presentation/index.js`. In the migrated WordPress model, the home GraphQL response supplies Portfolio posts in editorial order, and Next.js uses each post for its matching Work card, index preview and project gallery together. See [the ACF field map](ACF_FIELD_MAP.md) for field ownership and migration.
+
+## Shared navigation
+
+- `wordpress/navigation-seed.json` is generated from the homepage prototype by `scripts/extract-prototype.mjs`. It lists starter menu items and the legacy page ACF keys hidden after setup. The legacy definitions and stored values remain available for rollback.
+- `wordpress/includes/navigation.php` exposes the selected native menu through `RivingtonNavigation`. `src/lib/wordpress/content.ts` validates and caches it with the shared content tag. Published WordPress Page menu items resolve to their frontend paths.
+- `src/content/navigation.ts` renders the same menu into the prototype stage and homepage dialog, and adds it to standard pages. Quote retains its contextual navigation. On installations without the new menu, the earlier page templating remains available.
+
+## About and team routes
+
+`src/content/about.ts` maps the five approved About URLs to the original homepage About strip. `src/app/[[...segments]]/page.tsx` checks each actual WordPress page for visibility and metadata, then opens the corresponding slide in the existing homepage presentation. The biography, portraits, and adjacent images continue to come from Home’s stable ACF fields. No new layouts or duplicate biography inputs are required.
+
+WordPress supplies the About parent and four opted-in child Pages. Use **Tools → About Pages** to check and prepare the missing draft records after the plugin update. Existing regular WordPress menu items resolve child slugs through their page hierarchy.

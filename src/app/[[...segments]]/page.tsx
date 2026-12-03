@@ -1,12 +1,16 @@
 /* eslint-disable @next/next/no-css-tags, @next/next/no-html-link-for-pages -- The prototype uses page-scoped styles and document-scoped interactions, so navigation loads a fresh document. */
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getPage, getRedirect } from '@/lib/wordpress/content';
+import { getNavigation, getPage, getRedirect } from '@/lib/wordpress/content';
 import { getDraftId } from '@/lib/wordpress/preview';
 import { getPageMetadata, getPageSchema } from '@/lib/wordpress/seo';
 import { getPresentation } from '@/content/presentation';
+import { aboutAlias, aboutSlide } from '@/content/about';
+import { renderNavigation } from '@/content/navigation';
 import { richText } from '@/content/rich-text';
 import { quoteDelivery } from '@/lib/quote';
+import navigationSeed from '../../../wordpress/navigation-seed.json';
 
 type Props = { params: Promise<{ segments?: string[] }> };
 
@@ -22,7 +26,7 @@ const legacy = new Map<string, string>([
 async function resolvePage(params: Props['params']) {
   const { segments = [] } = await params;
   const path = `/${segments.map(segment => encodeURIComponent(segment).replace(/%[\dA-F]{2}/g, value => value.toLowerCase())).join('/')}`;
-  const alias = legacy.get(path);
+  const alias = legacy.get(path) ?? aboutAlias(segments);
   if (alias) permanentRedirect(alias);
   const draftId = await getDraftId(path);
   const page = await getPage(path, draftId);
@@ -41,12 +45,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StudioPage({ params }: Props) {
   const { page, draft } = await resolvePage(params);
-  const schema = await getPageSchema(page, draft);
-  const template = getPresentation(page.sourceKey, page.fields, page.portfolio);
-  const index = page.sourceKey === 'index';
+  const requestedAboutSlide = aboutSlide(page.path);
+  const [schema, navigation, home] = await Promise.all([
+    getPageSchema(page, draft),
+    page.sourceKey === 'quote' ? null : getNavigation(),
+    requestedAboutSlide === undefined ? null : getPage('/'),
+  ]);
+  const aboutIndex = home ? requestedAboutSlide : undefined;
+  const layout = home ?? page;
+  const menus = home ? navigation ?? navigationSeed.items : navigation;
+  const template = getPresentation(layout.sourceKey, layout.fields, layout.portfolio,
+    menus === null ? undefined : { items: menus, path: page.path }, home ? page.title : undefined);
+  const index = layout.sourceKey === 'index';
   const hasServiceHeader = services.includes(page.sourceKey) || page.sourceKey === 'press';
-  const stylesheet = hasServiceHeader ? 'service-detail' : page.sourceKey;
-  const script = hasServiceHeader ? 'service-detail' : page.sourceKey;
+  const stylesheet = hasServiceHeader ? 'service-detail' : layout.sourceKey;
+  const script = stylesheet;
   const quoteOnline = page.sourceKey === 'quote' && Boolean(quoteDelivery());
 
   return <>
@@ -59,16 +72,20 @@ export default async function StudioPage({ params }: Props) {
       {page.sourceKey === 'press' && <link rel="stylesheet" href="/presentation/press.css" precedence="press" />}
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
       <link rel="stylesheet" href={`/presentation/${index ? 'mobile-home' : 'mobile-detail'}.css`} precedence="responsive" />
-      <div className="presentation" data-template={page.sourceKey} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
-      {index && <noscript><nav className="static-navigation" aria-label="Studio pages">
+      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
+      {index && menus !== null && <noscript>
+        <div className="static-navigation" dangerouslySetInnerHTML={{ __html: renderNavigation(menus, page.path, 'standard') }} />
+      </noscript>}
+      {index && menus === null && <noscript><nav className="static-navigation" aria-label="Studio pages">
         {services.map(service => <a key={service} href={`/services/${service}`}>{service.replaceAll('-', ' ')}</a>)}
         <a href="/press">Press</a><a href="/reviews">Reviews</a><a href="/quote">Get a quote</a>
       </nav></noscript>}
       {template.data && <script id="presentation-data" type="application/json" dangerouslySetInnerHTML={{ __html: template.data }} />}
-      {/* Classic deferred scripts preserve the prototype's document-scoped interaction model. */}
-      <script src={`/presentation/${script}.js`} defer />
+      {/* The prototype mutates the rendered document, so wait for React hydration. */}
+      <Script src={`/presentation/${script}.js`} strategy="afterInteractive" />
     </> : <>
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
+      <header dangerouslySetInnerHTML={{ __html: renderNavigation(navigation ?? navigationSeed.items, page.path, 'standard') }} />
       <main className="standard-page">
         <a href="/">Rivington Marx Interiors</a>
         <h1>{page.fields.find(field => field.key === 'heading')?.value || page.title}</h1>

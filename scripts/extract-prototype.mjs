@@ -1,6 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
-import { parse, serialize } from 'parse5';
+import { parse, parseFragment, serialize } from 'parse5';
 
 const read = (path) => readFile(path, 'utf8');
 const writeJson = (path, object) => writeFile(path, `${JSON.stringify(object, null, 2)}\n`);
@@ -154,6 +154,55 @@ function extractPortfolio({ groups, projectStories, indexPreviews }, homeFields)
   });
 }
 
+function extractNavigation(templates, homeFields) {
+  const legacyFields = {};
+  for (const [source, template] of Object.entries(templates)) {
+    // The quote's enquiry back link and social links are contextual.
+    const fields = [...template.html.matchAll(/<nav class="(?:stage-nav|home-menu__links)"[^>]*>[\s\S]*?<\/nav>/g)]
+      .flatMap(([nav]) => [...nav.matchAll(/\{\{(field_\d+)\}\}/g)].map(([, key]) => key));
+    if (source === 'index') {
+      const homeAction = /<button class="index-button home-index"[^>]*>[\s\S]*?<\/button>/.exec(template.html)?.[0] ?? '';
+      fields.push(...[...homeAction.matchAll(/\{\{(field_\d+)\}\}/g)].map(([, key]) => key));
+    }
+    if (fields.length) legacyFields[source] = [...new Set(fields)].sort();
+  }
+
+  const fields = new Map(homeFields.map(field => [field.key, field.value]));
+  const slot = value => /^\{\{(field_\d+)\}\}$/.exec(value?.trim() ?? '')?.[1];
+  const resolve = value => fields.get(slot(value)) ?? value;
+  const elementChildren = node => node.childNodes.filter(child => child.tagName);
+  function byClass(node, name) {
+    if (hasClass(node, name)) return node;
+    return (node.childNodes ?? []).map(child => byClass(child, name)).find(Boolean);
+  }
+  function link(node, role = null, anchor) {
+    const label = text(node).trim();
+    const href = get(node, 'href');
+    const target = anchor ?? resolve(href);
+    return {
+      label: resolve(label),
+      href: target.startsWith('#') ? '/' + target : target,
+      role,
+      legacy: { label: slot(label), href: slot(href) },
+    };
+  }
+  const home = parseFragment(templates.index.html);
+  const stage = byClass(home, 'stage-nav');
+  const items = elementChildren(byClass(stage, 'nav-list')).map(node => {
+    if (hasClass(node, 'services-menu')) {
+      return {
+        ...link(find(node, 'a'), 'services'),
+        children: elementChildren(byClass(node, 'services-menu__choices')).map(child => link(child)),
+      };
+    }
+    const role = get(node, 'data-group');
+    return link(node, role, role && '/#' + role);
+  });
+  const [portfolio, quote] = elementChildren(byClass(stage, 'stage-actions'));
+  items.push(link(portfolio, 'portfolio', '/#portfolio'), link(quote, 'quote'));
+  return { items, legacyFields };
+}
+
 export async function extractPrototype() {
   await mkdir('src/content', {recursive: true});
   await mkdir('wordpress', {recursive: true});
@@ -181,9 +230,9 @@ export async function extractPrototype() {
   }
   await writeJson('src/content/templates.json', templates);
   await writeJson('wordpress/content-seed.json', {pages});
-  await writeJson('wordpress/portfolio-seed.json', {
-    projects: extractPortfolio(templates.index.homeData, pages.find(page => page.sourceKey === 'index').fields),
-  });
+  const homeFields = pages.find(page => page.sourceKey === 'index').fields;
+  await writeJson('wordpress/portfolio-seed.json', { projects: extractPortfolio(templates.index.homeData, homeFields) });
+  await writeJson('wordpress/navigation-seed.json', extractNavigation(templates, homeFields));
 }
 
 await extractPrototype();

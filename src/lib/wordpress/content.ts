@@ -2,8 +2,11 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
+import type { NavigationItem, NavigationLink } from "@/content/navigation";
+import { aboutRoutes } from "@/content/about";
 
 import fixture from "../../../wordpress/content-seed.json";
+import navigationSeed from "../../../wordpress/navigation-seed.json";
 import portfolioSeed from "../../../wordpress/portfolio-seed.json";
 import { wordpressAuthorization, wordpressGraphql } from "./config";
 import { sitePath } from "./paths";
@@ -74,6 +77,12 @@ const REDIRECT_QUERY = /* GraphQL */ `
   }
 `;
 
+const NAVIGATION_QUERY = /* GraphQL */ `
+  query RivingtonNavigation {
+    rivingtonNavigation { label href role children { label href } }
+  }
+`;
+
 class WordPressSchemaError extends Error {
   constructor(operation: string) {
     super(`The WordPress response for ${operation} did not match the site schema.`);
@@ -81,6 +90,7 @@ class WordPressSchemaError extends Error {
 }
 
 class PortfolioSchemaUnavailable extends Error {}
+class NavigationSchemaUnavailable extends Error {}
 
 async function execute(
   endpoint: string,
@@ -103,6 +113,10 @@ async function execute(
   if (query === HOME_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
       payload.errors.every(error => /^Cannot query field "portfolio" on type "RivingtonPage"\./.test(String(record(error)?.message)))) {
     throw new PortfolioSchemaUnavailable();
+  }
+  if (query === NAVIGATION_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
+      payload.errors.every(error => /^Cannot query field "rivingtonNavigation" on type "[^"]+"\./.test(String(record(error)?.message)))) {
+    throw new NavigationSchemaUnavailable();
   }
   if (!data || (Array.isArray(payload?.errors) && payload.errors.length)) {
     throw new WordPressSchemaError(operationName);
@@ -177,6 +191,40 @@ function positiveDimension(value: unknown): number | undefined {
 
 const sharedCache = { tags: [CONTENT_TAG], revalidate: CONTENT_REVALIDATE_AFTER };
 
+function normalizeNavigationLink(value: unknown): NavigationLink {
+  const link = record(value);
+  if (typeof link?.label !== "string" || typeof link.href !== "string") {
+    throw new WordPressSchemaError("RivingtonNavigation");
+  }
+  return { label: link.label, href: link.href };
+}
+
+const readNavigation = unstable_cache(async (endpoint: string): Promise<NavigationItem[] | null> => {
+  const data = await execute(endpoint, "RivingtonNavigation", NAVIGATION_QUERY, {});
+  const items = data.rivingtonNavigation;
+  if (items === null) return null;
+  if (!Array.isArray(items)) throw new WordPressSchemaError("RivingtonNavigation");
+  return items.map(item => {
+    const entry = record(item);
+    const link = normalizeNavigationLink(entry);
+    if (!entry || (entry.role != null && typeof entry.role !== "string") || !Array.isArray(entry.children)) {
+      throw new WordPressSchemaError("RivingtonNavigation");
+    }
+    return { ...link, role: entry.role, children: entry.children.map(normalizeNavigationLink) };
+  });
+}, ["rivington-website-navigation"], sharedCache);
+
+export const getNavigation = cache(async () => {
+  const endpoint = wordpressGraphql();
+  if (!endpoint) return navigationSeed.items;
+  try {
+    return await readNavigation(endpoint.href);
+  } catch (error) {
+    if (!(error instanceof NavigationSchemaUnavailable)) throw error;
+    return null;
+  }
+});
+
 async function readPage(endpoint: string, path: string, draftId: number | null = null) {
   const variables = { path, draftId };
   const draft = draftId !== null;
@@ -238,7 +286,9 @@ export const getPage = cache(async (requestedPath: string, draftId?: number): Pr
   if (!endpoint) {
     if (draftId !== undefined) return null;
     const page = fixture.pages.find((entry) => sitePath(entry.path) === path);
-    return page ? { ...page, path, databaseId: 0, portfolio: path === "/" ? portfolioSeed.projects : undefined } : null;
+    if (page) return { ...page, path, databaseId: 0, portfolio: path === "/" ? portfolioSeed.projects : undefined };
+    const about = aboutRoutes.find(route => route.path === path);
+    return about ? { ...about, databaseId: 0, sourceKey: "standard", fields: [], description: "" } : null;
   }
 
   if (draftId === undefined) return readPublishedPage(endpoint.href, path);

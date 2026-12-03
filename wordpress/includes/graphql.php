@@ -80,7 +80,7 @@ function register_graphql_types(): void {
                 if (!$post instanceof \WP_Post || !in_array($post->post_status, ['draft', 'pending', 'private', 'publish', 'future'], true)) {
                     return null;
                 }
-                if (page_path($post) !== $path) {
+                if (page_path($post, true) !== $path) {
                     return null;
                 }
             } else {
@@ -139,12 +139,16 @@ function published_page_at_path(string $path): ?\WP_Post {
         }
         $args = ['meta_query' => [['key' => SOURCE_META, 'value' => $home_key]]];
     } else {
-        $args = ['name' => basename($path)];
+        $args = ['post_name__in' => [basename($path)]];
     }
 
+    $standard = null;
     foreach (published_pages($args) as $post) {
         if (page_path($post) === $path) {
-            return $post;
+            if (source_key($post->ID) !== 'standard') {
+                return $post;
+            }
+            $standard ??= $post;
         }
     }
     foreach (content_definitions() as $source => $definition) {
@@ -158,7 +162,7 @@ function published_page_at_path(string $path): ?\WP_Post {
         }
         break;
     }
-    return null;
+    return $standard;
 }
 
 function graphql_page(\WP_Post $post, string $path, bool $preview = false): array {

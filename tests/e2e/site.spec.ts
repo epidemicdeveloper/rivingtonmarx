@@ -8,6 +8,9 @@ const sizes = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560, 3440, 3840
 test('all pages load with one primary heading, active content and intact media', async ({ page, browserName }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error' && /hydrat/i.test(message.text())) errors.push(message.text());
+  });
   page.on('response', response => {
     if (response.status() >= 400 && new URL(response.url()).pathname.startsWith('/assets/')) errors.push(response.url());
   });
@@ -135,9 +138,13 @@ test('no-script navigation exposes studio pages', async ({ browser }) => {
   try {
     const page = await context.newPage();
     await page.goto('/');
-    const nav = page.getByRole('navigation', { name: 'Studio pages' });
+    const nav = page.locator('.static-navigation');
     await nav.getByRole('link', { name: 'Press' }).click();
     await expect(page).toHaveURL(/\/press$/);
+    await page.goto('/');
+    await nav.locator('summary').click();
+    await nav.getByRole('link', { name: 'Interior Design', exact: true }).click();
+    await expect(page).toHaveURL(/\/services\/interior-design$/);
   } finally {
     await context.close();
   }

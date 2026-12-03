@@ -75,3 +75,41 @@ WordPress Bulk Edit confirmed ten published Portfolio posts. The migration scree
 Compared 390 public fields and 160 image placements with the original homepage. All images and all but one text field matched. Beyond the Pale field 106 has a saved testimonial attribution ending in `reviewv2`, where the prototype version ends in `review`. That editorial value was preserved.
 
 The local Next.js production build rendered the anonymous public payload without draft mode or browser errors. Chromium verified ten Work cards, opened every gallery, matched all ten gallery counts to the prototype, and advanced each gallery to its second image. The temporary public-content test endpoint and snapshot were removed. The public rivingtonmarx.com homepage still shows its existing frontend. This task did not deploy Next.js to the public domain.
+
+## GitHub-backed Vercel Preview
+
+The local riv2 source was staged without dotenv files, credentials, generated builds, import archives, or QA output. Commit `1dfb2906cc78093a1ead957d76c555990a54d916` was pushed to `preview/riv2-wordpress` in the existing GitHub repository. Vercel built it as a protected Preview.
+
+The hosted homepage plus all nine other routes, the homepage interaction script, the logo, and robots.txt returned HTTP 200 through authenticated Vercel access. The homepage payload contained all ten Work cards, ten index previews, the expected gallery lengths, and 142 WP Engine gallery image URLs. The preview returned noindex and its robots.txt disallows crawling. These hosted checks validate the responses and data. The browser interaction suite was run in the earlier local production build.
+
+## Central website navigation
+
+Production build, lint, and typecheck passed. Both production-mode Node integration tests passed, including shared menu edits, item order, dropdowns, current-page state, unsafe URL rejection, cache invalidation, old-plugin fallback, and browser interactions with optional navigation items removed. Isolated WordPress with ACF and WPGraphQL passed 15 navigation assertions, including idempotent setup, existing-menu preservation, published Page mappings, slug changes, and preservation of legacy ACF values. PHP lint passed.
+
+The original page seed and template files remain byte-identical to their approved conversion inputs. The demo renders the starter central menu. Fresh desktop and mobile captures for Home, Architectural Design and Press matched their earlier implementation above the 20/255 tolerance. The Home menu and intro states also matched. The maximum measured Reviews difference was 0.0284% of pixels.
+
+The version 1.2.0 plugin ZIP was validated locally. The update was not deployed to WP Engine or the Vercel Preview during this implementation.
+
+The centralized demo passed the Chromium Work, gallery, route, keyboard, and touch checks. A separate Chromium run with JavaScript disabled verified Press navigation and opening the native Services submenu to reach Interior Design.
+
+The final full centralized-demo Chromium run passed 7 of 7 tests after the no-script viewport fix.
+
+## Website Navigation editor on a block theme
+
+The WordPress native menu screen checks menu or widget theme support after its load hook. Rivington Headless 1.2.1 declares menu support for an authorized request to the existing Website Navigation menu editor. The hook does not run on the public frontend. No menu records or settings are rewritten.
+
+The core-hook regression passed five cases, covering the configured menu, an unrelated menu, an unauthorized user, a malformed menu selector, and a request without a selected menu. PHP lint, Next.js typecheck, lint, build, and both integration tests passed. The version 1.2.1 ZIP was tested for integrity. WP Engine installation was not performed.
+The fresh isolated Chromium run passed all seven tests, including no-script navigation. The first run reused port 3055 and failed the no-script check before the isolated rerun.
+
+## Prototype script hydration timing
+
+The prototype scripts now load with Next.js `afterInteractive`. They previously could change the server-rendered presentation and document accent before React hydrated. Chromium in Next.js development mode returned HTTP 200 with React scripts delayed 700 ms, zero hydration or page errors, and functional Work and gallery navigation. The production build, typecheck, lint, two integration tests, and all seven Chromium E2E tests passed. The route sweep now treats hydration console errors as failures. This fix is local.
+
+## About page hierarchy and prototype routes
+
+The development WP Engine GraphQL query returned no published pages for the About parent or four profile slugs. The 1.3.0 plugin adds an idempotent draft setup and resolves opted-in child Pages through their real WordPress ancestors. Isolated WordPress, ACF and WPGraphQL verified 16 assertions covering draft creation, parentage, idempotence, exact public paths, authenticated preview, sitemap discovery, and draft or password-protected ancestor access. PHP lint and the plugin ZIP integrity check passed.
+
+The local Next.js build, lint, typecheck, and both Node integration tests passed. Manual HTTP checks confirmed URL-encoded profile names and uppercase slugs redirect to the known canonical route, a canonical profile returns 200, and unknown profiles return 404. No changes were made to WP Engine or the Vercel Preview.
+
+Compared the five direct About routes with their legacy prototype About slide states in Chromium at 1440 and 390 CSS pixels. Seven of ten captures matched at the 20/255 comparison threshold. Remaining differences were confined to image rasterization or crops with the same page geometry: About intro mobile 1.0879%, Chandra desktop 0.5265%, and Chandra mobile 2.0999% of pixels.
+The final Chromium suite passed 9 of 9 tests, including the direct About routes, matching title and portrait, stage controls, legacy hash links, redirects, mobile layout, and unknown profile handling.

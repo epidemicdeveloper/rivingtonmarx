@@ -8,8 +8,10 @@
         return decoder.value;
       };
       const hasWork = groups.work.entries.length > 0;
-      let activeGroup = hasWork ? 'work' : 'intro';
-      let activeIndex = 0;
+      const aboutSlide = Number(document.querySelector('.presentation')?.dataset.aboutSlide ?? -1);
+      const directAbout = Number.isInteger(aboutSlide) && aboutSlide >= 0 && aboutSlide < groups.about.entries.length;
+      let activeGroup = directAbout ? 'about' : hasWork ? 'work' : 'intro';
+      let activeIndex = directAbout ? aboutSlide : 0;
       let dragStart = 0;
       let dragBase = 0;
       let dragDistance = 0;
@@ -45,22 +47,22 @@
       indexOverlay.setAttribute('role', 'dialog');
       indexOverlay.setAttribute('aria-modal', 'true');
       indexOverlay.setAttribute('aria-label', 'Project index');
-      const indexButton = document.querySelector('.stage-nav .index-button');
+      const indexButton = document.querySelector('.stage-nav button.index-button');
       const home = document.querySelector('.study-home');
       const homeView = document.querySelector('.home-view');
       const homeBrand = document.querySelector('.home-brand');
       const homeLearn = document.querySelector('.home-learn');
-      const services = document.querySelector('.services-menu');
-      const servicesMenu = services.querySelector('details');
-      services.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') servicesMenu.open = true;
-      });
-      services.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) {
-          servicesMenu.open = false;
-        }
-      });
-      const servicesLink = document.querySelector('.services-menu__link');
+      const services = document.querySelector('.services-menu:not(.navigation-submenu)');
+      const servicesMenu = services?.querySelector('details');
+      if (servicesMenu) {
+        services.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') servicesMenu.open = true;
+        });
+        services.addEventListener('pointerleave', event => {
+          if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) servicesMenu.open = false;
+        });
+      }
+      const servicesLink = services?.querySelector('.services-menu__link');
       const hideHomeLearn = () => { homeLearn.hidden = true; };
       homeView.addEventListener('pointermove', event => {
         if (event.pointerType !== 'mouse') return;
@@ -69,7 +71,7 @@
         homeLearn.hidden = false;
       });
       homeView.addEventListener('pointerleave', hideHomeLearn);
-      const homeIndex = document.querySelector('.home-index');
+      const homeIndex = document.querySelector('button.home-index');
       const homeMenu = document.querySelector('.home-menu');
       const returnHome = document.querySelector('.left-rail .brand');
       const enterSite = () => {
@@ -84,7 +86,7 @@
         setGroup(group, index);
         enterSite();
         const navTarget = navButtons.find(button => button.dataset.group === group);
-        (navTarget ?? (group === 'services' ? servicesLink : viewport)).focus({ preventScroll: true });
+        (navTarget ?? (group === 'services' ? servicesLink : null) ?? viewport).focus({ preventScroll: true });
       };
       const indexClose = document.querySelector('.index-close');
       const projectList = document.querySelector('.project-list');
@@ -308,7 +310,7 @@
         copyViewport.classList.add('is-switching');
         activeGroup = name;
         activeIndex = index;
-        servicesLink.classList.toggle('is-active', name === 'services');
+        servicesLink?.classList.toggle('is-active', name === 'services');
         navButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.group === name));
         swapTimer = setTimeout(() => {
           renderTrack();
@@ -338,7 +340,7 @@
           button.addEventListener('click', () => {
             activeGroup = 'work';
             activeIndex = index;
-            servicesLink.classList.remove('is-active');
+            servicesLink?.classList.remove('is-active');
             navButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.group === 'work'));
             renderTrack();
             renderCopy(true);
@@ -380,9 +382,9 @@
           home.inert = home.dataset.indexWasActive !== 'true' || home.classList.contains('is-away');
           site.inert = !home.inert;
         }
-        [indexButton, homeIndex].forEach(button => button.setAttribute('aria-expanded', String(open)));
+        [indexButton, homeIndex].forEach(button => button?.setAttribute('aria-expanded', String(open)));
         if (open) { showIndexPreview(activeGroup === 'work' ? activeIndex : 0); focusOpenedDialog(indexOverlay, indexClose); }
-        else (home.inert ? indexButton : homeIndex).focus();
+        else ((home.inert ? indexButton : homeIndex) ?? viewport).focus();
       };
 
       const renderProjectGallery = () => {
@@ -458,8 +460,8 @@
       prev.addEventListener('click', () => goTo(activeIndex - 1));
       next.addEventListener('click', () => goTo(activeIndex + 1));
       navButtons.forEach((button) => button.addEventListener('click', () => setGroup(button.dataset.group)));
-      indexButton.addEventListener('click', () => setIndex(true));
-      homeIndex.addEventListener('click', () => setIndex(true));
+      indexButton?.addEventListener('click', () => setIndex(true));
+      homeIndex?.addEventListener('click', () => setIndex(true));
       homeView.addEventListener('click', () => openHomeDestination('intro'));
       homeBrand.addEventListener('click', () => homeMenu.showModal());
       homeMenu.querySelector('.home-menu__close').addEventListener('click', () => homeMenu.close());
@@ -467,6 +469,7 @@
         button.addEventListener('click', () => openHomeDestination(button.dataset.destination));
       });
       returnHome.addEventListener('click', (event) => {
+        if (directAbout) return;
         event.preventDefault();
         home.classList.remove('is-away');
         home.inert = false;
@@ -509,6 +512,14 @@
         }
         return false;
       };
+      homeMenu.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (route(link.getAttribute('href'))) {
+          event.preventDefault();
+          if (homeMenu.open) homeMenu.close();
+        }
+      });
       site.addEventListener('click', event => {
         const toggle = event.target.closest('.principle-card__toggle');
         if (toggle) {
@@ -523,10 +534,10 @@
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (!route(link.getAttribute('href'))) return;
         event.preventDefault();
-        servicesMenu.open = false;
+        if (servicesMenu) servicesMenu.open = false;
       });
       document.addEventListener('click', event => {
-        if (!services.contains(event.target)) servicesMenu.open = false;
+        if (servicesMenu && !services.contains(event.target)) servicesMenu.open = false;
       });
       site.addEventListener('wheel', (event) => {
         if (event.ctrlKey || event.target.closest('.services-menu')) return;
@@ -617,7 +628,7 @@
           }
         }
         if (event.key === 'Escape') {
-          if (servicesMenu.open) {
+          if (servicesMenu?.open) {
             servicesMenu.open = false;
             servicesMenu.querySelector('summary').focus();
             return;
@@ -704,7 +715,7 @@
       }, 4000);
 
       if (!hasWork) {
-        indexButton.hidden = homeIndex.hidden = true;
+        [indexButton, homeIndex].filter(Boolean).forEach(button => { button.hidden = true; });
         document.querySelectorAll('[data-group="work"], [data-destination="work"], [data-destination="portfolio"]')
           .forEach(control => { control.hidden = true; });
         navButtons.forEach(button => button.classList.toggle('is-active', button.dataset.group === activeGroup));
@@ -713,5 +724,5 @@
       renderCopy(true);
       preloadNearby();
 
-      route(location.hash);
+      if (!directAbout) route(location.hash);
     })();

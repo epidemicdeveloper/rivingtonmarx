@@ -104,7 +104,7 @@ function queue_option_change(string $option): void {
         queue_path_change('/');
         return;
     }
-    if ($option === 'aioseo_options' || str_starts_with($option, 'theme_mods_')) {
+    if ($option === PRIMARY_NAVIGATION_OPTION || $option === 'aioseo_options' || str_starts_with($option, 'theme_mods_')) {
         queue_global_change();
     }
 }

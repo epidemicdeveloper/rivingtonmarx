@@ -56,3 +56,12 @@ After explicit publication approval, publish the reviewed Portfolio posts and se
 
 The plugin supports edits and reordering for the ten approved project layouts. A new project requires an additional layout definition and seed mapping.
 
+
+## Website Navigation in 1.2.1
+
+Deploy the matching Next.js update first, then install the 1.2.1 plugin package containing `navigation-seed.json`. Activate the starter menu using **Tools → Website Navigation → Create Website Navigation** or `wp rivington create-navigation`. Verify the menu before editing links. Theme location assignment is not needed because the plugin records the menu ID. The [CMS guide](../docs/CMS_GUIDE.md#manage-the-shared-website-navigation) covers routine changes.
+
+
+## About page hierarchy
+
+Version 1.3.0 supports opted-in WordPress child Pages and the prototype About routes. Use **Tools → About Pages** to check and prepare the About parent and four profile drafts. WP-CLI equivalents are `wp rivington prepare-about-pages --dry-run` and `wp rivington prepare-about-pages`. This preserves existing pages and stops on slug conflicts. Public child routes require an opted-in, published parent chain. The parent and children share Home's existing About ACF content.

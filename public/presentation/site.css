@@ -10,3 +10,12 @@
 .home-pause[aria-pressed="true"] { background: #f2efe6; color: #141512; }
 .study-home.is-paused .home-progress .is-current::after { animation-play-state: paused; }
 .static-navigation { position: fixed; z-index: 2147483646; inset: auto 0 0; background: #141512; color: #f2efe6; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 16px; }
+.standard-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 4rem); background: #141512; color: #f2efe6; }
+.standard-navigation :is(.nav-list, .stage-actions, .services-menu) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.standard-navigation a { color: inherit; text-underline-offset: 0.2em; }
+.standard-navigation [aria-current="page"] { font-weight: 700; }
+.standard-navigation details { position: relative; }
+.standard-navigation summary { padding: 0.35rem; cursor: pointer; }
+.standard-navigation .services-menu__choices { position: absolute; z-index: 2; inset-inline-start: 0; width: max-content; max-width: 70vw; display: grid; gap: 0.75rem; padding: 0.75rem; background: #141512; color: #f2efe6; }
+.static-navigation .standard-navigation { position: static; height: auto; padding: 0; border: 0; background: none; }
+.static-navigation .services-menu__choices { top: auto; bottom: 100%; }

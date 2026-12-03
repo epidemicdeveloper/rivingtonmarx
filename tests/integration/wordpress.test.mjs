@@ -40,7 +40,17 @@ function fixtureServer(state) {
       let body = "";
       for await (const chunk of request) body += chunk;
       const { operationName, query, variables } = JSON.parse(body);
-      if (operationName === "RivingtonPage") {
+      if (operationName === "RivingtonNavigation") {
+        if (state.oldNavigationSchema) {
+          send({ errors: [{ message: 'Cannot query field "rivingtonNavigation" on type "RootQuery".' }] });
+          return;
+        }
+        send({ data: { rivingtonNavigation: state.navigation ?? null } });
+      } else if (operationName === "RivingtonPage") {
+        if (state.service && variables.path === state.service.path) {
+          send({ data: { rivingtonPage: state.service } });
+          return;
+        }
         if (variables.path === "/" && state.home) {
           const requestsPortfolio = /\bportfolio\s*\{/.test(query);
           if (state.oldPortfolioSchema && requestsPortfolio) {
@@ -115,7 +125,7 @@ function fixtureServer(state) {
   });
 }
 
-test("production-mode WordPress content, Portfolio, metadata, preview and cache invalidation", {
+test("production-mode WordPress content, Portfolio, navigation, metadata, preview and cache invalidation", {
   skip: !buildAvailable && "Run npm run build first.",
   timeout: 45_000,
 }, async (context) => {
@@ -323,6 +333,91 @@ test("production-mode WordPress content, Portfolio, metadata, preview and cache 
 
   state.oldPortfolioSchema = true;
   assert.deepEqual(await loadHome(), unmigratedPortfolio);
+
+  const service = pages.find((page) => page.sourceKey === "architectural-design");
+  state.service = { ...service, databaseId: 194 };
+  state.published = true;
+  state.navigation = [
+    { label: "Home", href: "/#intro", role: "intro", children: [] },
+    { label: "Work", href: "/#work", role: "work", children: [] },
+    { label: "About", href: "/#about", role: "about", children: [] },
+    { label: "Services", href: "/#services", role: "services", children: [
+      { label: "Shared Architecture", href: service.path },
+    ] },
+    { label: "Studio Updates", href: state.path, role: null, children: [] },
+    { label: "More from the Studio", href: "/press", role: null, children: [
+      { label: "Shared Reviews", href: "/reviews" },
+    ] },
+    { label: "Contact", href: "/#contact", role: "contact", children: [] },
+    { label: "Portfolio", href: "/#portfolio", role: "portfolio", children: [] },
+    { label: "Get a quote", href: "/quote", role: "quote", children: [] },
+    { label: "<script>navigationFixture()</script>", href: "/press", role: null, children: [] },
+    { label: "Unsafe navigation link", href: "javascript:unsafeNavigationFixture()", role: null, children: [] },
+  ];
+
+  async function loadSharedNavigationPages() {
+    assert.equal((await postWebhook(JSON.stringify({ id: randomUUID(), type: "global.updated" }))).status, 200);
+    return Promise.all(["/", service.path, state.path].map(async (path) => {
+      const response = await frontend(path);
+      assert.equal(response.status, 200, `${path} renders with the shared navigation`);
+      return response.text();
+    }));
+  }
+
+  const centralMenuPages = await loadSharedNavigationPages();
+  for (const html of centralMenuPages) {
+    assert.ok(/<a\b[^>]*>(?:<span[^>]*>[^<]*<\/span>)?Studio Updates<\/a>/.test(html), "The shared standard-page link is rendered");
+    assert.ok(html.includes(`href="${state.path}"`), "The link uses the public page path");
+    assert.ok(new RegExp(`<a\\b[^>]*href="${service.path}"[^>]*>Shared Architecture<\\/a>`).test(html), "The shared Services submenu is rendered");
+    assert.ok(/<a\b[^>]*href="\/reviews"[^>]*>Shared Reviews<\/a>/.test(html), "Generic submenus share the same navigation model");
+    assert.ok(html.indexOf("Studio Updates") < html.indexOf("More from the Studio"), "The initial menu order is preserved");
+    assert.ok(!html.includes("<script>navigationFixture()</script>"), "Menu labels cannot inject scripts");
+    assert.ok(!html.includes("Unsafe navigation link") && !html.includes('href="javascript:unsafeNavigationFixture()"'), "Unsafe links are omitted");
+  }
+  assert.ok(centralMenuPages[1].includes('aria-current="page"'), "The active Service item is marked");
+
+  state.navigation.find((item) => item.href === state.path).label = "Renamed Studio Updates";
+  const movedNavigationItem = state.navigation.splice(4, 1)[0];
+  state.navigation.splice(5, 0, movedNavigationItem);
+  assert.ok(!(await (await frontend("/")).text()).includes("Renamed Studio Updates"), "The shared menu uses the published cache before invalidation");
+  for (const html of await loadSharedNavigationPages()) {
+    assert.ok(/<a\b[^>]*>(?:<span[^>]*>[^<]*<\/span>)?Renamed Studio Updates<\/a>/.test(html), "The central rename reaches each layout after invalidation");
+    assert.ok(!/<a\b[^>]*>(?:<span[^>]*>[^<]*<\/span>)?Studio Updates<\/a>/.test(html), "The older label is gone");
+    assert.ok(html.indexOf("More from the Studio") < html.indexOf("Renamed Studio Updates"), "The changed menu order is reflected");
+  }
+
+  state.oldNavigationSchema = true;
+  const legacyMenuPages = await loadSharedNavigationPages();
+  for (const html of legacyMenuPages) {
+    assert.ok(!/Renamed Studio Updates|Shared Architecture/.test(html), "The unavailable menu schema falls back without cached shared labels");
+  }
+  assert.ok(legacyMenuPages[0].includes('class="stage-nav"'), "Home keeps the legacy stage navigation");
+  assert.ok(legacyMenuPages[1].includes('class="services-menu"'), "Service pages retain their legacy Service menu");
+  assert.ok(legacyMenuPages[2].includes('href="/#work"'), "A new standard page retains default navigation on older WordPress installations");
+
+  if (process.env.QA_CHROMIUM_PATH) {
+    state.oldNavigationSchema = false;
+    state.navigation = state.navigation.filter((item) => !["services", "portfolio"].includes(item.role));
+    await loadSharedNavigationPages();
+    const { chromium } = await import("@playwright/test");
+    const browser = await chromium.launch({ executablePath: process.env.QA_CHROMIUM_PATH });
+    context.after(() => browser.close());
+    const tab = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+    const pageErrors = [];
+    tab.on("pageerror", (error) => pageErrors.push(error.message));
+    await tab.goto(origin + "/#work");
+    assert.equal(await tab.locator(".stage-nav .services-menu:not(.navigation-submenu), .stage-nav .index-button").count(), 0);
+    await tab.locator(".slide.is-active .work-view").click();
+    await tab.getByRole("dialog", { name: "Project story" }).waitFor();
+    const imagePosition = tab.locator(".project-gallery__position span");
+    assert.match(await imagePosition.textContent(), /01\s*\/\s*16/);
+    await tab.getByRole("button", { name: "Next project image" }).click();
+    assert.match(await imagePosition.textContent(), /02\s*\/\s*16/);
+    await tab.goto(origin + service.path);
+    assert.ok(await tab.locator(".detail-gallery").isVisible());
+    assert.deepEqual(pageErrors, [], "Home and Service behavior survives removing the optional menu controls");
+    await tab.close();
+  }
 
   state.graphqlDown = true;
   const outage = await frontend(state.path + "-uncached");

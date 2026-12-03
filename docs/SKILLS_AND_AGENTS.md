@@ -9,3 +9,5 @@
 ## Portfolio migration responsibilities
 
 The lead implemented the Next.js data adapter, generated Portfolio seed and rollout documentation. A WordPress engineer implemented the CPT, ACF groups, migration and GraphQL changes. A QA engineer exercised the production-mode frontend and checked that the migrated Work payload matches the original.
+
+For the navigation work, the lead owned the seed generator and frontend renderers, a WordPress engineer owned the menu integration and ACF compatibility, and a QA engineer covered integration, browser interactions, and visual comparison.
