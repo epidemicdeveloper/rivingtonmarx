@@ -2,12 +2,12 @@
 
 ## Preview environment
 
-A frontend deployment target for this checkout has not been authorized. The requested CMS target is `rivingtonmadev.wpenginepowered.com`. Confirm deployment and WordPress write scope before making remote changes. Use Node 22 for builds. The build checks the Next.js route types and copies the approved artwork into public assets.
+The `rivingtonmarx` Vercel project builds from the [GitHub repository](https://github.com/epidemicdeveloper/rivingtonmarx). Push a feature branch for a Preview build. Merge verified changes into `main` for Vercel to build and deploy production automatically. The build checks the Next.js route types and copies the approved artwork into public assets.
 
 1. Verify access to the Preview project and the authorized WordPress installation. Back up WordPress before plugin or content changes.
 2. Activate the WordPress integration plugin, Advanced Custom Fields, WPGraphQL and AIOSEO. Import and review the seeded drafts using [the WordPress setup instructions](../wordpress/README.md).
 3. Configure the Vercel Preview environment using [.env.example](../.env.example). Use `SITE_CONTENT_MODE=wordpress`, the verified WPGraphQL and REST endpoints, and `SITE_INDEXABLE=false`. Set `SITE_ORIGIN` to the deployed origin used by readers and editors. Keep WordPress draft credentials server-only.
-4. Link to the approved Vercel project and create a Preview deployment. Retain project deployment protection. If an authenticated webhook must reach a protected Preview, provision the appropriate automation bypass at the hosting layer and scope it to the staging integration. Keep all access secrets in the hosting settings and out of URLs and logs.
+4. Verify the GitHub-triggered Preview deployment. Retain project deployment protection. If an authenticated webhook must reach a protected Preview, provision the appropriate automation bypass at the hosting layer and scope it to the staging integration. Keep all access secrets in the hosting settings and out of URLs and logs.
 5. Configure the matching frontend origin and two independent signing secrets in the WordPress integration settings. Test representative publish and SEO changes, signed preview and exit, scheduled publication, slug changes, cache invalidation and recovery. Confirm the stage remains `noindex`.
 6. Confirm that the HTML and SEO output from WordPress are valid and that media copy and replacement work. Re-run the browser and integration checks against Preview before a release review.
 
@@ -20,6 +20,20 @@ To enable delivery, configure `SITE_QUOTE_DELIVERY=resend`, `RESEND_API_KEY`, `R
 ## Production release
 
 Inventory existing production URLs and reconcile redirects before domain cutover. Confirm TLS, canonical host, AIOSEO indexing controls, sitemap, cache delivery, webhook traffic and error logging. Update `SITE_ORIGIN` and set `SITE_INDEXABLE=true` only for the final public origin. Add the production domain or change its DNS only after explicit approval. Verify existing URLs, the contact destination and the published WordPress changes after cutover.
+
+## Live WordPress preview and revalidation
+
+The current WordPress backend is [WP Engine dev](https://rivingtonmadev.wpenginepowered.com/wp-admin/), with Rivington Marx Headless 1.4.2. In **Tools → Rivington Import → Frontend connection**, the HTTPS frontend origin is [rivingtonmarx.vercel.app](https://rivingtonmarx.vercel.app/). The plugin uses this origin for both editor previews and the publishing webhook.
+
+| Purpose | WordPress dev | Vercel Production |
+| --- | --- | --- |
+| Read drafts | Application password for the WordPress account authorized to edit the previewed Pages | `WORDPRESS_APP_USERNAME` and `WORDPRESS_APP_PASSWORD` |
+| Authorize editor previews | **Preview secret** or `RIVINGTON_PREVIEW_SECRET` | `WORDPRESS_PREVIEW_SECRET` |
+| Authorize cache revalidation | **Revalidation secret** or `RIVINGTON_REVALIDATION_SECRET` | `WORDPRESS_WEBHOOK_SECRET` |
+
+Use matching values across hosts for each signing secret, and keep the two signing secrets distinct. Store Vercel values as server-only Production secrets. Keep credential values out of Git, docs, and logs. A Vercel environment change takes effect after the next GitHub-triggered build. Once configured, publishing in WordPress sends a signed `POST /api/revalidate` to expire the Next.js content cache on the existing deployment.
+
+Use WordPress’s native **Preview Changes** button to see unsaved edits on a published Page. **Preview on frontend** from the Pages list opens the saved Page. Verify that the signed preview is noindex, a separate request sees only the saved content, and **Exit draft preview** clears the browser’s private session. See the [live verification results](TEST_REPORT.md#live-vercel-preview-handoff-2026-12-06) and [cache behavior](CACHE_AND_REVALIDATION.md).
 
 ## Rollback
 

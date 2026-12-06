@@ -16,7 +16,7 @@ For authorized manual revalidation, send a fresh signed event with a new UUID as
 
 After `npm run build`, run `node --test tests/integration/wordpress.test.mjs` to exercise the production build against a disposable local HTTP fixture. It verifies that content and SEO become visible after signed invalidation and records the time to the first verified response. Deployment timing also depends on WordPress, WPGraphQL, and the hosting network.
 
-In a separate local WordPress 7.1.5 test, the plugin's shutdown hook sent a signed event from a published content and AIOSEO edit, using a loopback transport mapping confined to the test command. The first frontend response showing both edits arrived 3.6 seconds after the edit command started. The deployed HTTPS delivery path and cache behavior still require the staging verification above.
+In a separate local WordPress 7.1.5 test, the plugin's shutdown hook sent a signed event from a published content and AIOSEO edit, using a loopback transport mapping confined to the test command. The first frontend response showing both edits arrived 3.6 seconds after the edit command started. In the live setup, both the test publication and its restoration produced HTTP 200 in Vercel Request Logs and reached the same running deployment. See the [live revalidation test report](TEST_REPORT.md#live-revalidation-and-restoration-2026-12-06).
 
 ## Preview
 

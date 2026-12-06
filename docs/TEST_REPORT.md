@@ -168,3 +168,20 @@ Chromium displayed both Troy's portrait and the Parlors & Power photograph in th
 ## WP Engine dev editor preview
 
 - On WP Engine dev, Classic Editor **Preview Changes** for the published About Page opened the GitHub branch’s Vercel Preview. The preview rendered the unsaved WordPress title in the browser title and the unsaved ACF heading as the page heading. Preview output had noindex. After exiting, the frontend returned to the saved title and heading. The WordPress editor fields were restored without an Update.
+
+## Live Vercel preview handoff (2026-12-06)
+
+- GitHub main commit `0c3b91e` triggered the automatic Vercel production deployment `dpl_7FUCyTbJ7npA8jiJzFQD4AnRgCAZ`, which reached Ready. WP Engine dev’s frontend connection was then pointed at `https://rivingtonmarx.vercel.app`.
+- Native **Preview Changes** rendered an unsaved WordPress title and unsaved ACF heading on the live About route. The preview had noindex. A separate HTTP request without the editor’s cookies returned 200 with the saved heading and no test markers. **Exit draft preview** restored the saved view in the editor browser. The test edits were restored in the editor without clicking Update.
+- **Preview on frontend** from the About row in the Pages list opened the saved version on the live Vercel host in Draft Mode. Exiting cleared that test session.
+
+## Live revalidation and restoration (2026-12-06)
+
+- GitHub main commit `c78aff7` triggered the one-time production deployment to load the revalidation secret. The live endpoint returned 401 for an unsigned POST. The WordPress dev settings showed a saved revalidation secret and the live Vercel origin.
+- Warmed the About route with its saved heading. Published a temporary trailing period in the About ACF heading and observed it on the live route 20.2 seconds after clicking Update. Removed the period, published the restoration, and observed the original heading 33.4 seconds after clicking Update. These are observation times, not measured delivery latencies.
+- The live site used Vercel deployment `dpl_Gk9116BMNdUM2zhuU13eDUKpizbg` before the edit, after publication, and after restoration. [Vercel Request Logs](https://vercel.com/epidemic-developer/rivingtonmarx/logs?datasource=legacy-logs) identified both requests as coming from WP Engine dev WordPress.
+
+| WordPress save | Time (Asia/Manila) | Request | HTTP result | Vercel request ID |
+| --- | --- | --- | --- | --- |
+| Publish test heading | 16:07:10.583 | `POST /api/revalidate` | 200 | `7vdn8-1796544430583-d48f7d395b08` |
+| Restore original heading | 16:07:36.768 | `POST /api/revalidate` | 200 | `vs8nb-1796544456768-5cb8c9945c58` |
