@@ -209,7 +209,10 @@ function graphql_page(\WP_Post $post, string $path, bool $preview = false, ?\WP_
         throw new \GraphQL\Error\UserError('The page content provider is temporarily unavailable.');
     }
     $about_index = $source === 'standard' && about_content_migrated() ? about_slide_index($post->ID) : null;
-    if ($about_index !== null) {
+    if ($source === 'standard' && $path === PORTFOLIO_PATH) {
+        $source = 'work';
+        $fields = function_exists('get_field') ? graphql_work_seo_fields($post->ID, $values) : [];
+    } elseif ($about_index !== null) {
         $source = 'about-' . $about_index;
         $fields = graphql_about_fields($post->ID, $about_index, $values);
     } elseif ($source === 'standard') {
@@ -232,6 +235,17 @@ function graphql_page(\WP_Post $post, string $path, bool $preview = false, ?\WP_
         'description' => wp_strip_all_tags($content->post_excerpt ?: ($definition['description'] ?? '')),
         'fields' => $fields,
     ];
+}
+
+function graphql_work_seo_fields(int $id, array $values): array {
+    $fields = [];
+    foreach (work_seo_slots() as $slot) {
+        $field = graphql_field($id, WORK_SEO_SOURCE, $slot, $values);
+        if ($field['value'] !== '') {
+            $fields[] = $field;
+        }
+    }
+    return $fields;
 }
 
 function graphql_about_fields(int $post_id, int $index, array $values = []): array {
@@ -352,7 +366,7 @@ function graphql_routes(int $first, ?string $after): array {
 }
 
 function redirect_destination(string $path): ?string {
-    if (!valid_path($path) || $path === '/') {
+    if (!valid_path($path) || in_array($path, ['/', PORTFOLIO_PATH], true) || is_project_alias_path($path)) {
         return null;
     }
     $is_project = portfolio_slug_from_path($path) !== null;

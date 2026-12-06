@@ -14,8 +14,12 @@
       const directAbout = Number.isInteger(aboutSlide) && aboutSlide >= 0 && aboutSlide < groups.about.entries.length;
       const directWork = presentation?.dataset.workRoute;
       const directProject = directWork ? workPaths.indexOf(directWork) : -1;
+      const workIndexFromHistory = () => {
+        const index = history.state?.rivingtonWorkIndex;
+        return Number.isInteger(index) && groups.work.entries[index] ? index : 0;
+      };
       let activeGroup = directAbout ? 'about' : hasWork ? 'work' : 'intro';
-      let activeIndex = directAbout ? aboutSlide : Math.max(0, directProject);
+      let activeIndex = directAbout ? aboutSlide : directProject >= 0 ? directProject : workIndexFromHistory();
       let dragStart = 0;
       let dragBase = 0;
       let dragDistance = 0;
@@ -306,13 +310,21 @@
       const aboutUrl = (index) => aboutPaths[index] ?? (index === 0 ? '/#about' : `/#about-${index}`);
       const browserUrl = () => location.pathname + location.search + location.hash;
       const currentProjectPath = () => location.pathname.replace(/%[a-f\d]{2}/gi, escape => escape.toLowerCase());
+      const currentWorkView = () => history.state?.rivingtonWorkView;
+      const isWorkLocation = () => location.pathname === '/work' || workPaths.includes(currentProjectPath());
       const pushUrl = (url, state = null) => {
-        if (browserUrl() !== url) history.pushState(state, '', url);
+        if (browserUrl() !== url || (state && state.rivingtonWorkView !== currentWorkView())) {
+          history.pushState(state, '', url);
+        }
       };
-      const syncSectionUrl = (previousGroup) => {
-        if (activeGroup === 'work' && workPaths.some(Boolean)) pushUrl('/work');
-        else if (activeGroup === 'about' && aboutPaths.length) pushUrl(aboutUrl(activeIndex));
-        else if (location.pathname === '/work' || (previousGroup === 'about' && aboutPaths.length)) {
+      const syncSectionUrl = (previousGroup, selectProject = false) => {
+        if (activeGroup === 'work' && workPaths.some(Boolean)) {
+          const path = selectProject && workPaths[activeIndex];
+          // The same canonical URL can show the selected card or its story.
+          if (path) pushUrl(path, { rivingtonWorkView: 'deck' });
+          else pushUrl('/work');
+        } else if (activeGroup === 'about' && aboutPaths.length) pushUrl(aboutUrl(activeIndex));
+        else if (isWorkLocation() || (previousGroup === 'about' && aboutPaths.length)) {
           pushUrl(`/#${activeGroup}`);
         }
       };
@@ -331,13 +343,13 @@
         updateActiveSlides();
         renderCopy();
         preloadNearby();
-        if (syncUrl && activeGroup === 'about') syncSectionUrl(activeGroup);
+        if (syncUrl && (activeGroup === 'work' || activeGroup === 'about')) syncSectionUrl(activeGroup, true);
       };
 
       const setGroup = (name, index = 0, syncUrl = true) => {
         if (!Object.hasOwn(groups, name) || (name === 'work' && !hasWork)) return;
         if (name === activeGroup) {
-          goTo(index, syncUrl);
+          goTo(index, syncUrl && name !== 'work');
           if (syncUrl && name === 'work') syncSectionUrl(name);
           return;
         }
@@ -382,7 +394,7 @@
             const previousGroup = activeGroup;
             activeGroup = 'work';
             activeIndex = index;
-            syncSectionUrl(previousGroup);
+            syncSectionUrl(previousGroup, true);
             servicesLink?.classList.remove('is-active');
             navButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.group === 'work'));
             renderTrack();
@@ -500,7 +512,7 @@
         projectView.inert = false;
         site.inert = true;
         const path = workPaths[index];
-        if (syncUrl && path) pushUrl(path, { rivingtonWorkProject: true });
+        if (syncUrl && path) pushUrl(path, { rivingtonWorkView: 'story' });
         focusOpenedDialog(projectView, projectClose);
       };
 
@@ -512,8 +524,8 @@
         if (stageHeading) stageHeading.textContent = 'Work';
         track.querySelector('.slide.is-active .work-view')?.focus({ preventScroll: true });
         if (!syncUrl || currentProjectPath() !== workPaths[openProjectIndex]) return;
-        if (history.state?.rivingtonWorkProject) history.back();
-        else history.replaceState(null, '', '/work');
+        if (currentWorkView() === 'story') history.back();
+        else history.replaceState({ rivingtonWorkIndex: openProjectIndex }, '', '/work');
       };
 
       prev.addEventListener('click', () => goTo(activeIndex - 1));
@@ -535,7 +547,7 @@
       returnHome.addEventListener('click', (event) => {
         if (directAbout || directWork) return;
         event.preventDefault();
-        if ((activeGroup === 'about' && aboutPaths.length) || location.pathname === '/work') {
+        if ((activeGroup === 'about' && aboutPaths.length) || isWorkLocation()) {
           pushUrl('/');
         }
         showHome();
@@ -806,7 +818,7 @@
 
       if (directWork) {
         enterSite();
-        if (directProject >= 0) openProject(directProject, false);
+        if (directProject >= 0 && currentWorkView() !== 'deck') openProject(directProject, false);
       } else if (!directAbout && route(location.hash, false) && activeGroup === 'about' && aboutPaths[activeIndex]) {
         history.replaceState(null, '', aboutUrl(activeIndex));
       }
@@ -817,12 +829,12 @@
         if (projectIndex >= 0) {
           setGroup('work', projectIndex, false);
           enterSite();
-          openProject(projectIndex, false);
+          if (currentWorkView() !== 'deck') openProject(projectIndex, false);
           return;
         }
         if (hasWork && (location.pathname === '/work' ||
             (location.pathname === '/' && location.hash === '#work'))) {
-          setGroup('work', activeGroup === 'work' ? activeIndex : 0, false);
+          setGroup('work', workIndexFromHistory(), false);
           enterSite();
           return;
         }

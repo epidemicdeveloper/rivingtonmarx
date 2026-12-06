@@ -19,9 +19,13 @@ final class Seeded_Page_Location extends \ACF_Location {
         if ($slide !== null) {
             return $this->compare_to_rule('about-slide-' . $slide, $rule);
         }
+        $post = get_post($id);
         $source = get_post_type($id) === PORTFOLIO_TYPE
             ? (portfolio_layout($id)['source'] ?? '')
             : source_key($id);
+        if ($source === 'standard' && $post instanceof \WP_Post && is_work_page($post)) {
+            $source = WORK_SEO_SOURCE;
+        }
         return $this->compare_to_rule($source, $rule);
     }
 
@@ -36,6 +40,7 @@ final class Seeded_Page_Location extends \ACF_Location {
             $layouts[portfolio_source_key($slug)] = $project['title'];
         }
         $layouts[PORTFOLIO_PROJECT_LAYOUT] = 'Portfolio Project';
+        $layouts[WORK_SEO_SOURCE] = 'Work SEO';
         return $layouts;
     }
 }

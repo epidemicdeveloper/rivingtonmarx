@@ -111,7 +111,7 @@ const readSeo = cache(async (pageId: number, sourceKey: string, draft: boolean) 
   try {
     const seo = draft ? await fetchSeo(endpoint.href, collection, pageId, true)
       : await readPublishedSeo(endpoint.href, collection, pageId);
-    return { seo, unavailable: !seo };
+    return { seo, unavailable: !seo && sourceKey !== "work" };
   } catch {
     console.error("WordPress SEO metadata is temporarily unavailable.");
     return { seo: null, unavailable: true };
@@ -158,15 +158,20 @@ function robotsDirective(value: string | undefined): Record<string, string | tru
 export async function getPageMetadata(page: SitePage, draft = false): Promise<Metadata> {
   const { seo, unavailable } = await readSeo(page.databaseId, page.sourceKey, draft);
   const values = seo?.values ?? {};
-  const title = values.title ? extractText(values.title) : page.title;
-  const description = values.description ? extractText(values.description) : page.description;
+  const workSeo = new Map(page.sourceKey === "work" ? page.fields.map(field => [field.key, field]) : []);
+  const seoTitle = values.title || workSeo.get("seo_title")?.value;
+  const seoDescription = values.description || workSeo.get("seo_description")?.value;
+  const title = seoTitle ? extractText(seoTitle) : page.title;
+  const description = seoDescription ? extractText(seoDescription) : page.description;
   const canonical = canonicalUrl(page, seo);
   const directives = robotsDirective(values.robots);
   const blockIndexing = draft || unavailable || !isIndexable();
   const mediaOrigin = wordpressRest()?.origin ?? siteOrigin();
-  const image = httpUrl(values["og:image"] || values["og:image:secure_url"], mediaOrigin);
-  const imageWidth = Number(values["og:image:width"]) || undefined;
-  const imageHeight = Number(values["og:image:height"]) || undefined;
+  const aioseoImage = httpUrl(values["og:image"] || values["og:image:secure_url"], mediaOrigin);
+  const workImage = workSeo.get("seo_image");
+  const image = aioseoImage ?? httpUrl(workImage?.value, mediaOrigin);
+  const imageWidth = aioseoImage ? Number(values["og:image:width"]) || undefined : workImage?.width ?? undefined;
+  const imageHeight = aioseoImage ? Number(values["og:image:height"]) || undefined : workImage?.height ?? undefined;
   const twitterImage = httpUrl(values["twitter:image"], mediaOrigin);
   const previewSize = directives["max-image-preview"];
   const maxSnippet = Number(directives["max-snippet"]);
@@ -195,7 +200,8 @@ export async function getPageMetadata(page: SitePage, draft = false): Promise<Me
       description: values["og:description"] ? extractText(values["og:description"]) : description,
       siteName: values["og:site_name"] ? extractText(values["og:site_name"]) : "Rivington Marx Interiors",
       locale: values["og:locale"],
-      images: image ? [{ url: image, alt: values["og:image:alt"], width: imageWidth, height: imageHeight }] : undefined,
+      images: image ? [{ url: image, alt: aioseoImage ? values["og:image:alt"] : workImage?.alt ?? undefined,
+        width: imageWidth, height: imageHeight }] : undefined,
     },
     twitter: {
       card: values["twitter:card"] === "summary_large_image" || (!values["twitter:card"] && image)

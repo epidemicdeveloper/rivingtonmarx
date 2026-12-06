@@ -9,6 +9,8 @@ const SEED_COMPLETE_META = '_rivington_seed_complete';
 const ISOLATED_SLUG_META = '_rivington_isolated_slug';
 const ASSET_PATH_META = '_rivington_asset_path';
 const LINK_PROTOCOLS = ['http', 'https', 'mailto', 'tel'];
+const PROJECT_ALIAS_PATH = '/project';
+const WORK_SEO_SOURCE = 'work-seo';
 
 /** @return array<string, array> Page definitions keyed by source key. */
 function content_definitions(): array {
@@ -109,7 +111,7 @@ function standard_page_path(\WP_Post $post, bool $preview): ?string {
     }
 
     $path = '/' . implode('/', array_reverse($segments));
-    if ($path === PORTFOLIO_PATH || str_starts_with($path, PORTFOLIO_PATH . '/')) {
+    if (is_project_alias_path($path) || str_starts_with($path, PORTFOLIO_PATH . '/')) {
         return null;
     }
     foreach (content_definitions() as $definition) {
@@ -118,6 +120,24 @@ function standard_page_path(\WP_Post $post, bool $preview): ?string {
         }
     }
     return valid_path($path) ? $path : null;
+}
+
+function is_work_page(\WP_Post $post): bool {
+    return $post->post_type === 'page' && $post->post_parent === 0
+        && '/' . ($post->post_name ?: sanitize_title($post->post_title)) === PORTFOLIO_PATH;
+}
+
+function work_seo_slots(): array {
+    return [
+        ['key' => 'seo_title', 'label' => 'Search and sharing title', 'type' => 'text'],
+        ['key' => 'seo_description', 'label' => 'Search and sharing description', 'type' => 'textarea'],
+        ['key' => 'seo_image', 'label' => 'Social sharing image', 'type' => 'image'],
+    ];
+}
+
+function is_project_alias_path(string $path): bool {
+    return $path === PROJECT_ALIAS_PATH
+        || (str_starts_with($path, PROJECT_ALIAS_PATH . '/') && substr_count($path, '/') === 2);
 }
 
 function valid_path(string $path): bool {

@@ -74,8 +74,9 @@ export default async function StudioPage({ params }: Props) {
   const fields = layout.sourceKey === 'index'
     ? layout.fields.filter(field => !aboutFields.has(field.key)).concat([...aboutFields.values()])
     : layout.fields;
-  const stageHeading = workRoute ? page.title : aboutIndex === undefined ? undefined
-    : page.fields[0]?.value || page.title;
+  const stageHeading = page.sourceKey === 'work' ? 'Work'
+    : workRoute ? page.title : aboutIndex === undefined ? undefined
+      : page.fields[0]?.value || page.title;
   const project = workRoute && draft ? page.portfolio?.[0] : undefined;
   const portfolio = project && home ? portfolioWithPreview(home, project) : layout.portfolio;
   const menus = home || (layout.sourceKey === 'index' && slides !== null) ? navigation ?? navigationSeed.items : navigation;

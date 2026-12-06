@@ -48,6 +48,7 @@ function register_fields(): void {
         register_content_group($source, $definition['title'], $definition['fields'], $source);
     }
     register_content_group(PORTFOLIO_PROJECT_LAYOUT, 'Portfolio Project', portfolio_project_slots(), PORTFOLIO_PROJECT_LAYOUT);
+    register_content_group(WORK_SEO_SOURCE, 'Work SEO', work_seo_slots(), WORK_SEO_SOURCE);
 }
 
 function register_content_group(string $source, string $title, array $slots, string $location): void {
@@ -264,7 +265,11 @@ function render_page_controls(\WP_Post $post): void {
     } elseif ($source === '' || $source === 'standard') {
         wp_nonce_field('rivington_page_' . $post->ID, 'rivington_page_nonce');
         echo '<p><label><input type="checkbox" name="rivington_standard_page" value="1" ' . checked($source, 'standard', false) . '> Include this page on the frontend</label></p>';
-        echo '<p>Build standard pages with the WordPress editor. For a child page, choose its parent and include both pages on the frontend. Use heading levels 2 to 6 in the body.</p>';
+        if (is_work_page($post)) {
+            echo '<p>For an included Work page, edit metadata in the Work SEO panel. Leave the body empty and manage project cards in Portfolio.</p>';
+        } else {
+            echo '<p>Build standard pages with the WordPress editor. For a child page, choose its parent and include both pages on the frontend. Use heading levels 2 to 6 in the body.</p>';
+        }
     } else {
         echo '<p>This page uses its assigned Study 10 layout. Edit the fields in the frontend content panel.</p>';
         if ($source === 'index' && (int) ini_get('max_input_vars') < 2000) {

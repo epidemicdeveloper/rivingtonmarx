@@ -20,6 +20,14 @@ From **Pages**, use **Preview on frontend** on a published Page or **Preview** o
 
 The original ten projects retain their own artwork, fields, and story layouts. New projects use the shared project fields and the same Work deck and story design.
 
+## Edit SEO for the Work page
+
+1. In **Pages**, open the existing top-level **Work** page or create it if none exists. Set its slug to `work` and enable **Include this page on the frontend**.
+2. Leave the page body empty. The Work deck and stories come from Portfolio projects. Use the **Work SEO** panel to set the landing page’s search title, description, and sharing image. When All in One SEO is active, its values take precedence and its canonical and indexing settings also apply.
+3. Save the draft and review its frontend preview. Publish when approved to make the Work Page metadata available on `/work`.
+
+`/project` and `/project/<slug>` redirect to the canonical Work URLs. Selecting a Work card updates the address to its project slug. Opening the story keeps that URL and opening a shared project URL goes directly to the story.
+
 
 ## Manage the shared website navigation
 

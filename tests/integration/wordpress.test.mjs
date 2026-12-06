@@ -53,6 +53,14 @@ function fixtureServer(state) {
         }
         send({ data: { rivingtonNavigation: state.navigation ?? null } });
       } else if (operationName === "RivingtonPage") {
+        if (variables.path === "/work" && state.workPage) {
+          const authorized = variables.draftId === state.workPage.databaseId &&
+            request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
+          const page = variables.draftId ? authorized ? state.workPage : null
+            : state.workPublished ? state.workPage : null;
+          send({ data: { rivingtonPage: page } });
+          return;
+        }
         if (state.projectDraft?.path === variables.path) {
           const authorized = variables.draftId === state.projectDraft.databaseId &&
             request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
@@ -128,6 +136,23 @@ function fixtureServer(state) {
       } else {
         send({ errors: [{ message: "Unknown fixture operation" }] });
       }
+      return;
+    }
+
+    if (request.url?.startsWith("/wp-json/wp/v2/pages/496?") && state.workPage) {
+      if (state.workAioseoDisabled) {
+        send({ link: state.backend + "/work/" });
+        return;
+      }
+      send({
+        link: state.backend + "/work/",
+        aioseo_head_json: {
+          title: state.workSeoTitle,
+          description: "Editorial Work description",
+          "og:title": "Work social title",
+          canonical_url: state.backend + "/work/",
+        },
+      });
       return;
     }
 
@@ -414,6 +439,12 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   assert.equal(expanded.workPaths[10], "/work/new-work-fixture");
   assert.doesNotMatch(JSON.stringify(expanded.projectStories[10]), /unsafeProjectCode/);
   assert.equal((await frontend("/work")).status, 200);
+  const deckAlias = await frontend("/project");
+  assert.equal(deckAlias.status, 308);
+  assert.equal(deckAlias.headers.get("location"), "/work");
+  const projectAlias = await frontend("/project/renamed-pink-pony?ref=studio");
+  assert.equal(projectAlias.status, 308);
+  assert.equal(projectAlias.headers.get("location"), "/work/renamed-pink-pony?ref=studio");
   const newWork = await frontend("/work/new-work-fixture");
   assert.equal(newWork.status, 200);
   assert.match(await newWork.text(), /data-work-route="\/work\/new-work-fixture"/);
@@ -442,6 +473,50 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   state.projectDraft = null;
   state.workRedirect = null;
   state.home.portfolio = projects.map(({ slug, fields }) => ({ slug, fields }));
+
+  state.workPage = { databaseId: 496, sourceKey: "work", path: "/work", title: "Work CMS record", description: "", fields: [
+    { key: "seo_title", value: "Work ACF SEO title" },
+    { key: "seo_description", value: "Work ACF SEO description" },
+    { key: "seo_image", value: "/wp-content/uploads/work-sharing.jpg", alt: "Work sharing photo", width: 1200, height: 630 },
+  ] };
+  state.workSeoTitle = "Work draft SEO title";
+  let fallbackHtml = await (await frontend("/work")).text();
+  assert.match(fallbackHtml, /<title>Work<\/title>/);
+  assert.doesNotMatch(fallbackHtml, /Work draft SEO title/);
+  const workTimestamp = String(Math.floor(Date.now() / 1000));
+  const workPreviewQuery = new URLSearchParams({ id: "496", ts: workTimestamp, path: "/work",
+    sig: signature(previewKey, `${workTimestamp}.496./work`) });
+  const workPreview = await frontend("/api/preview?" + workPreviewQuery);
+  assert.equal(workPreview.status, 303);
+  const workCookie = workPreview.headers.getSetCookie().map(value => value.split(";")[0]).join("; ");
+  const privateWork = await (await frontend("/work", { headers: { cookie: workCookie } })).text();
+  assert.match(privateWork, /<title>Work draft SEO title<\/title>/);
+  assert.match(privateWork, /noindex/);
+  assert.equal(presentationData(privateWork).projectStories.length, 10);
+
+  state.workPublished = true;
+  state.workSeoTitle = "Work published SEO title";
+  await postWebhook(JSON.stringify({ id: randomUUID(), type: "page.updated", paths: ["/work"] }));
+  const publicWork = await (await frontend("/work")).text();
+  assert.match(publicWork, /<title>Work published SEO title<\/title>/);
+  assert.match(publicWork, /Editorial Work description/);
+  assert.match(publicWork, /Work social title/);
+  assert.ok(publicWork.includes(`rel="canonical" href="${origin}/work"`));
+  assert.deepEqual(presentationData(publicWork), unmigratedPortfolio);
+
+  state.workSeoTitle = "Work metadata after webhook";
+  assert.match(await (await frontend("/work")).text(), /Work published SEO title/);
+  await postWebhook(JSON.stringify({ id: randomUUID(), type: "seo.updated", paths: ["/work"] }));
+  assert.match(await (await frontend("/work")).text(), /Work metadata after webhook/);
+
+  state.workAioseoDisabled = true;
+  await postWebhook(JSON.stringify({ id: randomUUID(), type: "seo.updated", paths: ["/work"] }));
+  const acfWork = await (await frontend("/work")).text();
+  assert.match(acfWork, /<title>Work ACF SEO title<\/title>/);
+  assert.match(acfWork, /Work ACF SEO description/);
+  assert.match(acfWork, /property="og:image" content="[^"]*\/wp-content\/uploads\/work-sharing\.jpg"/);
+  assert.match(acfWork, /property="og:image:alt" content="Work sharing photo"/);
+  assert.deepEqual(presentationData(acfWork), unmigratedPortfolio);
 
   state.oldPortfolioSchema = true;
   assert.deepEqual(await loadHome(), unmigratedPortfolio);

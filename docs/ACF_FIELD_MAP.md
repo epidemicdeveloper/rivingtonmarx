@@ -19,6 +19,8 @@ The ten prototype projects use the **Portfolio** custom post type. Each record o
 
 New projects use the shared `portfolio-project` field group. Its stable keys include `heading`, `short`, `summary`, `hero`, `preview_image`, `focus`, `testimonial`, `attribution`, `location`, `photographer`, `body`, and `gallery_1` through `gallery_8`. The image fields each have an alternative-text override. The hero field is required in the editor. WordPress controls public URL slugs and order independently of the ACF field groups.
 
+The opted-in top-level Work Page uses the separate `work-seo` ACF group. The GraphQL keys `seo_title`, `seo_description`, and `seo_image` supply landing-page metadata when the corresponding AIOSEO values are absent. These fields do not belong to individual Portfolio projects.
+
 `wordpress/portfolio-seed.json` reuses the stable numbered field names in a new ACF namespace per project. The migration copies persisted values and Media Library attachment IDs from Home into the new posts. Existing Home metadata remains available for rollback and the compatibility path. The remaining Home sections retain their existing field keys and settings.
 
 ## Shared navigation ownership

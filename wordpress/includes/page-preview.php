@@ -107,6 +107,10 @@ function redirect_page_preview(int $id, string $path, string $frontend, string $
 function page_preview_field_names(int $id): array {
     $source = source_key($id);
     $layout = get_post_type($id) === PORTFOLIO_TYPE ? portfolio_layout($id) : null;
+    $post = $source === 'standard' ? get_post($id) : null;
+    if ($post instanceof \WP_Post && is_work_page($post)) {
+        $layout = ['source' => WORK_SEO_SOURCE, 'fields' => work_seo_slots()];
+    }
     $slide = $layout === null && about_content_migrated() ? about_slide_index($id) : null;
     $slots = $layout['fields'] ?? ($slide !== null ? about_text_slots($slide) : (content_definitions()[$source]['fields'] ?? []));
     if ($layout !== null) {

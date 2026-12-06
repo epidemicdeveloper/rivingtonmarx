@@ -5,7 +5,7 @@ All ten prototype paths render through `src/app/[[...segments]]/page.tsx`. `src/
 | Public URL | Content record | Styles and interactions |
 | --- | --- | --- |
 | `/` | Home (`index`). Intro, work, about, approach, studio, services, contact, portfolio index and project stories | `public/presentation/index.css`, `index.js`, `mobile-home.css` |
-| `/work` and `/work/<slug>` | Work deck and individual Portfolio projects | The existing Home deck, index and project-story overlay in `public/presentation/index.js` |
+| `/work` and `/work/<slug>` | Optional top-level Work Page for landing metadata, plus individual Portfolio projects | The existing Home deck, index and project-story overlay in `public/presentation/index.js` |
 | `/services/architectural-design` | Architectural Design | `public/presentation/service-detail.css`, `service-detail.js`, `mobile-detail.css` |
 | `/services/interior-design` | Interior Design | Same service gallery and chapter template |
 | `/services/kitchen-design` | Kitchen Design | Same service gallery and chapter template |
@@ -25,6 +25,8 @@ Native Page preview is handled by `wordpress/includes/page-preview.php` and the 
 ## Portfolio posts
 
 The homepage and `/work` render the original Work deck, Portfolio Index and project-story overlays through `getPresentation` and `public/presentation/index.js`. The Home GraphQL response supplies Portfolio posts in editorial order. It sends the current slug separately from the imported layout key. The same project supplies its card, index entry, gallery and canonical `/work/<slug>` route. The catch-all route reads project data through the existing WordPress adapter. WordPress resolves old project slugs, signs project draft previews, and queues revalidation when a project changes. See [the ACF field map](ACF_FIELD_MAP.md) for field ownership and migration.
+
+A top-level WordPress Page opted in at slug `work` supplies the Work landing metadata. Its Page ID connects to the existing AIOSEO REST adapter, and the GraphQL response includes Work-only ACF metadata for sites without AIOSEO. The Portfolio deck also works before that Page is published, using fallback metadata. `next.config.ts` redirects `/project` and matching one-segment aliases. The presentation script uses the active project path and browser history state to keep slide and story navigation in sync.
 
 ## Shared navigation
 

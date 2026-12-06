@@ -395,11 +395,11 @@ export function portfolioWithPreview(home: SitePage, preview: SiteProject): Site
 export const getPage = cache(async (requestedPath: string, draftId?: number, revisionId?: number): Promise<SitePage | null> => {
   const path = sitePath(requestedPath);
   if (!path) return null;
-  if (path === workRoot && draftId === undefined) return fallbackWorkPage(path, await getPage("/"));
   const endpoint = wordpressGraphql();
+  const workRoute = path === workRoot || isWorkProject(path);
   if (!endpoint) {
     if (draftId !== undefined) return null;
-    if (isWorkProject(path)) return fallbackWorkPage(path, await getPage("/"));
+    if (workRoute) return fallbackWorkPage(path, await getPage("/"));
     const page = fixture.pages.find((entry) => sitePath(entry.path) === path);
     if (page) return { ...page, path, databaseId: 0, portfolio: path === "/" ? portfolioSeed.projects : undefined };
     const about = aboutRoutes.find(route => route.path === path);
@@ -408,7 +408,7 @@ export const getPage = cache(async (requestedPath: string, draftId?: number, rev
 
   if (draftId === undefined) {
     const page = await readPublishedPage(endpoint.href, path);
-    return page ?? (isWorkProject(path) ? fallbackWorkPage(path, await getPage("/")) : null);
+    return page ?? (workRoute ? fallbackWorkPage(path, await getPage("/")) : null);
   }
   const page = await readPage(endpoint.href, path, draftId, revisionId);
   return page?.databaseId === draftId ? page : null;
