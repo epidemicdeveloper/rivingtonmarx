@@ -256,5 +256,19 @@ The temporary period appeared on the live About heading 11.8 seconds after click
 - WordPress accepted plugin 1.6.0, but its old form-completeness check still expected the hidden fixed fields. Plugin 1.6.1 checks the repeater that editors now submit. WP Engine dev accepted the update.
 - In ACF Pro, created Portfolio draft 299, added three photos with individual alt overrides, saved, dragged the first photo below the second, removed it, then edited the last photo's alt text. Saved and reloaded. Two photos remained in the intended order, with both custom alt values. An authenticated WordPress GraphQL query returned the same two rows and exact alt text.
 - GitHub automatically built feature commit `6883eee` as Vercel Preview `dpl_BG79srDMtMgNNs23EtFSJTMEmp6Y`. The hosted Preview showed all ten original projects. The Pink Pony story advanced from image 01/16 to 02/16. Opening the test draft URL without its signed session showed Page unavailable.
-- The signed draft Preview returned HTTP 502 before the draft could render. A local production-mode Next.js request using WP Engine dev reproduced the failure. The feature branch remains unmerged and the test record remains a draft.
+- The initial signed draft Preview returned HTTP 502 before the draft could render. A local production-mode Next.js request using WP Engine dev also returned 502.
 - Vercel's environment inventory showed that the WordPress application username and password were scoped to older Preview branches. Added those server-only variables to the gallery Preview branch and pushed this record to trigger a GitHub build that includes the configuration.
+- The rebuilt Preview served the signed draft with photos 14 then 13, the exact saved custom alt text for both, and noindex metadata. The gallery advanced from 01/02 to 02/02. Exiting Draft Mode made the draft route unavailable. The verified commit `f6aea47` was fast-forwarded into `main` and GitHub automatically built production deployment `dpl_8tn6tcv8Vtj5AvU9tjcQCUJYf2NN`. On the live site, The Pink Pony still showed 16 images, all ten original projects were present, and the unsigned draft remained unavailable.
+
+### Live Portfolio publish and restoration
+
+- Followed the native About editor's Preview Changes destination. It opened the live Next.js About page in Draft Mode, with noindex metadata and the Exit draft preview control. The browser did not expose the popup for separately verifying the unsaved-edit path. No About changes were published.
+- On Midcentury Globetrotter, swapped images 01 and 02, changed image 02's placement alt text, and clicked Update in WordPress. About nine seconds after the click, all four live image URLs and alt values exactly matched the intended test state. Restored the original order and alt text in WordPress. About eight seconds after the restoration click, all four live pairs exactly matched the original baseline.
+- Vercel's latest production deployment was `dpl_8tn6tcv8Vtj5AvU9tjcQCUJYf2NN` both before and after the test. Neither publish triggered a rebuild.
+
+[Vercel Request Logs](https://vercel.com/epidemic-developer/rivingtonmarx/logs?datasource=legacy-logs) recorded both saves as `POST /api/revalidate` from WP Engine dev WordPress on December 6, 2026. Both returned HTTP 200 on the same production deployment.
+
+| WordPress save | Time (Asia/Manila) | HTTP result | Vercel request ID |
+| --- | --- | --- | --- |
+| Publish the temporary image order and alt text | 18:49:33.721 | 200 | `2g7nq-1796554173721-f9718eaa2547` |
+| Restore the original image order and alt text | 18:49:50.976 | 200 | `6gfvf-1796554190976-9e88a18d25e3` |
