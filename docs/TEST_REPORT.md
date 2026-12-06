@@ -224,3 +224,9 @@ The temporary period appeared on the live About heading 11.8 seconds after click
 - A separate disposable WordPress test published an opted-in Work Page with AIOSEO 5.0.6.1. The webhook returned 200, Next.js rendered the configured title, description, social title and canonical, and all 11 fixture projects matched the Home payload.
 - All 14 Chromium tests passed. They covered slug changes through the Work controls and Portfolio Index, same-URL deck and story history, direct story links, aliases and the existing About behavior. All 10 settled screenshot pairs across 1440 × 900 and 390 × 844 had zero differences above the 20/255 channel threshold against the accepted implementation. The 12-width Work and story sweep from 320 through 3840 CSS pixels found no horizontal overflow or browser page errors.
 - The read-only WP Engine dev check confirmed ACF Pro was active and AIOSEO was absent. The changes and fixture editor tests were local.
+
+### Hosted Work SEO Preview
+
+- GitHub automatically built the Work changes as protected Vercel Preview. WP Engine dev accepted Rivington Marx Headless 1.5.1. All in One SEO 5.0.6.2 was active by the time of the hosted check.
+- Created and opted in the native Work Page (ID 287, slug `work`), left its body empty, and saved the SEO title and description in both AIOSEO and Work SEO. The Page stayed in Draft. Signed Preview returned the configured title and description, a noindex directive, and the same ten Portfolio projects. A request without the draft session did not contain the draft description.
+- On hosted Preview, advancing to Tailored In Stone updated the address while the gallery stayed closed. The story kept that address, Back restored the deck, and Forward reopened the story. `/project/the-pink-pony?source=qa` reached its canonical Work story with the query preserved. The public Preview deck, stories, and index data matched the existing live layout.
