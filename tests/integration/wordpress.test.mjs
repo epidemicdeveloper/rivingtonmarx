@@ -156,6 +156,14 @@ function fixtureServer(state) {
       return;
     }
 
+    if (request.url?.startsWith("/wp-json/wp/v2/pages/401?")) {
+      send({ aioseo_head_json: {
+        title: "WordPress profile SEO title",
+        description: "WordPress profile SEO description",
+      } });
+      return;
+    }
+
     if (request.url?.startsWith("/wp-json/wp/v2/pages/321?")) {
       const schema = {
         "@context": "https://schema.org",
@@ -236,6 +244,8 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   context.after(() => { if (next.exitCode === null) next.kill(); });
 
   const frontend = (path, options) => fetch(origin + path, { redirect: "manual", ...options });
+  const slideMetadata = (path, options) =>
+    frontend("/api/presentation-metadata?" + new URLSearchParams({ path }), options);
   let ready = false;
   for (let attempt = 0; attempt < 50; attempt += 1) {
     ready = await frontend("/robots.txt").then((result) => result.ok, () => false);
@@ -448,6 +458,9 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   const newWork = await frontend("/work/new-work-fixture");
   assert.equal(newWork.status, 200);
   assert.match(await newWork.text(), /data-work-route="\/work\/new-work-fixture"/);
+  assert.deepEqual(await (await slideMetadata("/work/new-work-fixture")).json(), {
+    title: "A new project", description: "An edit from WordPress.",
+  });
   const oldWork = await frontend(originalProjectPath);
   assert.equal(oldWork.status, 308);
   assert.equal(oldWork.headers.get("location"), state.workRedirect.to);
@@ -469,6 +482,7 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   assert.match(privateProjectHtml, /noindex/);
   assert.equal(presentationData(privateProjectHtml).groups.work.entries.at(-1).short, "Private Portfolio project");
   assert.equal((await frontend(state.projectDraft.path)).status, 404);
+  assert.equal((await slideMetadata(state.projectDraft.path, { headers: { cookie: projectCookie } })).status, 404);
   assert.doesNotMatch(await (await frontend("/")).text(), /Private Portfolio project/);
   state.projectDraft = null;
   state.workRedirect = null;
@@ -508,6 +522,9 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   assert.match(await (await frontend("/work")).text(), /Work published SEO title/);
   await postWebhook(JSON.stringify({ id: randomUUID(), type: "seo.updated", paths: ["/work"] }));
   assert.match(await (await frontend("/work")).text(), /Work metadata after webhook/);
+  assert.deepEqual(await (await slideMetadata("/work")).json(), {
+    title: "Work metadata after webhook", description: "Editorial Work description",
+  });
 
   state.workAioseoDisabled = true;
   await postWebhook(JSON.stringify({ id: randomUUID(), type: "seo.updated", paths: ["/work"] }));
@@ -542,6 +559,11 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   const profileHtml = await profile.text();
   assert.match(profileHtml, /data-about-slide="1"/);
   assert.match(profileHtml, /data-about-paths="[^"]*renamed-profile/);
+  assert.match(profileHtml, /<title>WordPress profile SEO title<\/title>/);
+  assert.match(profileHtml, /name="description" content="WordPress profile SEO description"/);
+  assert.deepEqual(await (await slideMetadata(state.aboutSlides[1].path)).json(), {
+    title: "WordPress profile SEO title", description: "WordPress profile SEO description",
+  });
   assert.equal(aboutData[1].title, "Renamed profile heading");
   assert.deepEqual(presentationData(profileHtml).groups.about.entries, aboutData);
   const oldProfile = await frontend(priorProfile);

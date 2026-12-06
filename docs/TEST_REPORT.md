@@ -230,3 +230,15 @@ The temporary period appeared on the live About heading 11.8 seconds after click
 - GitHub automatically built the Work changes as protected Vercel Preview. WP Engine dev accepted Rivington Marx Headless 1.5.1. All in One SEO 5.0.6.2 was active by the time of the hosted check.
 - Created and opted in the native Work Page (ID 287, slug `work`), left its body empty, and saved the SEO title and description in both AIOSEO and Work SEO. The Page stayed in Draft. Signed Preview returned the configured title and description, a noindex directive, and the same ten Portfolio projects. A request without the draft session did not contain the draft description.
 - On hosted Preview, advancing to Tailored In Stone updated the address while the gallery stayed closed. The story kept that address, Back restored the deck, and Forward reopened the story. `/project/the-pink-pony?source=qa` reached its canonical Work story with the query preserved. The public Preview deck, stories, and index data matched the existing live layout.
+
+### Live Work release
+
+- GitHub `main` fast-forwarded from `10f1c07` to `a7e0daf`. Vercel reported automatic production deployment `dpl_GmD5sBUmvC6Uq8upohjgbKNQsYEy` Ready for that exact commit.
+- WordPress Page 287 already showed Published, Public, and included on the frontend when checked, so no second publication was needed. Live `/work` rendered the configured title and description in its search and Open Graph metadata, with canonical `https://rivingtonmarx.com/work`. The Vercel host emitted noindex and its robots.txt disallowed all crawling. The existing sitewide indexing policy was left in place.
+- Live desktop smoke checks showed the prototype's split deck, project photograph and quote, and all ten original Portfolio Index entries. Next slide changed the URL to `/work/tailored-in-stone`, and opening the story kept the URL. The legacy Pink Pony URL opened the story on its Work URL with its query intact. Selecting Adventures in Moodsetting from the index set `/work/adventures-in-moodsetting`. The desktop and mobile pixel comparisons above were run before release.
+
+### Local Work and About metadata navigation
+
+- Typecheck, lint, presentation script syntax check and the production build passed.
+- Chromium verified that Work and About slide navigation, Back, Forward and refresh show the same title and single description as a direct request for the same route.
+- The local WordPress integration fixture passed. It verified Portfolio summary metadata, AIOSEO values for a renamed profile, Work SEO updates through revalidation, and exclusion of a private project from the public metadata endpoint even with its preview cookie.

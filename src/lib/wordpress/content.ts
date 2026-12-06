@@ -402,8 +402,13 @@ export const getPage = cache(async (requestedPath: string, draftId?: number, rev
     if (workRoute) return fallbackWorkPage(path, await getPage("/"));
     const page = fixture.pages.find((entry) => sitePath(entry.path) === path);
     if (page) return { ...page, path, databaseId: 0, portfolio: path === "/" ? portfolioSeed.projects : undefined };
-    const about = aboutRoutes.find(route => route.path === path);
-    return about ? { ...about, databaseId: 0, sourceKey: "standard", fields: [], description: "" } : null;
+    const index = aboutRoutes.findIndex(route => route.path === path);
+    if (index === -1) return null;
+    const fields = fixture.pages.find(entry => entry.sourceKey === "index")?.fields.filter(
+      field => field.section === `about · slide ${index + 1}` && field.type !== "image",
+    ) ?? [];
+    return { ...aboutRoutes[index], databaseId: 0, sourceKey: "standard", fields: [],
+      description: fields[2]?.value ?? "" };
   }
 
   if (draftId === undefined) {

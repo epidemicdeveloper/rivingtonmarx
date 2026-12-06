@@ -312,9 +312,52 @@
       const currentProjectPath = () => location.pathname.replace(/%[a-f\d]{2}/gi, escape => escape.toLowerCase());
       const currentWorkView = () => history.state?.rivingtonWorkView;
       const isWorkLocation = () => location.pathname === '/work' || workPaths.includes(currentProjectPath());
+      const metadataPath = () => location.pathname.replace(/%[a-f\d]{2}/gi, escape => escape.toLowerCase());
+      let lastMetadataPath = metadataPath();
+      let metadataRequest;
+      const draftPath = document.querySelector('.preview-exit') ? lastMetadataPath : null;
+      let draftMetadata;
+      const setMetadata = ({ title, description }) => {
+        if (typeof title === 'string') document.title = title;
+        const meta = document.querySelector('meta[name="description"]');
+        if (!description) {
+          meta?.remove();
+        } else if (meta) {
+          meta.content = description;
+        } else {
+          const element = document.createElement('meta');
+          element.name = 'description';
+          element.content = description;
+          document.head.append(element);
+        }
+      };
+      const syncMetadata = async () => {
+        const path = metadataPath();
+        if (path === lastMetadataPath) return;
+        if (lastMetadataPath === draftPath) {
+          draftMetadata = { title: document.title, description: document.querySelector('meta[name="description"]')?.content };
+        }
+        lastMetadataPath = path;
+        metadataRequest?.abort();
+        if (path === draftPath && draftMetadata) {
+          setMetadata(draftMetadata);
+          return;
+        }
+        const request = new AbortController();
+        metadataRequest = request;
+        try {
+          const response = await fetch(`/api/presentation-metadata?path=${encodeURIComponent(path)}`, { signal: request.signal });
+          if (!response.ok) return;
+          const metadata = await response.json();
+          if (!request.signal.aborted && metadataPath() === path) setMetadata(metadata);
+        } catch {
+          // Navigation remains usable if WordPress metadata is temporarily unavailable.
+        }
+      };
       const pushUrl = (url, state = null) => {
         if (browserUrl() !== url || (state && state.rivingtonWorkView !== currentWorkView())) {
           history.pushState(state, '', url);
+          syncMetadata();
         }
       };
       const syncSectionUrl = (previousGroup, selectProject = false) => {
@@ -525,7 +568,10 @@
         track.querySelector('.slide.is-active .work-view')?.focus({ preventScroll: true });
         if (!syncUrl || currentProjectPath() !== workPaths[openProjectIndex]) return;
         if (currentWorkView() === 'story') history.back();
-        else history.replaceState({ rivingtonWorkIndex: openProjectIndex }, '', '/work');
+        else {
+          history.replaceState({ rivingtonWorkIndex: openProjectIndex }, '', '/work');
+          syncMetadata();
+        }
       };
 
       prev.addEventListener('click', () => goTo(activeIndex - 1));
@@ -821,8 +867,10 @@
         if (directProject >= 0 && currentWorkView() !== 'deck') openProject(directProject, false);
       } else if (!directAbout && route(location.hash, false) && activeGroup === 'about' && aboutPaths[activeIndex]) {
         history.replaceState(null, '', aboutUrl(activeIndex));
+        syncMetadata();
       }
       addEventListener('popstate', () => {
+        syncMetadata();
         const projectIndex = workPaths.indexOf(currentProjectPath());
         if (projectView.classList.contains('is-open')) closeProject(false);
         if (indexOverlay.classList.contains('is-open')) setIndex(false);

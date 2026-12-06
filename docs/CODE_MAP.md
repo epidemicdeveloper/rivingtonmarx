@@ -39,3 +39,5 @@ A top-level WordPress Page opted in at slug `work` supplies the Work landing met
 The About presentation lives in `src/content/presentation.ts` and `public/presentation/index.js`. The WordPress plugin assigns each About Page a stable slide number with `_rivington_about_slide` and returns its current hierarchical URL and text fields through `rivingtonAboutSlides`. Next.js overlays the published Page text on the existing Home layout. The site continues to read images from Home and uses `src/content/about.ts` for demo routes and legacy links.
 
 **Tools > About Pages** prepares drafts and migrates text once. The same ACF keys are retained on the corresponding Pages. WordPress controls profile slugs and SEO, while the frontend updates browser history when the active About slide changes.
+
+Work and About history changes request the published title and description from `/api/presentation-metadata`. The endpoint calls the same metadata resolver as direct page requests. An About profile with an empty SEO description and excerpt uses its introductory copy.
