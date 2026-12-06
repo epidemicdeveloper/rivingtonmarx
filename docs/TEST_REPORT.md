@@ -143,3 +143,24 @@ Chromium displayed both Troy's portrait and the Parlors & Power photograph in th
 - A mocked WordPress integration verified that Page text renders identically in Home and the dedicated profile, a published slug change reaches the site after revalidation, and the old slug redirects.
 - Compared the five local slides to the supplied prototype at 1148 x 901 in Chromium. Heading text and font size, image files and counts, image panel bounds, and crop positioning matched. Browser tests also checked Back and Forward and the mobile homepage link.
 - PHP runtime and live WordPress migration were not exercised. This change was not deployed.
+
+## WP Engine 1.4.0 and Vercel Preview rollout
+
+- WordPress confirmed the plugin update from 1.3.0 to 1.4.0. About preflight found five existing published Pages, and migration completed without changing their status. Verified 29 ACF text fields across the five editors and confirmed their paths through the live WordPress GraphQL response. All packaged PHP files passed PHP 8.4 syntax checks.
+- GitHub preview/riv2-wordpress advanced to f51f6e37921f24a8351e231d3d4aac15fb6debb6. Vercel deployment dpl_2UpoHCF2JH5fSMe5DBFN6JyLFsyS reached READY as Preview. GitHub main and the existing Vercel production alias were unchanged.
+- Authenticated HTTP checks returned 200 and noindex for Home, About, and all four profiles. All five profile routes selected the correct slide and used the same About presentation data as Home. All included the WordPress paths and original one-plus-four-pairs image layout. Browser navigation and prototype layout were tested locally before rollout.
+
+## WordPress editor preview audit (2026-12-06)
+
+- Passed `npm run typecheck`, `npm run lint`, `npm run build` and both Node integration tests. The mocked WordPress preview test covered an invalid signature, signed entry, draft output, noindex and exit.
+- Nine Playwright Chromium tests passed using local Edge and demo content. The browser suite does not exercise the WordPress editor preview control.
+- Live editor verification was blocked. This session could not connect to the WP Engine login or GraphQL endpoint. No WordPress content, settings or deployments were changed.
+- Source review confirmed that the Page metabox opens Next.js Draft Mode using the saved Page record and its saved ACF fields. The native Preview control is unconnected and the resolver does not load editor autosaves. Portfolio uses Home preview with no per-project action. Standard Posts have no mapped Next.js route.
+
+## Native WordPress Page preview implementation (2026-12-06)
+
+- Passed `npm run typecheck`, `npm run lint`, `npm run build` and both Node integration tests. The revision fixture verified the signed handoff, rendering from the selected revision, private/no-store and noindex output, visitor isolation, rejection of altered revision IDs, and a 404 without a session cookie for an unavailable revision.
+- All nine Playwright Chromium regression tests passed using local Edge. All WordPress PHP sources passed PHP 8.4 syntax checks, and the block editor script passed `node --check`.
+- In disposable local WordPress 7.1.5 with ACF 6.8.12 and WPGraphQL 2.29.0, Chromium clicked the native Gutenberg Preview control against the production Next.js build. The private preview showed unsaved core title and body changes on a published standard Page, and unsaved ACF heading and image alt changes on a published Press Page. A fresh browser context saw the published versions. Both previews showed noindex and the exit control.
+- The same local WordPress install passed native Classic Editor **Preview Changes** on published Press content. The edited ACF heading and image alt appeared in the signed preview, with noindex, while a fresh browser context saw the saved heading and alt.
+- The final Gutenberg rerun also verified a second ACF preview with a different heading and the normal preview workflow for an existing unpublished draft. The draft returned 404 to a fresh browser context. Clicking **Exit draft preview** returned 303 and cleared access to the draft in the editor’s browser.

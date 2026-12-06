@@ -18,9 +18,14 @@ export function previewId(value: string): number | undefined {
   return id > 0 && id <= 2_147_483_647 ? id : undefined;
 }
 
-export async function startPreview(key: string, id: number, path: string): Promise<void> {
+export function previewScope(timestamp: number | string, id: number, path: string, revisionId?: number): string {
+  const scope = `${timestamp}.${id}.${path}`;
+  return revisionId === undefined ? scope : `${scope}.${revisionId}`;
+}
+
+export async function startPreview(key: string, id: number, path: string, revisionId?: number): Promise<void> {
   const expires = epochSeconds() + SESSION_SECONDS;
-  const scope = `${expires}.${id}.${path}`;
+  const scope = previewScope(expires, id, path, revisionId);
   const token = `${scope}.${sign(key, scope)}`;
   (await draftMode()).enable();
   (await cookies()).set(PREVIEW_COOKIE, token, {
@@ -32,20 +37,25 @@ export async function startPreview(key: string, id: number, path: string): Promi
   });
 }
 
-export async function getDraftId(requestedPath: string): Promise<number | undefined> {
+export async function getDraft(requestedPath: string): Promise<{ id: number; revisionId?: number } | undefined> {
   if (!(await draftMode()).isEnabled) return undefined;
 
   const key = previewSecret();
   const token = (await cookies()).get(PREVIEW_COOKIE)?.value;
   if (!key || !token) return undefined;
-  const [expires, id, path, signature, extra] = token.split(".");
+  const parts = token.split(".");
+  const [expires, rawId, path] = parts;
+  const id = previewId(rawId ?? "");
+  const revisionId = parts.length === 5 ? previewId(parts[3]) : undefined;
+  const signature = parts.at(-1);
 
   if (
-    extra !== undefined || !expires || !id || !path || !signature ||
+    (parts.length !== 4 && (parts.length !== 5 || revisionId === undefined)) ||
+    !expires || !id || !path || !signature ||
     !/^\d{10}$/.test(expires) || Number(expires) <= epochSeconds() ||
-    path !== sitePath(requestedPath) || !hasSignature(key, `${expires}.${id}.${path}`, signature)
+    path !== sitePath(requestedPath) || !hasSignature(key, previewScope(expires, id, path, revisionId), signature)
   ) return undefined;
-  return previewId(id);
+  return { id, revisionId };
 }
 
 export async function endPreview(): Promise<void> {

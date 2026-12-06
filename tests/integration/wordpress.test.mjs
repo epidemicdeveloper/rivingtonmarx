@@ -89,6 +89,11 @@ function fixtureServer(state) {
         }
         const draft = variables.draftId === 321 &&
           request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
+        const revision = variables.revisionId === 654 && /revisionId: \$revisionId/.test(query);
+        if (variables.revisionId !== undefined && (!draft || !revision)) {
+          send({ data: { rivingtonPage: null } });
+          return;
+        }
         const authorized = draft || (!variables.draftId && state.published);
         const page = variables.path === state.path && authorized ? {
           databaseId: 321,
@@ -97,8 +102,8 @@ function fixtureServer(state) {
           title: state.title,
           description: "Staging fixture description",
           fields: [
-            { key: "heading", value: draft ? "Private draft heading" : state.content },
-            { key: "body", value: "<p><strong>Staging body</strong></p>" },
+            { key: "heading", value: revision ? "Unsaved ACF revision heading" : draft ? "Private draft heading" : state.content },
+            { key: "body", value: revision ? "<p>Unsaved editor body</p>" : "<p><strong>Staging body</strong></p>" },
           ],
         } : null;
         send({ data: { rivingtonPage: page } });
@@ -263,6 +268,27 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   const exit = await frontend("/api/exit-preview", { method: "POST", headers: { cookie, origin } });
   assert.equal(exit.status, 303);
   assert.match(exit.headers.getSetCookie().join("; "), /rivington_preview=;/);
+
+  query.set("revision", "654");
+  assert.equal((await frontend("/api/preview?" + query)).status, 401, "saved-preview signature cannot authorize a revision");
+  query.set("sig", signature(previewKey, `${timestamp}.321.${state.path}.654`));
+  const revisionPreview = await frontend("/api/preview?" + query);
+  assert.equal(revisionPreview.status, 303);
+  const revisionCookie = revisionPreview.headers.getSetCookie().map(value => value.split(";")[0]).join("; ");
+  const revisionPage = await frontend(state.path, { headers: { cookie: revisionCookie } });
+  assert.match(revisionPage.headers.get("cache-control"), /private.*no-store/);
+  const revisionHtml = await revisionPage.text();
+  assert.match(revisionHtml, /Unsaved ACF revision heading/);
+  assert.match(revisionHtml, /Unsaved editor body/);
+  assert.match(revisionHtml, /noindex/);
+  const publicHtml = await (await frontend(state.path)).text();
+  assert.doesNotMatch(publicHtml, /Unsaved ACF revision heading|Unsaved editor body/);
+  query.set("revision", "655");
+  assert.equal((await frontend("/api/preview?" + query)).status, 401, "revision cannot be replaced");
+  query.set("sig", signature(previewKey, `${timestamp}.321.${state.path}.655`));
+  const missingRevision = await frontend("/api/preview?" + query);
+  assert.equal(missingRevision.status, 404);
+  assert.deepEqual(missingRevision.headers.getSetCookie(), []);
 
   state.robots = "noindex, nofollow";
   await postWebhook(JSON.stringify({ id: randomUUID(), type: "seo.updated" }));
