@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Rivington Marx Headless
  * Description: Studio page fields, WPGraphQL queries, editor previews and publish webhooks for the Rivington Marx frontend.
- * Version: 1.6.0
+ * Version: 1.6.1
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Text Domain: rivington-headless

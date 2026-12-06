@@ -230,6 +230,13 @@ function editor_submission_is_complete(int $id): bool {
     }
 
     $legacy_fields = navigation_legacy_fields($source);
+    $gallery_key = field_key(PORTFOLIO_GALLERY, PORTFOLIO_GALLERY);
+    if ($layout !== null && acf_get_field($gallery_key)) {
+        if (!array_key_exists($gallery_key, $fields)) {
+            return false;
+        }
+        $legacy_fields += array_fill_keys(array_column(portfolio_legacy_gallery_slots($layout), 'key'), true);
+    }
     if ($source === 'index' && portfolio_migrated()) {
         $legacy_fields += portfolio_home_field_keys();
     }
