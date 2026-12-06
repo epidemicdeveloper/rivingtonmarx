@@ -44,6 +44,9 @@ function field_key(string $source, string $key): string {
 }
 
 function page_path(\WP_Post $post, bool $preview = false): ?string {
+    if ($post->post_type === PORTFOLIO_TYPE) {
+        return portfolio_project_path($post, $preview);
+    }
     if ($post->post_type !== 'page') {
         return null;
     }
@@ -106,6 +109,9 @@ function standard_page_path(\WP_Post $post, bool $preview): ?string {
     }
 
     $path = '/' . implode('/', array_reverse($segments));
+    if ($path === PORTFOLIO_PATH || str_starts_with($path, PORTFOLIO_PATH . '/')) {
+        return null;
+    }
     foreach (content_definitions() as $definition) {
         if ($definition['path'] === $path) {
             return null;

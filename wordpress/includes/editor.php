@@ -6,6 +6,9 @@ add_action('acf/init', __NAMESPACE__ . '\\register_fields');
 add_action('acf/validate_save_post', __NAMESPACE__ . '\\validate_complete_editor_submission');
 add_action('acf/save_post', __NAMESPACE__ . '\\protect_draft_fields', 5);
 add_action('add_meta_boxes_page', __NAMESPACE__ . '\\register_page_controls');
+add_action('add_meta_boxes_' . PORTFOLIO_TYPE, __NAMESPACE__ . '\register_portfolio_controls');
+add_filter('post_row_actions', __NAMESPACE__ . '\portfolio_row_actions', 10, 2);
+add_filter('wp_insert_post_data', __NAMESPACE__ . '\save_portfolio_slug', 10, 2);
 add_action('save_post_page', __NAMESPACE__ . '\\save_page_controls', 10, 2);
 add_action('admin_post_rivington_preview', __NAMESPACE__ . '\\send_editor_to_preview');
 
@@ -44,6 +47,7 @@ function register_fields(): void {
         $source = portfolio_source_key($slug);
         register_content_group($source, $definition['title'], $definition['fields'], $source);
     }
+    register_content_group(PORTFOLIO_PROJECT_LAYOUT, 'Portfolio Project', portfolio_project_slots(), PORTFOLIO_PROJECT_LAYOUT);
 }
 
 function register_content_group(string $source, string $title, array $slots, string $location): void {
@@ -140,9 +144,9 @@ function validate_link_field(bool|string $valid, mixed $value): bool|string {
 
 function editor_submission_is_complete(int $id): bool {
     $fields = $_POST['acf'] ?? null;
-    $slug = portfolio_slug($id);
-    $source = $slug === '' ? source_key($id) : portfolio_source_key($slug);
-    $definition = $slug === '' ? (content_definitions()[$source] ?? null) : (portfolio_definitions()[$slug] ?? null);
+    $layout = get_post_type($id) === PORTFOLIO_TYPE ? portfolio_layout($id) : null;
+    $source = $layout['source'] ?? source_key($id);
+    $definition = $layout ?? (content_definitions()[$source] ?? null);
     $slide = about_content_migrated() ? about_slide_index($id) : null;
     if ($slide !== null) {
         $source = 'index';
@@ -194,6 +198,63 @@ add_action('acf/init', static function (): void {
 
 function register_page_controls(\WP_Post $post): void {
     add_meta_box('rivington-headless', 'Rivington Marx frontend', __NAMESPACE__ . '\\render_page_controls', 'page', 'side');
+}
+
+function register_portfolio_controls(\WP_Post $post): void {
+    remove_meta_box('slugdiv', PORTFOLIO_TYPE, 'normal');
+    add_meta_box('rivington-portfolio-url', 'Frontend URL', __NAMESPACE__ . '\render_portfolio_controls', PORTFOLIO_TYPE, 'side');
+}
+
+function render_portfolio_controls(\WP_Post $post): void {
+    if ($post->post_status !== 'pending' || current_user_can('publish_post', $post->ID)) {
+        wp_nonce_field('rivington_portfolio_slug_' . $post->ID, 'rivington_portfolio_slug_nonce');
+        echo '<p><label for="rivington-portfolio-slug">URL slug</label></p>';
+        echo '<input class="widefat" type="text" id="rivington-portfolio-slug" name="rivington_portfolio_slug" value="' . esc_attr($post->post_name) . '">';
+        echo '<p>WordPress generates a slug from the title when this field is blank.</p>';
+    }
+    $path = portfolio_project_path($post, true);
+    if ($path !== null && frontend_url() !== '') {
+        echo '<p><code>' . esc_html($path) . '</code></p>';
+    }
+    if ($post->post_status === 'auto-draft') {
+        echo '<p>Save a draft to preview the project on the frontend.</p>';
+    } elseif (can_open_frontend_preview($post)) {
+        echo '<p><a class="button" href="' . esc_url(page_preview_action_url($post->ID)) . '">Preview on the frontend</a></p>';
+        echo '<p>This button opens the last saved version.</p>';
+    }
+}
+
+function save_portfolio_slug(array $data, array $postarr): array {
+    $id = (int) ($postarr['ID'] ?? 0);
+    $input = $_POST['rivington_portfolio_slug'] ?? null;
+    $nonce = $_POST['rivington_portfolio_slug_nonce'] ?? null;
+    if (($data['post_type'] ?? '') !== PORTFOLIO_TYPE || $id < 1 || !is_string($input) || !is_string($nonce)
+        || !wp_verify_nonce(wp_unslash($nonce), 'rivington_portfolio_slug_' . $id)
+        || !current_user_can('edit_post', $id)
+        || ($data['post_status'] === 'pending' && !current_user_can('publish_post', $id))) {
+        return $data;
+    }
+    $slug = sanitize_title(wp_unslash($input));
+    if ($slug === '') {
+        $slug = sanitize_title(wp_unslash($data['post_title']));
+    }
+    $data['post_name'] = wp_unique_post_slug($slug, $id, $data['post_status'], PORTFOLIO_TYPE, 0);
+    return $data;
+}
+
+function portfolio_row_actions(array $actions, \WP_Post $post): array {
+    if ($post->post_type !== PORTFOLIO_TYPE) {
+        return $actions;
+    }
+    if (can_open_frontend_preview($post) && in_array($post->post_status, ['draft', 'pending', 'private', 'publish', 'future'], true)) {
+        $actions['rivington_preview'] = '<a href="' . esc_url(page_preview_action_url($post->ID)) . '">Preview on frontend</a>';
+    }
+    $path = portfolio_project_path($post);
+    if ($path !== null && $post->post_status === 'publish' && $post->post_password === ''
+        && frontend_url() !== '' && portfolio_project_visible($post)) {
+        $actions['view'] = '<a href="' . esc_url(frontend_url() . $path) . '">View on frontend</a>';
+    }
+    return $actions;
 }
 
 function render_page_controls(\WP_Post $post): void {

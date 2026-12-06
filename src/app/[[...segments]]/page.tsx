@@ -2,11 +2,12 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getAboutSlides, getNavigation, getPage, getRedirect } from '@/lib/wordpress/content';
+import { getAboutSlides, getNavigation, getPage, getRedirect, portfolioWithPreview } from '@/lib/wordpress/content';
 import { getDraft } from '@/lib/wordpress/preview';
 import { getPageMetadata, getPageSchema } from '@/lib/wordpress/seo';
 import { getPresentation } from '@/content/presentation';
 import { aboutAlias, aboutRoutes, aboutSlide } from '@/content/about';
+import { workRoot } from '@/content/work';
 import { renderNavigation } from '@/content/navigation';
 import { richText } from '@/content/rich-text';
 import { quoteDelivery } from '@/lib/quote';
@@ -60,7 +61,8 @@ export default async function StudioPage({ params }: Props) {
   const identity = /^about-([0-4])$/.exec(page.sourceKey);
   const requestedAboutSlide = identity ? Number(identity[1]) : slides === null ? aboutSlide(page.path)
     : slides.find(slide => slide.path === page.path)?.index;
-  const home = requestedAboutSlide === undefined ? null : await getPage('/');
+  const workRoute = page.sourceKey === 'work' || page.sourceKey === 'portfolio';
+  const home = requestedAboutSlide === undefined && !workRoute ? null : await getPage('/');
   const aboutIndex = home ? requestedAboutSlide : undefined;
   const layout = home ?? page;
   const aboutPaths = slides === null ? [] : aboutRoutes.map((_, index) =>
@@ -72,16 +74,20 @@ export default async function StudioPage({ params }: Props) {
   const fields = layout.sourceKey === 'index'
     ? layout.fields.filter(field => !aboutFields.has(field.key)).concat([...aboutFields.values()])
     : layout.fields;
-  const aboutHeading = aboutIndex === undefined ? undefined
+  const stageHeading = workRoute ? page.title : aboutIndex === undefined ? undefined
     : page.fields[0]?.value || page.title;
+  const project = workRoute && draft ? page.portfolio?.[0] : undefined;
+  const portfolio = project && home ? portfolioWithPreview(home, project) : layout.portfolio;
   const menus = home || (layout.sourceKey === 'index' && slides !== null) ? navigation ?? navigationSeed.items : navigation;
   const navigationContext = {
     path: page.path,
     aboutPath: slides !== null ? aboutPaths[0] : aboutIndex !== undefined ? aboutRoutes[0].path : null,
     aboutActive: aboutIndex !== undefined,
+    workPath: workRoot,
+    workActive: workRoute,
   };
-  const template = getPresentation(layout.sourceKey, fields, layout.portfolio,
-    menus === null ? undefined : { items: menus, ...navigationContext }, aboutHeading);
+  const template = getPresentation(layout.sourceKey, fields, portfolio,
+    menus === null ? undefined : { items: menus, ...navigationContext }, stageHeading);
   const index = layout.sourceKey === 'index';
   const hasServiceHeader = services.includes(page.sourceKey) || page.sourceKey === 'press';
   const stylesheet = hasServiceHeader ? 'service-detail' : layout.sourceKey;
@@ -98,7 +104,7 @@ export default async function StudioPage({ params }: Props) {
       {page.sourceKey === 'press' && <link rel="stylesheet" href="/presentation/press.css" precedence="press" />}
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
       <link rel="stylesheet" href={`/presentation/${index ? 'mobile-home' : 'mobile-detail'}.css`} precedence="responsive" />
-      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-about-paths={index ? JSON.stringify(aboutPaths) : undefined} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
+      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-about-paths={index ? JSON.stringify(aboutPaths) : undefined} data-work-route={workRoute ? page.path : undefined} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
       {index && menus !== null && <noscript>
         <div className="static-navigation" dangerouslySetInnerHTML={{ __html: renderNavigation(menus, page.path, 'standard', navigationContext) }} />
       </noscript>}

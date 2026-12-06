@@ -38,7 +38,7 @@ function page_preview_autosave(int $id, int $revision_id, ?int $editor_id = null
 }
 
 function can_open_frontend_preview(\WP_Post $post): bool {
-    return $post->post_type === 'page' && current_user_can('edit_post', $post->ID)
+    return current_user_can('edit_post', $post->ID)
         && page_path($post, true) !== null && frontend_url() !== '' && strlen(configured_value('preview')) >= 32;
 }
 
@@ -106,9 +106,12 @@ function redirect_page_preview(int $id, string $path, string $frontend, string $
 /** Field keys and their ACF post-meta names for an approved Page layout. */
 function page_preview_field_names(int $id): array {
     $source = source_key($id);
-    $slide = about_content_migrated() ? about_slide_index($id) : null;
-    $slots = $slide !== null ? about_text_slots($slide) : (content_definitions()[$source]['fields'] ?? []);
-    if ($slide !== null) {
+    $layout = get_post_type($id) === PORTFOLIO_TYPE ? portfolio_layout($id) : null;
+    $slide = $layout === null && about_content_migrated() ? about_slide_index($id) : null;
+    $slots = $layout['fields'] ?? ($slide !== null ? about_text_slots($slide) : (content_definitions()[$source]['fields'] ?? []));
+    if ($layout !== null) {
+        $source = $layout['source'];
+    } elseif ($slide !== null) {
         $source = 'index';
     }
     $fields = [];

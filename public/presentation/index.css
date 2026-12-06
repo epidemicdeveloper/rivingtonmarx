@@ -285,6 +285,9 @@
     .project-link__no { color: #6f7069; font-size: 8px; }
     .project-link__title { font: 400 clamp(22px, 2vw, 34px)/1 var(--serif); letter-spacing: -.025em; }
     .project-link__type { font-size: 7px; letter-spacing: .15em; text-transform: uppercase; }
+    .project-link__type, .project-link__title, .index-preview__caption > *,
+    .copy-track[data-group="work"] .copy-panel, .slide--work .slide__caption,
+    .project-story .story-panel { overflow-wrap: anywhere; }
     .index-foot { display: flex; justify-content: space-between; color: #77786f; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
     .index-preview { position: relative; overflow: hidden; background: #24241f; }
     .index-preview img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.025); transition: opacity .4s ease, transform 1s var(--ease); }

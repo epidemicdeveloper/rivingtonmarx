@@ -57,8 +57,7 @@ function queue_post_change(int $id, \WP_Post $post, bool $update, ?\WP_Post $bef
     }
 
     if ($post->post_type === PORTFOLIO_TYPE) {
-        queue_path_change('/');
-        return;
+        queue_path_change('/', PORTFOLIO_PATH);
     }
 
     $last_public_path = (string) get_post_meta($id, LAST_PUBLIC_PATH_META, true);
@@ -79,7 +78,10 @@ function queue_post_change(int $id, \WP_Post $post, bool $update, ?\WP_Post $bef
 
 function queue_post_removal(int $id, \WP_Post $post): void {
     if ($post->post_status === 'publish') {
-        queue_path_change($post->post_type === PORTFOLIO_TYPE ? '/' : page_path($post));
+        queue_path_change(page_path($post));
+        if ($post->post_type === PORTFOLIO_TYPE) {
+            queue_path_change('/', PORTFOLIO_PATH);
+        }
         if (about_slide_index($id) !== null) {
             queue_path_change('/');
         }
@@ -101,7 +103,10 @@ function queue_meta_change($meta_id, int $id, string $key): void {
     }
     $post = get_post($id);
     if ($post instanceof \WP_Post && $post->post_status === 'publish') {
-        queue_path_change($post->post_type === PORTFOLIO_TYPE ? '/' : page_path($post));
+        queue_path_change(page_path($post));
+        if ($post->post_type === PORTFOLIO_TYPE) {
+            queue_path_change('/', PORTFOLIO_PATH);
+        }
         if (about_slide_index($id) !== null) {
             queue_path_change('/');
         }
@@ -110,7 +115,7 @@ function queue_meta_change($meta_id, int $id, string $key): void {
 
 function queue_option_change(string $option): void {
     if ($option === PORTFOLIO_PUBLIC || $option === PORTFOLIO_MIGRATED) {
-        queue_path_change('/');
+        queue_path_change('/', PORTFOLIO_PATH);
         return;
     }
     if ($option === PRIMARY_NAVIGATION_OPTION || $option === 'aioseo_options' || str_starts_with($option, 'theme_mods_')) {
@@ -129,8 +134,11 @@ function queue_seo_change($data, $aioseo_post = null) {
 
     $post = get_post($post_id);
     if ($post instanceof \WP_Post && $post->post_status === 'publish') {
-        queue_path_change($post->post_type === PORTFOLIO_TYPE ? '/' : page_path($post));
-        if (about_slide_index($id) !== null) {
+        queue_path_change(page_path($post));
+        if ($post->post_type === PORTFOLIO_TYPE) {
+            queue_path_change('/', PORTFOLIO_PATH);
+        }
+        if (about_slide_index($post_id) !== null) {
             queue_path_change('/');
         }
     }

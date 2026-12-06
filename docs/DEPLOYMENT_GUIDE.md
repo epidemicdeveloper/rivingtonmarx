@@ -13,6 +13,8 @@ The `rivingtonmarx` Vercel project builds from the [GitHub repository](https://g
 
 For the native Page preview update, deploy the compatible frontend before updating the WordPress plugin. On staging, open a published Page, edit a managed ACF field without clicking Update, and use native Preview. Confirm that the private preview shows the edit, a separate browser session sees the published version, and **Exit draft preview** returns to the public site.
 
+For the Work URLs and Portfolio editor update, verify the GitHub Preview build before installing Rivington Marx Headless 1.5.0 on the approved WordPress environment. The existing Portfolio migration and public cutover settings continue to control which source feeds Home and Work. Keep the existing migrated records, and test new projects on an isolated WordPress environment when the dev CMS also serves the live site.
+
 ## Quote email
 
 To enable delivery, configure `SITE_QUOTE_DELIVERY=resend`, `RESEND_API_KEY`, `RESEND_QUOTE_FROM` and `RESEND_QUOTE_TO` as runtime settings. Set up the sender domain in Resend and use a key scoped to sending. Keep the destination fixed in configuration. Use an approved staging inbox, verify the provider's delivery record, and confirm the email arrived with the correct reply-to address. Set a shared edge rate limit for `/api/quote` on the chosen hosting plan. The in-process limiter only covers a single server instance. [Resend send endpoint](https://resend.com/docs/api-reference/emails/send-email)

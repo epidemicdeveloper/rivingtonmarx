@@ -53,6 +53,12 @@ function fixtureServer(state) {
         }
         send({ data: { rivingtonNavigation: state.navigation ?? null } });
       } else if (operationName === "RivingtonPage") {
+        if (state.projectDraft?.path === variables.path) {
+          const authorized = variables.draftId === state.projectDraft.databaseId &&
+            request.headers.authorization === `Basic ${Buffer.from(state.credentials).toString("base64")}`;
+          send({ data: { rivingtonPage: authorized ? state.projectDraft : null } });
+          return;
+        }
         if (state.service && variables.path === state.service.path) {
           send({ data: { rivingtonPage: state.service } });
           return;
@@ -63,6 +69,10 @@ function fixtureServer(state) {
             send({
               errors: [{ message: 'Cannot query field "portfolio" on type "RivingtonPage".' }],
             });
+            return;
+          }
+          if (state.oldPortfolioTemplateSchema && query.includes("templateSlug")) {
+            send({ errors: [{ message: 'Cannot query field "templateSlug" on type "RivingtonPortfolioProject".' }] });
             return;
           }
           const { portfolio, ...home } = state.home;
@@ -112,7 +122,8 @@ function fixtureServer(state) {
         send({ data: { rivingtonRoutes: { nodes, pageInfo: { hasNextPage: false, endCursor: null } } } });
       } else if (operationName === "RivingtonRedirect") {
         const redirect = variables.path === state.previousPath && state.published ? state.path
-          : state.aboutRedirect?.from === variables.path ? state.aboutRedirect.to : null;
+          : state.aboutRedirect?.from === variables.path ? state.aboutRedirect.to
+          : state.workRedirect?.from === variables.path ? state.workRedirect.to : null;
         send({ data: { rivingtonRedirect: redirect } });
       } else {
         send({ errors: [{ message: "Unknown fixture operation" }] });
@@ -335,7 +346,7 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
     const event = JSON.stringify({ id: randomUUID(), type: "page.updated", paths: ["/"] });
     assert.equal((await postWebhook(event)).status, 200);
     const response = await frontend("/");
-    assert.equal(response.status, 200, "Portfolio data renders through the home route");
+    assert.equal(response.status, 200, output);
     return presentationData(await response.text());
   };
   const portfolioData = await loadHome();
@@ -376,6 +387,61 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
 
   state.home.portfolio = projects.map(({ slug, fields }) => ({ slug, fields }));
   assert.deepEqual(await loadHome(), unmigratedPortfolio, "The unchanged migrated Portfolio preserves all prototype presentation data");
+
+  state.oldPortfolioTemplateSchema = true;
+  assert.deepEqual(await loadHome(), unmigratedPortfolio, "A deployed plugin without templateSlug still renders Work");
+  state.oldPortfolioTemplateSchema = false;
+
+  const newProject = {
+    slug: "new-work-fixture",
+    templateSlug: null,
+    fields: [
+      { key: "heading", value: "A new project" },
+      { key: "summary", value: "An edit from WordPress." },
+      { key: "hero", value: editedImage, alt: editedAlt },
+      { key: "body", value: '<p>Project detail.<script>unsafeProjectCode()</script></p>' },
+    ],
+  };
+  const originalProjectPath = `/work/${firstProject.slug}`;
+  state.home.portfolio[0] = { ...state.home.portfolio[0], slug: "renamed-pink-pony", templateSlug: firstProject.slug };
+  state.home.portfolio.push(newProject);
+  state.workRedirect = { from: originalProjectPath, to: "/work/renamed-pink-pony" };
+  const expanded = await loadHome();
+  assert.equal(expanded.groups.work.entries.length, 11);
+  assert.deepEqual(expanded.groups.work.entries.slice(0, 10), unmigratedPortfolio.groups.work.entries);
+  assert.deepEqual(expanded.projectStories[10].gallery[0], [editedImage, editedAlt]);
+  assert.equal(expanded.workPaths[0], state.workRedirect.to);
+  assert.equal(expanded.workPaths[10], "/work/new-work-fixture");
+  assert.doesNotMatch(JSON.stringify(expanded.projectStories[10]), /unsafeProjectCode/);
+  assert.equal((await frontend("/work")).status, 200);
+  const newWork = await frontend("/work/new-work-fixture");
+  assert.equal(newWork.status, 200);
+  assert.match(await newWork.text(), /data-work-route="\/work\/new-work-fixture"/);
+  const oldWork = await frontend(originalProjectPath);
+  assert.equal(oldWork.status, 308);
+  assert.equal(oldWork.headers.get("location"), state.workRedirect.to);
+
+  const draftProject = { ...newProject, slug: "private-project", fields: [
+    { key: "heading", value: "Private Portfolio project" }, { key: "hero", value: editedImage, alt: editedAlt },
+  ] };
+  state.projectDraft = { databaseId: 433, sourceKey: "portfolio", path: "/work/private-project",
+    title: "Private Portfolio project", fields: draftProject.fields, portfolio: [draftProject] };
+  const projectTimestamp = String(Math.floor(Date.now() / 1000));
+  const projectQuery = new URLSearchParams({ id: "433", ts: projectTimestamp, path: state.projectDraft.path,
+    sig: signature(previewKey, `${projectTimestamp}.433.${state.projectDraft.path}`) });
+  const projectPreview = await frontend("/api/preview?" + projectQuery);
+  assert.equal(projectPreview.status, 303);
+  const projectCookie = projectPreview.headers.getSetCookie().map(value => value.split(";")[0]).join("; ");
+  const privateProject = await frontend(state.projectDraft.path, { headers: { cookie: projectCookie } });
+  assert.equal(privateProject.status, 200);
+  const privateProjectHtml = await privateProject.text();
+  assert.match(privateProjectHtml, /noindex/);
+  assert.equal(presentationData(privateProjectHtml).groups.work.entries.at(-1).short, "Private Portfolio project");
+  assert.equal((await frontend(state.projectDraft.path)).status, 404);
+  assert.doesNotMatch(await (await frontend("/")).text(), /Private Portfolio project/);
+  state.projectDraft = null;
+  state.workRedirect = null;
+  state.home.portfolio = projects.map(({ slug, fields }) => ({ slug, fields }));
 
   state.oldPortfolioSchema = true;
   assert.deepEqual(await loadHome(), unmigratedPortfolio);
@@ -467,7 +533,7 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   }
   assert.ok(legacyMenuPages[0].includes('class="stage-nav"'), "Home keeps the legacy stage navigation");
   assert.ok(legacyMenuPages[1].includes('class="services-menu"'), "Service pages retain their legacy Service menu");
-  assert.ok(legacyMenuPages[2].includes('href="/#work"'), "A new standard page retains default navigation on older WordPress installations");
+  assert.ok(legacyMenuPages[2].includes('href="/work"'), "Standard pages link to Work on older WordPress installations");
 
   if (process.env.QA_CHROMIUM_PATH) {
     state.oldNavigationSchema = false;

@@ -15,7 +15,9 @@ For standard pages, the app reads editable `heading` and `body` values. AIOSEO m
 
 ## Portfolio
 
-The ten prototype projects use the **Portfolio** custom post type. Each record owns its Work card copy, hero image, index preview, project details, gallery, and image alternative-text overrides. The Nile Nocturne retains its chapter layout. Edit these fields in **Portfolio**. WordPress page order controls the Work sequence. The first migration supports the ten existing prototype layouts. Adding an eleventh or changing a project's layout requires a template schema change.
+The ten prototype projects use the **Portfolio** custom post type. Each record owns its Work card copy, hero image, index preview, project details, gallery, and image alternative-text overrides. The Nile Nocturne retains its chapter layout. Their immutable imported layout keys continue to identify the original ACF groups even if public slugs change.
+
+New projects use the shared `portfolio-project` field group. Its stable keys include `heading`, `short`, `summary`, `hero`, `preview_image`, `focus`, `testimonial`, `attribution`, `location`, `photographer`, `body`, and `gallery_1` through `gallery_8`. The image fields each have an alternative-text override. The hero field is required in the editor. WordPress controls public URL slugs and order independently of the ACF field groups.
 
 `wordpress/portfolio-seed.json` reuses the stable numbered field names in a new ACF namespace per project. The migration copies persisted values and Media Library attachment IDs from Home into the new posts. Existing Home metadata remains available for rollback and the compatibility path. The remaining Home sections retain their existing field keys and settings.
 

@@ -80,8 +80,8 @@ function normalizeSeo(data: unknown): SeoDocument | null {
   };
 }
 
-async function fetchSeo(base: string, pageId: number, draft: boolean): Promise<SeoDocument | null> {
-  const endpoint = new URL(`wp/v2/pages/${pageId}`, base);
+async function fetchSeo(base: string, collection: string, pageId: number, draft: boolean): Promise<SeoDocument | null> {
+  const endpoint = new URL(`wp/v2/${collection}/${pageId}`, base);
   // AIOSEO sets its WordPress query context from the scoped REST fields.
   endpoint.searchParams.set("_fields", "id,type,link,aioseo_head_json,aioseo_head");
   if (draft) endpoint.searchParams.set("context", "edit");
@@ -99,16 +99,18 @@ async function fetchSeo(base: string, pageId: number, draft: boolean): Promise<S
 }
 
 const readPublishedSeo = unstable_cache(
-  (base: string, pageId: number) => fetchSeo(base, pageId, false),
+  (base: string, collection: string, pageId: number) => fetchSeo(base, collection, pageId, false),
   ["rivington-aioseo-v1"],
   { tags: [CONTENT_TAG], revalidate: CONTENT_REVALIDATE_AFTER },
 );
 
-const readSeo = cache(async (pageId: number, draft: boolean) => {
+const readSeo = cache(async (pageId: number, sourceKey: string, draft: boolean) => {
   const endpoint = wordpressRest();
   if (!endpoint || !pageId) return { seo: null, unavailable: false };
+  const collection = sourceKey === "portfolio" ? "portfolio" : "pages";
   try {
-    const seo = draft ? await fetchSeo(endpoint.href, pageId, true) : await readPublishedSeo(endpoint.href, pageId);
+    const seo = draft ? await fetchSeo(endpoint.href, collection, pageId, true)
+      : await readPublishedSeo(endpoint.href, collection, pageId);
     return { seo, unavailable: !seo };
   } catch {
     console.error("WordPress SEO metadata is temporarily unavailable.");
@@ -154,7 +156,7 @@ function robotsDirective(value: string | undefined): Record<string, string | tru
 }
 
 export async function getPageMetadata(page: SitePage, draft = false): Promise<Metadata> {
-  const { seo, unavailable } = await readSeo(page.databaseId, draft);
+  const { seo, unavailable } = await readSeo(page.databaseId, page.sourceKey, draft);
   const values = seo?.values ?? {};
   const title = values.title ? extractText(values.title) : page.title;
   const description = values.description ? extractText(values.description) : page.description;
@@ -230,7 +232,7 @@ function frontendSchema(value: unknown, link: URL | null, canonical: URL, depth 
 
 export async function getPageSchema(page: SitePage, draft = false): Promise<string | null> {
   if (draft) return null;
-  const { seo } = await readSeo(page.databaseId, false);
+  const { seo } = await readSeo(page.databaseId, page.sourceKey, false);
   if (!seo?.schema.length) return null;
   const canonical = canonicalUrl(page, seo);
   const link = httpUrl(seo.wordpressPermalink, wordpressRest()?.origin ?? siteOrigin());

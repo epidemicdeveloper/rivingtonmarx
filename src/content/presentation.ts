@@ -3,11 +3,18 @@ import portfolioSeed from '../../wordpress/portfolio-seed.json';
 import templates from './templates.json';
 import { escapeMarkup, richText, safeLink } from './rich-text';
 import { renderNavigation, type NavigationContext, type NavigationItem } from './navigation';
+import { workPath } from './work';
 
-type Field = { key: string; value: string; alt?: string | null };
-type PortfolioProject = { slug: string; fields: Field[] };
+type Field = { key: string; value: string; alt?: string | null; width?: number | null; height?: number | null };
+type PortfolioProject = { slug: string; templateSlug?: string | null; fields: Field[] };
 type Slot = { $field: string; alt?: boolean };
 type Template = { html: string; homeData?: typeof templates.index.homeData };
+type ProjectImage = [src: string, alt: string, width?: number, height?: number];
+type ProjectPresentation = {
+  work: { image: string; alt: string; [key: string]: unknown };
+  story: { gallery: ProjectImage[]; [key: string]: unknown };
+  preview: { src: string; alt: string; position?: string } | null;
+};
 
 function isSlot(value: object): value is Slot {
   return '$field' in value && typeof value.$field === 'string';
@@ -42,40 +49,94 @@ function createResolver(fieldDefinitions: typeof seed.pages[number]['fields'], f
 
 const projectTemplates = new Map(portfolioSeed.projects.map(project => [project.slug, project]));
 
+function genericProject(fields: Field[]): ProjectPresentation | null {
+  const values = new Map(fields.map(field => [field.key, field]));
+  const text = (key: string) => escapeMarkup(values.get(key)?.value.trim() ?? '');
+  const image = (key: string): ProjectImage | null => {
+    const field = values.get(key);
+    const src = field && safeLink(field.value, true);
+    if (!field || !src) return null;
+    const media: ProjectImage = [escapeMarkup(src), escapeMarkup(field.alt ?? '')];
+    if (field.width && Number.isSafeInteger(field.width) && field.width > 0 &&
+        field.height && Number.isSafeInteger(field.height) && field.height > 0) {
+      media.push(field.width, field.height);
+    }
+    return media;
+  };
+  const gallery = Array.from({ length: 8 }, (_, index) => image(`gallery_${index + 1}`))
+    .filter((media): media is ProjectImage => media !== null);
+  const hero = image('hero') ?? gallery[0];
+  if (!hero) return null;
+  const preview = image('preview_image') ?? hero;
+  const title = text('heading');
+  const summary = text('summary');
+  const location = text('location');
+  const focus = text('focus');
+  const body = richText(values.get('body')?.value ?? '') || (summary && `<p>${summary}</p>`);
+  return {
+    work: {
+      title, short: text('short') || title, description: summary, image: hero[0], alt: hero[1],
+      meta: [['Location', location], ['Focus', focus]].filter(([, value]) => value),
+      accent: '#edabbf', panel: '#5d3846', tag: focus ? `Work / ${focus}` : 'Work',
+      testimonial: text('testimonial'), attribution: text('attribution'),
+    },
+    story: { title, location, photographer: text('photographer'), body, gallery: gallery.length ? gallery : [hero] },
+    preview: { src: preview[0], alt: preview[1] },
+  };
+}
+
+function resolveProject(project: PortfolioProject) {
+  const path = workPath(project.slug);
+  if (!path) return null;
+  const layout = project.templateSlug === null ? undefined : projectTemplates.get(project.templateSlug ?? project.slug);
+  if (!layout) {
+    const presentation = genericProject(project.fields);
+    return presentation && { ...presentation, path };
+  }
+  const { resolveData } = createResolver(layout.fields, project.fields);
+  const work = resolveData(layout.work) as ProjectPresentation['work'];
+  const story = resolveData(layout.story) as ProjectPresentation['story'];
+  const preview = resolveData(layout.preview) as ProjectPresentation['preview'];
+  const gallery = story.gallery.filter(([src]) => src);
+  const hero = work.image ? [work.image, work.alt] as ProjectImage : gallery[0];
+  if (!hero) return null;
+  return {
+    path,
+    work: { ...work, image: hero[0], alt: hero[1] },
+    story: { ...story, gallery: gallery.length ? gallery : [hero] },
+    preview: preview && !preview.src ? { src: hero[0], alt: hero[1] } : preview,
+  };
+}
+
 export function getPresentation(sourceKey: string, fields: Field[], portfolio?: PortfolioProject[] | null,
-  navigation?: NavigationContext & { items: NavigationItem[]; path: string }, aboutHeading?: string) {
+  navigation?: NavigationContext & { items: NavigationItem[]; path: string }, stageHeading?: string) {
   if (!Object.hasOwn(templates, sourceKey)) return null;
   const template: Template = templates[sourceKey as keyof typeof templates];
   const definitions = seed.pages.find(page => page.sourceKey === sourceKey)?.fields ?? [];
   const { resolveSlot, resolveData } = createResolver(definitions, fields);
   const { homeData } = template;
-  let data = homeData && resolveData(homeData);
+  let data: Record<string, unknown> | undefined = homeData && {
+    ...(resolveData(homeData) as Record<string, unknown>),
+    workPaths: portfolioSeed.projects.map(project => workPath(project.slug)),
+  };
   if (homeData && portfolio != null) {
     const { groups, studioPhotoGroups } = homeData;
-    const projects = portfolio.flatMap(project => {
-      const layout = projectTemplates.get(project.slug);
-      if (!layout) return [];
-      const { resolveData } = createResolver(layout.fields, project.fields);
-      return [{
-        work: resolveData(layout.work),
-        story: resolveData(layout.story),
-        preview: resolveData(layout.preview),
-      }];
-    });
+    const projects = portfolio.map(resolveProject).filter(project => project !== null);
     data = {
       groups: { ...Object.fromEntries(Object.entries(groups).map(([key, group]) => [key, resolveData(group)])),
         work: { entries: projects.map(project => project.work) } },
       projectStories: projects.map(project => project.story),
       indexPreviews: projects.map(project => project.preview),
       studioPhotoGroups: resolveData(studioPhotoGroups),
+      workPaths: projects.map(project => project.path),
     };
   }
   let markup = template.html.replace(/\{\{(field_\d+)(:alt)?\}\}/g, (_, key: string, alt?: string) => resolveSlot(key, Boolean(alt)));
-  if (sourceKey === 'index' && aboutHeading) {
+  if (sourceKey === 'index' && stageHeading) {
     markup = markup
       .replace('<h1>', '<h2>').replace('</h1>', '</h2>')
       .replace('<section class="study-home"', '<section class="study-home is-away" inert')
-      .replace('<main class="site" inert="">', () => `<main class="site"><h1 class="visually-hidden">${richText(aboutHeading, true).replace(/<[^>]+>/g, '')}</h1>`)
+      .replace('<main class="site" inert="">', () => `<main class="site"><h1 class="visually-hidden">${richText(stageHeading, true).replace(/<[^>]+>/g, '')}</h1>`)
       .replace('class="brand" href="#"', 'class="brand" href="/"');
   }
   if (navigation) {

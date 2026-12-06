@@ -11,7 +11,14 @@ Open **Pages** in WordPress and select the imported presentation record. Use the
 
 From **Pages**, use **Preview on frontend** on a published Page or **Preview** on an unpublished Page to open its saved version. To see unsaved edits, use Preview inside the editor.
 
-The fixed project deck and gallery counts come from the approved template. Editors can replace the content of the supplied entries. Adding a project slot or changing the layout requires a template update.
+## Add or update Portfolio projects
+
+1. In WordPress, open **Portfolio → Add Portfolio project**. Enter a title and select a **Work hero photograph**. The Work card, Portfolio index and story reuse that image when their optional photos are blank.
+2. Add a summary, project story, photo credits and any optional gallery images. Enter useful alternative text in the corresponding override fields when needed. Lower **Order** values appear first.
+3. Set the **URL slug** for the project. Its public URL is `/work/<slug>`. Published slug changes redirect the previous URL to the current project.
+4. Save the draft and open its frontend preview to review it. Publish the project when approved. On installations already using Portfolio for public Work, published projects appear automatically in the Home deck, `/work`, and the Portfolio index.
+
+The original ten projects retain their own artwork, fields, and story layouts. New projects use the shared project fields and the same Work deck and story design.
 
 
 ## Manage the shared website navigation

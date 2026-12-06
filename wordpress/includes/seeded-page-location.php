@@ -19,8 +19,10 @@ final class Seeded_Page_Location extends \ACF_Location {
         if ($slide !== null) {
             return $this->compare_to_rule('about-slide-' . $slide, $rule);
         }
-        $slug = portfolio_slug($id);
-        return $this->compare_to_rule($slug === '' ? source_key($id) : portfolio_source_key($slug), $rule);
+        $source = get_post_type($id) === PORTFOLIO_TYPE
+            ? (portfolio_layout($id)['source'] ?? '')
+            : source_key($id);
+        return $this->compare_to_rule($source, $rule);
     }
 
     public function get_values($rule) {
@@ -33,6 +35,7 @@ final class Seeded_Page_Location extends \ACF_Location {
         foreach (portfolio_definitions() as $slug => $project) {
             $layouts[portfolio_source_key($slug)] = $project['title'];
         }
+        $layouts[PORTFOLIO_PROJECT_LAYOUT] = 'Portfolio Project';
         return $layouts;
     }
 }

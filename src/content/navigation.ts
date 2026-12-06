@@ -29,18 +29,21 @@ function runsHomeSection(role: string | null | undefined, href: string) {
   return !!role && href === `/#${role}`;
 }
 
-export type NavigationContext = { aboutPath?: string | null; aboutActive?: boolean };
+export type NavigationContext = { aboutPath?: string | null; aboutActive?: boolean; workPath?: string; workActive?: boolean };
 
 export function renderNavigation(items: NavigationItem[], path: string, variant: 'stage' | 'home-menu' | 'home-action' | 'standard',
-  { aboutPath, aboutActive }: NavigationContext = {}) {
+  { aboutPath, aboutActive, workPath, workActive }: NavigationContext = {}) {
   const home = path === '/' && variant !== 'standard';
   const links = items.flatMap(item => {
     const safe = cleanLink(item);
     return safe ? [{ ...item, ...safe, children: (item.children ?? []).flatMap(child => cleanLink(child) ?? []) }] : [];
   });
   const primary = links.filter(item => item.role !== 'portfolio' && item.role !== 'quote');
-  const aboutHref = (item: NavigationItem) =>
-    item.role === 'about' && aboutPath && ['/#about', '/about'].includes(item.href) ? aboutPath : item.href;
+  const sectionHref = (item: NavigationItem) => {
+    if (item.role === 'about' && aboutPath && ['/#about', '/about'].includes(item.href)) return aboutPath;
+    if (item.role === 'work' && workPath && item.href === '/#work') return workPath;
+    return item.href;
+  };
   if (variant === 'home-action') {
     const item = links.find(item => item.role === 'portfolio');
     if (!item) return '';
@@ -55,29 +58,29 @@ export function renderNavigation(items: NavigationItem[], path: string, variant:
       if (role && (homeSections.has(role) || role === 'services') && runsHomeSection(role, item.href)) {
         return `<button type="button" data-destination="${role}">${prefix}${item.label}</button>`;
       }
-      return anchor({ ...item, href: homeAnchor(aboutHref(item), home) }, path, '', prefix);
+      return anchor({ ...item, href: homeAnchor(sectionHref(item), home) }, path, '', prefix);
     }).join('')}</nav>`;
   }
 
   const nav = primary.map(item => {
     const { role, children } = item;
-    const about = role === 'about' && aboutActive;
-    const href = homeAnchor(aboutHref(item), home);
+    const sectionActive = (role === 'about' && aboutActive) || (role === 'work' && workActive);
+    const href = homeAnchor(sectionHref(item), home);
     if (role === 'services' || children.length) {
       const services = role === 'services';
-      const active = about || children.some(child => currentLink(child.href, path));
+      const active = sectionActive || children.some(child => currentLink(child.href, path));
       const dropdown = children.length ? `<details><summary aria-label="${services ? 'Show service pages' : `Show submenu for ${item.label}`}"><span aria-hidden="true"></span></summary><div class="services-menu__choices">${children.map(child => anchor({ ...child, href: homeAnchor(child.href, home) }, path)).join('')}</div></details>` : '';
       return `<div class="services-menu${services ? '' : ' navigation-submenu'}">${anchor({ ...item, href }, path, `nav-button services-menu__link${active ? ' is-active' : ''}`)}${dropdown}</div>`;
     }
     if (home && role && homeSections.has(role) && runsHomeSection(role, item.href)) {
       return `<button class="nav-button${role === 'work' ? ' is-active' : ''}" type="button" data-group="${role}">${item.label}</button>`;
     }
-    return anchor({ ...item, href }, path, `nav-button${about || currentLink(item.href, path) ? ' is-active' : ''}`);
+    return anchor({ ...item, href }, path, `nav-button${sectionActive || currentLink(href, path) ? ' is-active' : ''}`);
   }).join('');
 
   const actions = links.filter(item => item.role === 'portfolio' || item.role === 'quote').map(item => {
     if (item.role === 'quote') return anchor(item, path, 'quote-button');
-    if (home && runsHomeSection(item.role, item.href)) {
+    if ((home || (variant === 'stage' && workActive)) && runsHomeSection(item.role, item.href)) {
       return `<button class="index-button" type="button" aria-expanded="false" aria-controls="project-index">${indexIcon}${item.label}</button>`;
     }
     return anchor(item, path, 'index-button', indexIcon);

@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import type { NavigationItem, NavigationLink } from "@/content/navigation";
 import { aboutRoutes } from "@/content/about";
+import { isWorkProject, workPath, workRoot } from "@/content/work";
 
 import fixture from "../../../wordpress/content-seed.json";
 import navigationSeed from "../../../wordpress/navigation-seed.json";
@@ -25,6 +26,12 @@ export interface SiteField {
   height?: number | null;
 }
 
+export interface SiteProject {
+  slug: string;
+  templateSlug?: string | null;
+  fields: SiteField[];
+}
+
 export interface SitePage {
   databaseId: number;
   sourceKey: string;
@@ -32,7 +39,7 @@ export interface SitePage {
   title: string;
   description: string;
   fields: SiteField[];
-  portfolio?: { slug: string; fields: SiteField[] }[];
+  portfolio?: SiteProject[];
 }
 
 export interface SiteRoute {
@@ -69,10 +76,11 @@ const PAGE_QUERY = /* GraphQL */ `
   }
 `;
 
-const HOME_QUERY = PAGE_QUERY.replace(
+const LEGACY_PORTFOLIO_QUERY = PAGE_QUERY.replace(
   "    fields { key value alt width height }",
   "    fields { key value alt width height }\n    portfolio { slug fields { key value alt width height } }",
 );
+const PORTFOLIO_QUERY = LEGACY_PORTFOLIO_QUERY.replace("portfolio { slug fields", "portfolio { slug templateSlug fields");
 
 const ROUTES_QUERY = /* GraphQL */ `
   query RivingtonRoutes($first: Int!, $after: String) {
@@ -102,6 +110,7 @@ class WordPressSchemaError extends Error {
 }
 
 class PortfolioSchemaUnavailable extends Error {}
+class PortfolioTemplateUnavailable extends Error {}
 class NavigationSchemaUnavailable extends Error {}
 class AboutSchemaUnavailable extends Error {}
 
@@ -123,9 +132,13 @@ async function execute(
   }));
 
   const data = record(payload?.data);
-  if (query === HOME_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
+  if (query.includes("portfolio {") && Array.isArray(payload?.errors) && payload.errors.length &&
       payload.errors.every(error => /^Cannot query field "portfolio" on type "RivingtonPage"\./.test(String(record(error)?.message)))) {
     throw new PortfolioSchemaUnavailable();
+  }
+  if (query.includes("portfolio { slug templateSlug") && Array.isArray(payload?.errors) && payload.errors.length &&
+      payload.errors.every(error => /^Cannot query field "templateSlug" on type "RivingtonPortfolioProject"\./.test(String(record(error)?.message)))) {
+    throw new PortfolioTemplateUnavailable();
   }
   if (query === NAVIGATION_QUERY && Array.isArray(payload?.errors) && payload.errors.length &&
       payload.errors.every(error => /^Cannot query field "rivingtonNavigation" on type "[^"]+"\./.test(String(record(error)?.message)))) {
@@ -191,14 +204,21 @@ function normalizePortfolio(value: unknown): SitePage["portfolio"] {
   if (value == null) return undefined;
   if (!Array.isArray(value)) throw new WordPressSchemaError("RivingtonPage");
   const slugs = new Set<string>();
-  return value.map(item => {
+  return value.flatMap(item => {
     const project = record(item);
-    if (!project || typeof project.slug !== "string" || !/^[a-z0-9-]{1,100}$/.test(project.slug) ||
-        slugs.has(project.slug) || !Array.isArray(project.fields)) {
-      throw new WordPressSchemaError("RivingtonPage");
+    if (!project || typeof project.slug !== "string" || !Array.isArray(project.fields)) return [];
+    const path = workPath(project.slug);
+    if (!path || slugs.has(path)) return [];
+    try {
+      const fields = normalizeFields(project.fields);
+      slugs.add(path);
+      const templateSlug = typeof project.templateSlug === "string" ? project.templateSlug
+        : project.templateSlug === null ? null : undefined;
+      return [{ slug: path.slice(workRoot.length + 1), templateSlug, fields }];
+    } catch (error) {
+      if (!(error instanceof WordPressSchemaError)) throw error;
+      return [];
     }
-    slugs.add(project.slug);
-    return { slug: project.slug, fields: normalizeFields(project.fields) };
   });
 }
 
@@ -281,10 +301,14 @@ async function readPage(endpoint: string, path: string, draftId: number | null =
     .replace("$draftId: Int)", "$draftId: Int, $revisionId: Int!)")
     .replace("draftId: $draftId)", "draftId: $draftId, revisionId: $revisionId)");
   const draft = draftId !== null;
-  const query = path === "/" ? HOME_QUERY : PAGE_QUERY;
-  const data = await execute(endpoint, "RivingtonPage", withRevision(query), variables, draft).catch(error => {
+  const query = path === "/" || isWorkProject(path) ? PORTFOLIO_QUERY : PAGE_QUERY;
+  const request = (operation: string) => execute(endpoint, "RivingtonPage", withRevision(operation), variables, draft);
+  const data = await request(query).catch(error => {
+    if (!(error instanceof PortfolioTemplateUnavailable)) throw error;
+    return request(LEGACY_PORTFOLIO_QUERY);
+  }).catch(error => {
     if (!(error instanceof PortfolioSchemaUnavailable)) throw error;
-    return execute(endpoint, "RivingtonPage", withRevision(PAGE_QUERY), variables, draft);
+    return request(PAGE_QUERY);
   });
   return normalizePage(data.rivingtonPage, path);
 }
@@ -332,30 +356,78 @@ const readRedirect = unstable_cache(async (endpoint: string, path: string) => {
   return destination;
 }, ["rivington-redirect-v1"], sharedCache);
 
+function fallbackWorkPage(path: string, home: SitePage | null): SitePage | null {
+  if (!home) return null;
+  if (path === workRoot) {
+    return { databaseId: 0, sourceKey: "work", path, title: "Work", description: "", fields: [] };
+  }
+
+  const slug = path.slice(workRoot.length + 1);
+  const project = home.portfolio?.find(entry => entry.slug === slug);
+  const template = portfolioSeed.projects.find(entry => entry.slug === (project?.templateSlug ?? slug));
+  if (!project && (home.portfolio || !template)) return null;
+  const fields = project?.fields ?? home.fields;
+  const field = (key?: string) => fields.find(item => item.key === key)?.value;
+  const title = field("heading") || field(template?.work.title.$field) || template?.title;
+  if (!title) return null;
+  return {
+    databaseId: 0,
+    sourceKey: "portfolio",
+    path,
+    title,
+    description: field("summary") || field(template?.work.description.$field) || "",
+    fields: [],
+  };
+}
+
+export function portfolioWithPreview(home: SitePage, preview: SiteProject): SiteProject[] {
+  const fields = new Map(home.fields.map(field => [field.key, field]));
+  const published = home.portfolio ?? portfolioSeed.projects.map(project => ({
+    slug: project.slug,
+    templateSlug: project.slug,
+    fields: project.fields.map(field => fields.get(field.key) ?? field),
+  }));
+  return published.some(project => project.slug === preview.slug)
+    ? published.map(project => project.slug === preview.slug ? preview : project)
+    : [...published, preview];
+}
+
 export const getPage = cache(async (requestedPath: string, draftId?: number, revisionId?: number): Promise<SitePage | null> => {
   const path = sitePath(requestedPath);
   if (!path) return null;
+  if (path === workRoot && draftId === undefined) return fallbackWorkPage(path, await getPage("/"));
   const endpoint = wordpressGraphql();
   if (!endpoint) {
     if (draftId !== undefined) return null;
+    if (isWorkProject(path)) return fallbackWorkPage(path, await getPage("/"));
     const page = fixture.pages.find((entry) => sitePath(entry.path) === path);
     if (page) return { ...page, path, databaseId: 0, portfolio: path === "/" ? portfolioSeed.projects : undefined };
     const about = aboutRoutes.find(route => route.path === path);
     return about ? { ...about, databaseId: 0, sourceKey: "standard", fields: [], description: "" } : null;
   }
 
-  if (draftId === undefined) return readPublishedPage(endpoint.href, path);
+  if (draftId === undefined) {
+    const page = await readPublishedPage(endpoint.href, path);
+    return page ?? (isWorkProject(path) ? fallbackWorkPage(path, await getPage("/")) : null);
+  }
   const page = await readPage(endpoint.href, path, draftId, revisionId);
   return page?.databaseId === draftId ? page : null;
 });
 
 export async function getRoutes(): Promise<SiteRoute[]> {
   const endpoint = wordpressGraphql();
-  if (endpoint) return readRoutes(endpoint.href);
-  return fixture.pages.flatMap(({ path }) => {
+  const routes = endpoint ? await readRoutes(endpoint.href) : fixture.pages.flatMap(({ path }) => {
     const normalized = sitePath(path);
     return normalized ? [{ path: normalized }] : [];
   });
+  const home = await getPage("/");
+  if (!home) return routes;
+  const projectPaths = (home.portfolio ?? portfolioSeed.projects).map(project => workPath(project.slug));
+  const discovered = new Map(routes.map(route => [route.path, route]));
+  for (const path of [workRoot, ...projectPaths]) {
+    if (path && !discovered.has(path)) discovered.set(path, { path });
+  }
+  return [...discovered.values()];
 }
 
 export async function getRedirect(requestedPath: string): Promise<string | null> {

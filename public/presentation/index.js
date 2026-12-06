@@ -1,7 +1,7 @@
 (() => {
       const payload = document.querySelector('#presentation-data');
       if (!payload) return;
-      const { indexPreviews, groups, projectStories, studioPhotoGroups } = JSON.parse(payload.textContent);
+      const { indexPreviews, groups, projectStories, studioPhotoGroups, workPaths = [] } = JSON.parse(payload.textContent);
       const decoder = document.createElement('textarea');
       const decodeText = (value) => {
         decoder.innerHTML = value ?? '';
@@ -12,8 +12,10 @@
       const aboutSlide = Number(presentation?.dataset.aboutSlide ?? -1);
       const aboutPaths = JSON.parse(presentation?.dataset.aboutPaths ?? '[]');
       const directAbout = Number.isInteger(aboutSlide) && aboutSlide >= 0 && aboutSlide < groups.about.entries.length;
+      const directWork = presentation?.dataset.workRoute;
+      const directProject = directWork ? workPaths.indexOf(directWork) : -1;
       let activeGroup = directAbout ? 'about' : hasWork ? 'work' : 'intro';
-      let activeIndex = directAbout ? aboutSlide : 0;
+      let activeIndex = directAbout ? aboutSlide : Math.max(0, directProject);
       let dragStart = 0;
       let dragBase = 0;
       let dragDistance = 0;
@@ -29,6 +31,7 @@
 
       const root = document.documentElement;
       const site = document.querySelector('.site');
+      const stageHeading = site.querySelector('h1.visually-hidden');
       const leftRail = document.querySelector('.left-rail');
       const stage = document.querySelector('.right-stage');
       const viewport = document.querySelector('.stage-viewport');
@@ -46,6 +49,7 @@
       const navButtons = [...document.querySelectorAll('.nav-button[data-group]')];
       const aboutNavLink = aboutPaths[0] && [...document.querySelectorAll('.stage-nav .nav-button[href]')]
         .find(link => link.getAttribute('href') === aboutPaths[0]);
+      const workNavLink = document.querySelector('.stage-nav .nav-button[href="/work"]');
       const indexOverlay = document.querySelector('.index-overlay');
       indexOverlay.inert = true;
       indexOverlay.setAttribute('role', 'dialog');
@@ -259,12 +263,14 @@
             ['--rail-bg', '--rail-ink', '--rail-muted', '--rail-line'].forEach((property) => leftRail.style.removeProperty(property));
           }
           aboutNavLink?.classList.toggle('is-active', activeGroup === 'about');
+          workNavLink?.classList.toggle('is-active', activeGroup === 'work');
           if (usesHorizontalCopy()) {
             updateCopyTrack();
             if (activeGroup === 'about') {
-              const pageHeading = site.querySelector('h1.visually-hidden');
               const slideHeading = copyTrack.querySelector('.copy-panel[aria-hidden="false"] .title');
-              if (pageHeading && slideHeading) pageHeading.textContent = slideHeading.textContent;
+              if (stageHeading && slideHeading) stageHeading.textContent = slideHeading.textContent;
+            } else if (stageHeading && activeGroup === 'work' && projectView.inert) {
+              stageHeading.textContent = 'Work';
             }
           } else {
             title.innerHTML = entry.title;
@@ -299,18 +305,23 @@
 
       const aboutUrl = (index) => aboutPaths[index] ?? (index === 0 ? '/#about' : `/#about-${index}`);
       const browserUrl = () => location.pathname + location.search + location.hash;
-      const syncAboutUrl = (previousGroup, replace = false) => {
-        if (!aboutPaths.length) return;
-        if (activeGroup !== 'about' && previousGroup !== 'about') return;
-        const url = activeGroup === 'about' ? aboutUrl(activeIndex) : `/#${activeGroup}`;
-        if (browserUrl() !== url) history[replace ? 'replaceState' : 'pushState'](null, '', url);
+      const currentProjectPath = () => location.pathname.replace(/%[a-f\d]{2}/gi, escape => escape.toLowerCase());
+      const pushUrl = (url, state = null) => {
+        if (browserUrl() !== url) history.pushState(state, '', url);
+      };
+      const syncSectionUrl = (previousGroup) => {
+        if (activeGroup === 'work' && workPaths.some(Boolean)) pushUrl('/work');
+        else if (activeGroup === 'about' && aboutPaths.length) pushUrl(aboutUrl(activeIndex));
+        else if (location.pathname === '/work' || (previousGroup === 'about' && aboutPaths.length)) {
+          pushUrl(`/#${activeGroup}`);
+        }
       };
 
       const goTo = (index, syncUrl = true) => {
         const max = currentEntries().length - 1;
         const target = Math.max(0, Math.min(max, index));
         if (target === activeIndex) {
-          if (syncUrl && activeGroup === 'about') syncAboutUrl(activeGroup);
+          if (syncUrl && activeGroup === 'about') syncSectionUrl(activeGroup);
           return;
         }
         readingWheel = undefined;
@@ -320,12 +331,16 @@
         updateActiveSlides();
         renderCopy();
         preloadNearby();
-        if (syncUrl && activeGroup === 'about') syncAboutUrl(activeGroup);
+        if (syncUrl && activeGroup === 'about') syncSectionUrl(activeGroup);
       };
 
       const setGroup = (name, index = 0, syncUrl = true) => {
         if (!Object.hasOwn(groups, name) || (name === 'work' && !hasWork)) return;
-        if (name === activeGroup) { goTo(index, syncUrl); return; }
+        if (name === activeGroup) {
+          goTo(index, syncUrl);
+          if (syncUrl && name === 'work') syncSectionUrl(name);
+          return;
+        }
         const previousGroup = activeGroup;
         clearTimeout(swapTimer);
         readingWheel = undefined;
@@ -335,7 +350,7 @@
         copyViewport.classList.add('is-switching');
         activeGroup = name;
         activeIndex = index;
-        if (syncUrl) syncAboutUrl(previousGroup);
+        if (syncUrl) syncSectionUrl(previousGroup);
         servicesLink?.classList.toggle('is-active', name === 'services');
         navButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.group === name));
         swapTimer = setTimeout(() => {
@@ -359,7 +374,7 @@
           const button = document.createElement('button');
           button.className = `project-link${index === activeIndex && activeGroup === 'work' ? ' is-active' : ''}`;
           button.type = 'button';
-          button.innerHTML = `<span class="project-link__no">${pad(index + 1)}</span><span class="project-link__title">${entry.short}</span><span class="project-link__type">${entry.tag.split('/')[1]}</span>`;
+          button.innerHTML = `<span class="project-link__no">${pad(index + 1)}</span><span class="project-link__title">${entry.short}</span><span class="project-link__type">${entry.tag.split('/')[1] ?? ''}</span>`;
           const preview = () => showIndexPreview(index);
           button.addEventListener('mouseenter', preview);
           button.addEventListener('focus', preview);
@@ -367,7 +382,7 @@
             const previousGroup = activeGroup;
             activeGroup = 'work';
             activeIndex = index;
-            syncAboutUrl(previousGroup);
+            syncSectionUrl(previousGroup);
             servicesLink?.classList.remove('is-active');
             navButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.group === 'work'));
             renderTrack();
@@ -423,6 +438,15 @@
       const projectFactsMarkup = details => `<dl class="project-facts">${details.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
       const renderProjectStory = () => {
         const story = projectStories[openProjectIndex];
+        if (story.body !== undefined) {
+          const credits = [story.location, story.photographer].filter(Boolean);
+          projectStoryTrack.innerHTML = `<section class="story-panel">
+            <h2>${story.title}</h2>
+            ${credits.length ? `<div class="project-credits">${credits.map(credit => `<p>${credit}</p>`).join('')}</div>` : ''}
+            ${story.body}
+          </section>`;
+          return;
+        }
         if (story.facts) {
           projectStoryTrack.innerHTML = `<section class="story-panel">
             <h2>${story.title}</h2>
@@ -462,8 +486,9 @@
         setTimeout(() => { galleryWheelLock = false; }, reduceMotion ? 50 : 780);
       };
 
-      const openProject = (index) => {
+      const openProject = (index, syncUrl = true) => {
         openProjectIndex = index;
+        if (stageHeading) stageHeading.textContent = decodeText(groups.work.entries[index].title);
         projectView.style.setProperty('--project-accent', groups.work.entries[index].accent);
         galleryIndex = 0;
         renderProjectGallery();
@@ -474,15 +499,21 @@
         projectView.setAttribute('aria-hidden', 'false');
         projectView.inert = false;
         site.inert = true;
+        const path = workPaths[index];
+        if (syncUrl && path) pushUrl(path, { rivingtonWorkProject: true });
         focusOpenedDialog(projectView, projectClose);
       };
 
-      const closeProject = () => {
+      const closeProject = (syncUrl = true) => {
         projectView.classList.remove('is-open');
         projectView.setAttribute('aria-hidden', 'true');
         projectView.inert = true;
         site.inert = false;
+        if (stageHeading) stageHeading.textContent = 'Work';
         track.querySelector('.slide.is-active .work-view')?.focus({ preventScroll: true });
+        if (!syncUrl || currentProjectPath() !== workPaths[openProjectIndex]) return;
+        if (history.state?.rivingtonWorkProject) history.back();
+        else history.replaceState(null, '', '/work');
       };
 
       prev.addEventListener('click', () => goTo(activeIndex - 1));
@@ -502,16 +533,16 @@
         site.inert = true;
       };
       returnHome.addEventListener('click', (event) => {
-        if (directAbout) return;
+        if (directAbout || directWork) return;
         event.preventDefault();
-        if (activeGroup === 'about' && aboutPaths.length && browserUrl() !== '/') {
-          history.pushState(null, '', '/');
+        if ((activeGroup === 'about' && aboutPaths.length) || location.pathname === '/work') {
+          pushUrl('/');
         }
         showHome();
         homeBrand.focus({ preventScroll: true });
       });
       indexClose.addEventListener('click', () => setIndex(false));
-      projectClose.addEventListener('click', closeProject);
+      projectClose.addEventListener('click', () => closeProject());
       galleryPrev.addEventListener('click', () => updateGallery(galleryIndex - 1));
       galleryNext.addEventListener('click', () => updateGallery(galleryIndex + 1));
       projectGallery.addEventListener('wheel', stepGalleryOnWheel, { passive: false });
@@ -548,6 +579,10 @@
       };
       const routeLink = (link) => {
         const href = link.getAttribute('href');
+        if ((href === '/work' || href === '/#work') && hasWork) {
+          openHomeDestination('work');
+          return true;
+        }
         const index = aboutPaths.indexOf(href);
         if (index >= 0) {
           openHomeDestination('about', index);
@@ -694,7 +729,8 @@
 
       const homePhotos = [...homeView.querySelectorAll('img')];
       const homeProgress = document.querySelector('.home-progress');
-      const homeTicks = projectStories.map(() => homeProgress.appendChild(document.createElement('span')));
+      const homeTicks = Array.from({ length: Math.min(projectStories.length, 12) },
+        () => homeProgress.appendChild(document.createElement('span')));
       let homeProject = projectStories.length - 1;
       let homeLoading = false;
       let homePaused = false;
@@ -713,7 +749,8 @@
       }
       const homeVisible = () => !homePaused && !home.inert && !homeMenu.open && !document.hidden && !indexOverlay.classList.contains('is-open');
       const markHomeProject = () => {
-        homeTicks.forEach((tick, index) => tick.classList.toggle('is-current', index === homeProject));
+        const currentTick = homeProject % homeTicks.length;
+        homeTicks.forEach((tick, index) => tick.classList.toggle('is-current', index === currentTick));
       };
       markHomeProject();
 
@@ -767,14 +804,30 @@
       renderCopy(true);
       preloadNearby();
 
-      if (!directAbout && route(location.hash, false) && activeGroup === 'about' && aboutPaths[activeIndex]) {
-        syncAboutUrl(activeGroup, true);
+      if (directWork) {
+        enterSite();
+        if (directProject >= 0) openProject(directProject, false);
+      } else if (!directAbout && route(location.hash, false) && activeGroup === 'about' && aboutPaths[activeIndex]) {
+        history.replaceState(null, '', aboutUrl(activeIndex));
       }
-      if (aboutPaths.length) addEventListener('popstate', () => {
+      addEventListener('popstate', () => {
+        const projectIndex = workPaths.indexOf(currentProjectPath());
+        if (projectView.classList.contains('is-open')) closeProject(false);
+        if (indexOverlay.classList.contains('is-open')) setIndex(false);
+        if (projectIndex >= 0) {
+          setGroup('work', projectIndex, false);
+          enterSite();
+          openProject(projectIndex, false);
+          return;
+        }
+        if (hasWork && (location.pathname === '/work' ||
+            (location.pathname === '/' && location.hash === '#work'))) {
+          setGroup('work', activeGroup === 'work' ? activeIndex : 0, false);
+          enterSite();
+          return;
+        }
         const index = aboutPaths.indexOf(location.pathname);
         if (index >= 0) {
-          if (projectView.classList.contains('is-open')) closeProject();
-          if (indexOverlay.classList.contains('is-open')) setIndex(false);
           openHomeDestination('about', index, false);
         } else if (!route(location.hash, false) && location.pathname === '/') {
           setGroup(hasWork ? 'work' : 'intro', 0, false);

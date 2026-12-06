@@ -54,7 +54,7 @@ The migration copies the saved Work fields and attachment IDs from the existing 
 
 After explicit publication approval, publish the reviewed Portfolio posts and select **Switch public Work to Portfolio** or run `wp rivington portfolio-cutover`. The switch validates that all ten records are published and unprotected. To restore the legacy Work source, run `wp option update rivington_portfolio_public 0` and confirm the frontend cache was invalidated. The original Home values and migrated records remain available.
 
-The plugin supports edits and reordering for the ten approved project layouts. A new project requires an additional layout definition and seed mapping.
+The ten approved projects keep their original layouts. Editors can add more projects in **Portfolio → Add Portfolio project** using the shared fields. The public Work deck is at `/work`, and project URLs use the editable WordPress slug under `/work/`. See the [CMS editor guide](../docs/CMS_GUIDE.md#add-or-update-portfolio-projects) for the editor workflow.
 
 
 ## Website Navigation in 1.2.1

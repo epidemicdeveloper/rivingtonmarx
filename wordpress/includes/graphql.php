@@ -20,6 +20,8 @@ function register_graphql_types(): void {
     register_graphql_object_type('RivingtonPortfolioProject', [
         'fields' => [
             'slug' => ['type' => ['non_null' => 'String']],
+            'templateSlug' => ['type' => 'String'],
+            'path' => ['type' => ['non_null' => 'String']],
             'fields' => ['type' => ['non_null' => ['list_of' => ['non_null' => 'RivingtonField']]]],
         ],
     ]);
@@ -33,10 +35,12 @@ function register_graphql_types(): void {
             'fields' => ['type' => ['non_null' => ['list_of' => ['non_null' => 'RivingtonField']]]],
             'portfolio' => [
                 'type' => ['list_of' => ['non_null' => 'RivingtonPortfolioProject']],
-                'description' => 'The ordered Portfolio projects for the homepage after migration.',
-                'resolve' => static fn (array $page): ?array => $page['sourceKey'] === 'index'
-                    ? graphql_portfolio($page['isPreview'])
-                    : null,
+                'description' => 'The ordered Portfolio for Home, or the single project for a Work detail route.',
+                'resolve' => static fn (array $page): ?array => match ($page['sourceKey']) {
+                    'index' => graphql_portfolio($page['isPreview']),
+                    'portfolio' => $page['portfolio'],
+                    default => null,
+                },
             ],
         ],
     ]);
@@ -107,9 +111,17 @@ function register_graphql_types(): void {
                 if (isset($args['revisionId'])) {
                     return null;
                 }
-                $post = published_page_at_path($path);
+                $post = portfolio_slug_from_path($path) !== null
+                    ? published_portfolio_at_path($path)
+                    : published_page_at_path($path);
             }
-            return $post ? graphql_page($post, $path, isset($args['draftId']), $revision) : null;
+            if (!$post) {
+                return null;
+            }
+            $preview = isset($args['draftId']);
+            return $post->post_type === PORTFOLIO_TYPE
+                ? graphql_portfolio_page($post, $preview, $revision)
+                : graphql_page($post, $path, $preview, $revision);
         },
     ]);
     register_graphql_field('RootQuery', 'rivingtonRoutes', [
@@ -309,12 +321,16 @@ function graphql_routes(int $first, ?string $after): array {
 
     add_filter('posts_where', $where_filter, 10, 2);
     try {
-        $posts = published_pages([
+        $args = [
             'rivington_route_cursor' => true,
             'posts_per_page' => $first + 1,
             'orderby' => 'ID',
             'order' => 'ASC',
-        ]);
+        ];
+        $pages = published_pages($args);
+        $projects = published_portfolio_projects($args);
+        $posts = array_merge($pages, $projects);
+        usort($posts, static fn (\WP_Post $left, \WP_Post $right): int => $left->ID <=> $right->ID);
     } finally {
         remove_filter('posts_where', $where_filter, 10);
     }
@@ -323,6 +339,9 @@ function graphql_routes(int $first, ?string $after): array {
     $end_cursor = null;
     foreach (array_slice($posts, 0, $first) as $post) {
         $end_cursor = base64_encode((string) $post->ID);
+        if ($post->post_type === PORTFOLIO_TYPE && !portfolio_project_visible($post)) {
+            continue;
+        }
         $path = page_path($post);
         if ($path !== null) {
             $nodes[] = ['path' => $path, 'modifiedAt' => get_post_modified_time(DATE_ATOM, true, $post) ?: null];
@@ -333,15 +352,23 @@ function graphql_routes(int $first, ?string $after): array {
 }
 
 function redirect_destination(string $path): ?string {
-    if (!valid_path($path) || $path === '/' || published_page_at_path($path)) {
+    if (!valid_path($path) || $path === '/') {
         return null;
     }
-    $posts = published_pages([
+    $is_project = portfolio_slug_from_path($path) !== null;
+    if ($is_project ? published_portfolio_at_path($path) : published_page_at_path($path)) {
+        return null;
+    }
+    $args = [
         'orderby' => 'modified',
         'order' => 'DESC',
         'meta_query' => [['key' => PREVIOUS_PATH_META, 'value' => $path]],
-    ]);
+    ];
+    $posts = $is_project ? published_portfolio_projects($args) : published_pages($args);
     foreach ($posts as $post) {
+        if ($is_project && !portfolio_project_visible($post)) {
+            continue;
+        }
         $new_path = page_path($post);
         if ($new_path !== null && $new_path !== $path) {
             return $new_path;
