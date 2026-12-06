@@ -164,3 +164,7 @@ Chromium displayed both Troy's portrait and the Parlors & Power photograph in th
 - In disposable local WordPress 7.1.5 with ACF 6.8.12 and WPGraphQL 2.29.0, Chromium clicked the native Gutenberg Preview control against the production Next.js build. The private preview showed unsaved core title and body changes on a published standard Page, and unsaved ACF heading and image alt changes on a published Press Page. A fresh browser context saw the published versions. Both previews showed noindex and the exit control.
 - The same local WordPress install passed native Classic Editor **Preview Changes** on published Press content. The edited ACF heading and image alt appeared in the signed preview, with noindex, while a fresh browser context saw the saved heading and alt.
 - The final Gutenberg rerun also verified a second ACF preview with a different heading and the normal preview workflow for an existing unpublished draft. The draft returned 404 to a fresh browser context. Clicking **Exit draft preview** returned 303 and cleared access to the draft in the editor’s browser.
+
+## WP Engine dev editor preview
+
+- On WP Engine dev, Classic Editor **Preview Changes** for the published About Page opened the GitHub branch’s Vercel Preview. The preview rendered the unsaved WordPress title in the browser title and the unsaved ACF heading as the page heading. Preview output had noindex. After exiting, the frontend returned to the saved title and heading. The WordPress editor fields were restored without an Update.
