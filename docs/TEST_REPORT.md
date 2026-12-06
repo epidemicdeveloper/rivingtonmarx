@@ -272,3 +272,9 @@ The temporary period appeared on the live About heading 11.8 seconds after click
 | --- | --- | --- | --- |
 | Publish the temporary image order and alt text | 18:49:33.721 | 200 | `2g7nq-1796554173721-f9718eaa2547` |
 | Restore the original image order and alt text | 18:49:50.976 | 200 | `6gfvf-1796554190976-9e88a18d25e3` |
+
+### Local ACF label cleanup
+
+- Production build, typecheck, lint, the WordPress integration suite and all 16 Chromium browser tests passed. The cleanup changes admin field rendering and form validation. The registered field keys and Next.js templates are preserved.
+- Desktop and mobile Chromium captures compared the existing prototype implementation with the cleanup applied to the same local WordPress data. The Nile Nocturne matched pixel-for-pixel at 1440 × 900 and 390 × 844. Home Approach matched at 390 × 844. At 1440 × 900, only two of 1,296,000 pixels differed by more than 20/255 in a color channel. The frontend received the same saved label values and displayed the same headings.
+- In the disposable WordPress editor, all nine fields were absent from the editor and submitted forms. Native ACF validation and saves passed on Home and The Nile Nocturne. Unrelated visible ACF edits persisted, and GraphQL returned all nine original test values after the saves.

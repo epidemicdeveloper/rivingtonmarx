@@ -13,6 +13,8 @@
 
 For standard pages, the app reads editable `heading` and `body` values. AIOSEO maintains SEO fields independently of the layout-specific content groups. CSS, layout settings and animation timing stay in source control.
 
+The Home editor hides the unused Approach, Studio and Contact labels (`field_213`, `field_222`, `field_231`, `field_240`, `field_249`, `field_258`, `field_262`). The Nile Nocturne editor hides the two unused chapter labels (`field_513`, `field_517`). The plugin still registers all nine fields with their existing keys and keeps their values available to the content API. The editor can save without submitting those fields.
+
 ## Portfolio
 
 The ten prototype projects use the **Portfolio** custom post type. Each record owns its Work card copy, hero image, index preview, project details, gallery, and image alternative-text overrides. The Nile Nocturne retains its chapter layout. Their immutable imported layout keys continue to identify the original ACF groups even if public slugs change.

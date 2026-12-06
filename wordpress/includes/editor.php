@@ -19,7 +19,7 @@ function register_fields(): void {
 
     acf_register_location_type(Seeded_Page_Location::class);
     foreach (content_definitions() as $source => $definition) {
-        foreach (navigation_legacy_fields($source) as $key => $_) {
+        foreach (navigation_legacy_fields($source) + unused_editor_labels($source) as $key => $_) {
             add_filter('acf/prepare_field/key=' . field_key($source, $key), '__return_false');
         }
         $slots = $definition['fields'];
@@ -45,6 +45,9 @@ function register_fields(): void {
     }
     foreach (portfolio_definitions() as $slug => $definition) {
         $source = portfolio_source_key($slug);
+        foreach (unused_editor_labels($source) as $key => $_) {
+            add_filter('acf/prepare_field/key=' . field_key($source, $key), '__return_false');
+        }
         register_content_group($source, $definition['title'], $definition['fields'], $source);
     }
     register_content_group(PORTFOLIO_PROJECT_LAYOUT, 'Portfolio Project', portfolio_project_slots(), PORTFOLIO_PROJECT_LAYOUT);
@@ -52,6 +55,16 @@ function register_fields(): void {
         register_portfolio_gallery();
     }
     register_content_group(WORK_SEO_SOURCE, 'Work SEO', work_seo_slots(), WORK_SEO_SOURCE);
+}
+
+/** Keep the registered fields and their saved data available outside the editor. */
+function unused_editor_labels(string $source): array {
+    $keys = match ($source) {
+        'index' => ['field_213', 'field_222', 'field_231', 'field_240', 'field_249', 'field_258', 'field_262'],
+        'portfolio-the-nile-nocturne' => ['field_513', 'field_517'],
+        default => [],
+    };
+    return array_fill_keys($keys, true);
 }
 
 function register_portfolio_gallery(): void {
@@ -229,7 +242,7 @@ function editor_submission_is_complete(int $id): bool {
         return true;
     }
 
-    $legacy_fields = navigation_legacy_fields($source);
+    $legacy_fields = navigation_legacy_fields($source) + unused_editor_labels($source);
     $gallery_key = field_key(PORTFOLIO_GALLERY, PORTFOLIO_GALLERY);
     if ($layout !== null && acf_get_field($gallery_key)) {
         if (!array_key_exists($gallery_key, $fields)) {
