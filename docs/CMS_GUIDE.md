@@ -6,7 +6,7 @@ Open **Pages** in WordPress and select the imported presentation record. Use the
 - Choose a WordPress Media Library image and write useful alternative text for meaningful photography. A decorative image may have empty alternative text.
 - Use a public frontend path for a page on this site. Use the full HTTPS URL for an external publication or other site.
 - Edit search title, description, sharing image, and indexing under **All in One SEO**. The preview in AIOSEO can use the WordPress hostname. The public frontend uses its configured canonical origin.
-- Use the frontend preview action from the WordPress editor when enabled. The preview uses unpublished content in that browser. Choose **Exit draft preview** when done.
+- Use WordPress’s **Preview → Preview in new tab** to review changes to an eligible Page, including its frontend ACF fields. On a published Page, Preview uses your autosave and leaves the public version intact. WordPress may save an existing unpublished draft before opening its preview. The **Rivington Marx frontend** panel offers **Preview on the frontend** for the last saved version. Choose **Exit draft preview** when done.
 - Publish or schedule changes normally. The website refreshes when WordPress delivers the signed update notification. The troubleshooting guide covers delays and failed notifications.
 
 The fixed project deck and gallery counts come from the approved template. Editors can replace the content of the supplied entries. Adding a project slot or changing the layout requires a template update.
@@ -27,6 +27,6 @@ The dedicated routes are `/about`, `/about/troy-rivington`, `/about/chandra-marx
 
 After installing the matching plugin and frontend on staging, open **Tools > About Pages**. Use **Prepare About drafts** if any pages are missing, then **Move About text** to copy the current Home fields into the five Pages. This preserves existing page statuses and does not publish drafts. The migration leaves Home's saved values available for rollback.
 
-Go to **Pages > About** or open one of its four profile Pages. Edit the heading, subtitle, and body paragraphs in the **frontend content** ACF panel for that Page. The same saved text drives the dedicated Page and Home's About slides. Photos and photo alt text are still in the corresponding About slide tabs on **Home**. Review saved draft changes using the frontend preview action when enabled.
+Go to **Pages > About** or open one of its four profile Pages. Edit the heading, subtitle, and body paragraphs in the **frontend content** ACF panel for that Page. The same saved text drives the dedicated Page and Home's About slides. Photos and photo alt text are still in the corresponding About slide tabs on **Home**. Use the native Preview action to review the Page you are editing.
 
 To change a profile URL, edit the Page's slug in WordPress and keep it under its existing parent. The frontend uses the published Page path when you change slides. WordPress Page items in Website Navigation also follow the slug. Publish the parent before the children when ready.

@@ -77,12 +77,14 @@ function register_graphql_types(): void {
         'args' => [
             'path' => ['type' => ['non_null' => 'String']],
             'draftId' => ['type' => 'Int'],
+            'revisionId' => ['type' => 'Int'],
         ],
         'resolve' => static function ($root, array $args): ?array {
             $path = $args['path'];
             if (!valid_path($path)) {
                 return null;
             }
+            $revision = null;
             if (isset($args['draftId'])) {
                 $id = $args['draftId'];
                 if ($id < 1 || !is_user_logged_in() || !current_user_can('edit_post', $id)) {
@@ -95,10 +97,19 @@ function register_graphql_types(): void {
                 if (page_path($post, true) !== $path) {
                     return null;
                 }
+                if (isset($args['revisionId'])) {
+                    $revision = page_preview_autosave($id, $args['revisionId']);
+                    if (!$revision) {
+                        return null;
+                    }
+                }
             } else {
+                if (isset($args['revisionId'])) {
+                    return null;
+                }
                 $post = published_page_at_path($path);
             }
-            return $post ? graphql_page($post, $path, isset($args['draftId'])) : null;
+            return $post ? graphql_page($post, $path, isset($args['draftId']), $revision) : null;
         },
     ]);
     register_graphql_field('RootQuery', 'rivingtonRoutes', [
@@ -177,24 +188,26 @@ function published_page_at_path(string $path): ?\WP_Post {
     return $standard;
 }
 
-function graphql_page(\WP_Post $post, string $path, bool $preview = false): array {
+function graphql_page(\WP_Post $post, string $path, bool $preview = false, ?\WP_Post $revision = null): array {
     $source = source_key($post->ID);
     $definition = content_definitions()[$source] ?? null;
+    $content = $revision ?? $post;
+    $values = $revision ? revision_page_fields($post->ID, $revision) : [];
     if ($source !== 'standard' && !function_exists('get_field')) {
         throw new \GraphQL\Error\UserError('The page content provider is temporarily unavailable.');
     }
     $about_index = $source === 'standard' && about_content_migrated() ? about_slide_index($post->ID) : null;
     if ($about_index !== null) {
         $source = 'about-' . $about_index;
-        $fields = graphql_about_fields($post->ID, $about_index);
+        $fields = graphql_about_fields($post->ID, $about_index, $values);
     } elseif ($source === 'standard') {
         $fields = [
-            ['key' => 'heading', 'value' => wp_strip_all_tags($post->post_title)],
-            ['key' => 'body', 'value' => rich_markup(wpautop($post->post_content))],
+            ['key' => 'heading', 'value' => wp_strip_all_tags($content->post_title)],
+            ['key' => 'body', 'value' => rich_markup(wpautop($content->post_content))],
         ];
     } else {
-        $fields = array_map(static function (array $slot) use ($post, $source): array {
-            return graphql_field($post->ID, $source, $slot);
+        $fields = array_map(static function (array $slot) use ($post, $source, $values): array {
+            return graphql_field($post->ID, $source, $slot, $values);
         }, $definition['fields']);
     }
 
@@ -203,17 +216,17 @@ function graphql_page(\WP_Post $post, string $path, bool $preview = false): arra
         'sourceKey' => $source,
         'isPreview' => $preview,
         'path' => $path,
-        'title' => wp_strip_all_tags($post->post_title),
-        'description' => wp_strip_all_tags($post->post_excerpt ?: ($definition['description'] ?? '')),
+        'title' => wp_strip_all_tags($content->post_title),
+        'description' => wp_strip_all_tags($content->post_excerpt ?: ($definition['description'] ?? '')),
         'fields' => $fields,
     ];
 }
 
-function graphql_about_fields(int $post_id, int $index): array {
+function graphql_about_fields(int $post_id, int $index, array $values = []): array {
     if (!function_exists('get_field')) {
         throw new \GraphQL\Error\UserError('The page content provider is temporarily unavailable.');
     }
-    return array_map(static fn (array $slot): array => graphql_field($post_id, 'index', $slot), about_text_slots($index));
+    return array_map(static fn (array $slot): array => graphql_field($post_id, 'index', $slot, $values), about_text_slots($index));
 }
 
 function graphql_about_slides(): ?array {
@@ -234,11 +247,12 @@ function graphql_about_slides(): ?array {
     return array_values($slides);
 }
 
-function graphql_field(int $post_id, string $source, array $slot): array {
+function graphql_field(int $post_id, string $source, array $slot, array $values = []): array {
     $key = $slot['key'];
-    $raw = get_field(field_key($source, $key), $post_id, false);
+    $field = field_key($source, $key);
+    $raw = $values[$field] ?? get_field($field, $post_id, false);
     if ($slot['type'] === 'image') {
-        return graphql_image($post_id, $source, $slot, absint($raw));
+        return graphql_image($post_id, $source, $slot, absint($raw), $values);
     }
 
     $value = is_scalar($raw) ? (string) $raw : '';
@@ -253,14 +267,15 @@ function graphql_field(int $post_id, string $source, array $slot): array {
     return ['key' => $key, 'value' => $normalized];
 }
 
-function graphql_image(int $post_id, string $source, array $slot, int $attachment): array {
+function graphql_image(int $post_id, string $source, array $slot, int $attachment, array $values = []): array {
     $key = $slot['key'];
     $image = $attachment === 0 ? false : wp_get_attachment_image_src($attachment, 'full');
     if ($image === false) {
         return ['key' => $key, 'value' => '', 'alt' => ''];
     }
 
-    $alt = (string) get_field(field_key($source, '#alt:' . $key), $post_id, false);
+    $field = field_key($source, '#alt:' . $key);
+    $alt = (string) ($values[$field] ?? get_field($field, $post_id, false));
     if ($alt === '') {
         $decorative_default = array_key_exists('alt', $slot) && $slot['alt'] === '' && get_post_meta($attachment, ASSET_PATH_META, true) === $slot['value'];
         $alt = $decorative_default ? '' : (string) get_post_meta($attachment, '_wp_attachment_image_alt', true);

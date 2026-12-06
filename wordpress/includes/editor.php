@@ -215,12 +215,9 @@ function render_page_controls(\WP_Post $post): void {
     if (frontend_url() === '' || $path === null || strlen(configured_value('preview')) < 32) {
         return;
     }
-    $link = wp_nonce_url(add_query_arg([
-        'action' => 'rivington_preview',
-        'post' => $post->ID,
-    ], admin_url('admin-post.php')), 'rivington_preview_' . $post->ID);
+    $link = page_preview_action_url($post->ID);
     echo '<p><a href="' . esc_url($link) . '" class="button">Preview on the frontend</a></p>';
-    echo '<p>Save your edits or draft before opening the frontend preview.</p>';
+    echo '<p>This button opens the last saved version. Use the WordPress Preview control to review unsaved edits.</p>';
 }
 
 function save_page_controls(int $id, \WP_Post $post): void {
@@ -242,7 +239,8 @@ function save_page_controls(int $id, \WP_Post $post): void {
 
 function send_editor_to_preview(): void {
     $id = absint($_GET['post'] ?? 0);
-    check_admin_referer('rivington_preview_' . $id);
+    $revision_id = absint($_GET['revision'] ?? 0);
+    check_admin_referer(page_preview_nonce_action($id, $revision_id));
     if (!current_user_can('edit_post', $id)) {
         wp_die('You do not have permission to preview this page.', '', ['response' => 403]);
     }
@@ -254,17 +252,9 @@ function send_editor_to_preview(): void {
     if ($path === null || strlen($secret) < 32 || $frontend === '') {
         wp_die('Frontend preview is unavailable for this page.', '', ['response' => 404]);
     }
+    if ($revision_id && !page_preview_autosave($id, $revision_id, get_current_user_id())) {
+        wp_die('This autosave is no longer available. Open a new preview.', '', ['response' => 404]);
+    }
 
-    $ts = time();
-    $query = http_build_query([
-        'path' => $path,
-        'id' => $id,
-        'ts' => $ts,
-        'sig' => hash_hmac('sha256', "$ts.$id.$path", $secret),
-    ], '', '&', PHP_QUERY_RFC3986);
-    nocache_headers();
-    header('Referrer-Policy: no-referrer');
-    // The destination origin comes only from a validated server constant.
-    wp_redirect($frontend . '/api/preview?' . $query, 302, 'Rivington Marx');
-    exit;
+    redirect_page_preview($id, $path, $frontend, $secret, $revision_id);
 }

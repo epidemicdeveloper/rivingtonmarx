@@ -1,6 +1,6 @@
 # Rivington Marx WordPress plugin
 
-Install this directory as `wp-content/plugins/rivington-headless`, including `content-seed.json` and `includes/`. Activate Advanced Custom Fields, WPGraphQL, AIOSEO, and Rivington Marx Headless. The plugin requires WordPress 6.6 or later and PHP 8.1 or later. Use supported, security-patched versions of the host and plugins. The seed uses standard ACF field types available in ACF Free.
+Install this directory as `wp-content/plugins/rivington-headless`, including `content-seed.json`, `includes/` and `assets/`. Activate Advanced Custom Fields, WPGraphQL, AIOSEO, and Rivington Marx Headless. The plugin requires WordPress 6.6 or later and PHP 8.1 or later. Use supported, security-patched versions of the host and plugins. The seed uses standard ACF field types available in ACF Free.
 
 ## Import the approved prototype
 
@@ -28,13 +28,13 @@ Place these server-only values in the hosting environment or `wp-config.php`. Bi
 | `RIVINGTON_REVALIDATION_SECRET` | `WORDPRESS_WEBHOOK_SECRET` |
 | `RIVINGTON_PREVIEW_SECRET` | `WORDPRESS_PREVIEW_SECRET` |
 
-The frontend also needs a WordPress Application Password for a dedicated account that can edit the Pages it previews. Configure it on the Next.js server only. Each editor starts a preview from the **Rivington Marx frontend** box on the WordPress Page. Save the draft, then use **Preview on the frontend**. This sends a short-lived signed ticket. For a new standard page, check **Include this top-level page on the frontend**, save it, and use the core editor. Only opted-in standard pages and the imported layout pages are exposed by the plugin's queries.
+The frontend also needs a WordPress Application Password for a dedicated account that can edit the Pages it previews. Configure it on the Next.js server only. Use the native WordPress **Preview** control to preview unsaved edits, including the managed ACF fields. The **Preview on the frontend** action in the **Rivington Marx frontend** box loads the saved Page. Both actions send a short-lived signed ticket. To preview a new standard Page, enable **Include this page on the frontend** and save the draft to register its route first. The plugin's Page query exposes opted-in standard Pages and imported layout Pages.
 
 The plugin batches changes in the current WordPress request. At shutdown it sends one signed revalidation event after WordPress, ACF, and AIOSEO saves. The event can include the old and new page path after a slug change. Failed network, 429, and 5xx deliveries retry through WP-Cron. Configure a reliable WordPress cron runner so scheduled publication and retries do not depend on visits. The first transient retry is queued for 20 seconds, followed by 90 and 300 seconds after subsequent failures. Repeated failures log the event ID and status without logging request signatures or page content. The Next.js environment owns the cache fallback.
 
 ## API endpoints
 
-- `rivingtonPage(path: String!, draftId: Int)` returns a single typed route. The optional draft ID requires a WordPress account with `edit_post` for that page. Public queries return only published, non-password-protected pages.
+- `rivingtonPage(path: String!, draftId: Int, revisionId: Int)` returns a single typed route. A draft ID requires a WordPress account with `edit_post` for that Page. The optional revision ID selects a matching Page autosave. Public queries return only published, non-password-protected Pages.
 - `rivingtonRoutes(first: Int!, after: String)` lists published routes for the sitemap. Use the supplied opaque cursor for the next page.
 - `rivingtonRedirect(path: String!)` resolves previous WordPress slug paths to the current live path. A currently published page at the old URL takes precedence.
 - `/wp-json/wp/v2/pages/{id}` exposes the installed AIOSEO plugin's `aioseo_head`, `aioseo_head_json`, and `aioseo_meta_data` fields when available. Use editor permissions to update SEO fields. [AIOSEO REST API documentation](https://aioseo.com/docs/fetching-updating-aioseo-data-via-the-wordpress-rest-api/)

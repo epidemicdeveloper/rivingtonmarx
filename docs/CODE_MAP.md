@@ -18,6 +18,8 @@ All ten prototype paths render through `src/app/[[...segments]]/page.tsx`. `src/
 
 `src/lib/wordpress/content.ts` declares page, navigation-route and redirect operations. `src/lib/wordpress/seo.ts` maps AIOSEO to Next metadata. The plugin entry point `wordpress/rivington-headless.php` and modules under `wordpress/includes/` register ACF groups and schema, drives previews and queues cache refresh.
 
+Native Page preview is handled by `wordpress/includes/page-preview.php` and the editor script it enqueues. The existing handoff in `wordpress/includes/editor.php` signs the Page and autosave revision. `src/app/api/preview/route.ts` opens Next.js Draft Mode, and `src/lib/wordpress/content.ts` reads the authorized revision through WPGraphQL.
+
 
 ## Portfolio posts
 

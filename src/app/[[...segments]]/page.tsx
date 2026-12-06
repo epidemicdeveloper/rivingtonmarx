@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getAboutSlides, getNavigation, getPage, getRedirect } from '@/lib/wordpress/content';
-import { getDraftId } from '@/lib/wordpress/preview';
+import { getDraft } from '@/lib/wordpress/preview';
 import { getPageMetadata, getPageSchema } from '@/lib/wordpress/seo';
 import { getPresentation } from '@/content/presentation';
 import { aboutAlias, aboutRoutes, aboutSlide } from '@/content/about';
@@ -34,14 +34,15 @@ async function resolvePage(params: Props['params']) {
     const target = slides === null ? aboutCanonical : slides.find(slide => slide.index === aboutSlide(aboutCanonical))?.path;
     if (target && target !== path) permanentRedirect(target);
   }
-  const draftId = await getDraftId(path);
-  const page = await getPage(path, draftId);
+  const draft = await getDraft(path);
+  const page = await getPage(path, draft?.id, draft?.revisionId);
   if (!page) {
+    if (draft) notFound();
     const redirect = await getRedirect(path);
     if (redirect && redirect !== path) permanentRedirect(redirect);
     notFound();
   }
-  return { page, draft: Boolean(draftId) };
+  return { page, draft: Boolean(draft) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

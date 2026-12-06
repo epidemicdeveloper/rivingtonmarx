@@ -274,13 +274,17 @@ export const getNavigation = cache(async () => {
   }
 });
 
-async function readPage(endpoint: string, path: string, draftId: number | null = null) {
-  const variables = { path, draftId };
+async function readPage(endpoint: string, path: string, draftId: number | null = null, revisionId?: number) {
+  const variables: Record<string, string | number | null> = { path, draftId };
+  if (revisionId !== undefined) variables.revisionId = revisionId;
+  const withRevision = (query: string) => revisionId === undefined ? query : query
+    .replace("$draftId: Int)", "$draftId: Int, $revisionId: Int!)")
+    .replace("draftId: $draftId)", "draftId: $draftId, revisionId: $revisionId)");
   const draft = draftId !== null;
   const query = path === "/" ? HOME_QUERY : PAGE_QUERY;
-  const data = await execute(endpoint, "RivingtonPage", query, variables, draft).catch(error => {
+  const data = await execute(endpoint, "RivingtonPage", withRevision(query), variables, draft).catch(error => {
     if (!(error instanceof PortfolioSchemaUnavailable)) throw error;
-    return execute(endpoint, "RivingtonPage", PAGE_QUERY, variables, draft);
+    return execute(endpoint, "RivingtonPage", withRevision(PAGE_QUERY), variables, draft);
   });
   return normalizePage(data.rivingtonPage, path);
 }
@@ -328,7 +332,7 @@ const readRedirect = unstable_cache(async (endpoint: string, path: string) => {
   return destination;
 }, ["rivington-redirect-v1"], sharedCache);
 
-export const getPage = cache(async (requestedPath: string, draftId?: number): Promise<SitePage | null> => {
+export const getPage = cache(async (requestedPath: string, draftId?: number, revisionId?: number): Promise<SitePage | null> => {
   const path = sitePath(requestedPath);
   if (!path) return null;
   const endpoint = wordpressGraphql();
@@ -341,7 +345,7 @@ export const getPage = cache(async (requestedPath: string, draftId?: number): Pr
   }
 
   if (draftId === undefined) return readPublishedPage(endpoint.href, path);
-  const page = await readPage(endpoint.href, path, draftId);
+  const page = await readPage(endpoint.href, path, draftId, revisionId);
   return page?.databaseId === draftId ? page : null;
 });
 

@@ -10,7 +10,7 @@ The frontend uses the WPGraphQL schema registered by the Rivington Headless plug
 
 Each editable field contains a key, string value, and optional image alt text and dimensions. The CMS plugin builds the fields from the ACF values against the versioned seed definitions. The frontend validates the response shape and applies field-specific rendering and sanitization. Frontend paths derive from the seeded layout's route prefix and the editable WordPress slug. The home route remains `/`.
 
-Requests use named operations and variables. Published requests are anonymous. Previews include a WordPress application password in server-side HTTPS requests and use `draftId` only for the matching path. WordPress additionally checks that the API user can edit the requested page. Use a dedicated account with only the page-edit capabilities needed for preview.
+Requests use named operations and variables. Published requests are anonymous. Previews include a WordPress application password in server-side HTTPS requests and use `draftId` only for the matching path. Native previews can also pass `revisionId` for the Page autosave authorized by the signed handoff. WordPress checks that the API user can edit the parent Page and that the revision belongs to that Page. Use a dedicated account with only the page-edit capabilities needed for preview.
 
 The transport sets a five-second deadline per attempt. It retries a network failure or HTTP 408, 502, 503, or 504 once. A successful HTTP status with GraphQL errors fails the request, and malformed data is excluded from the content cache.
 
