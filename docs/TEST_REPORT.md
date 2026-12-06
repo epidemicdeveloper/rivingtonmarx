@@ -185,3 +185,12 @@ Chromium displayed both Troy's portrait and the Parlors & Power photograph in th
 | --- | --- | --- | --- | --- |
 | Publish test heading | 16:07:10.583 | `POST /api/revalidate` | 200 | `7vdn8-1796544430583-d48f7d395b08` |
 | Restore original heading | 16:07:36.768 | `POST /api/revalidate` | 200 | `vs8nb-1796544456768-5cb8c9945c58` |
+
+### Retest on production commit `6545af7`
+
+The temporary period appeared on the live About heading 11.8 seconds after clicking Update. The original heading was visible again 32.2 seconds after clicking Update on the restoration. [Vercel Request Logs](https://vercel.com/epidemic-developer/rivingtonmarx/logs?datasource=legacy-logs) identified both requests as WordPress-originated. Deployment `dpl_8u5NzbdjLuCX54wnbTxLSPmYcUyV` stayed active before and after both saves.
+
+| WordPress save | Time (Asia/Manila) | Request | HTTP result | Vercel request ID |
+| --- | --- | --- | --- | --- |
+| Publish test heading | 16:15:59.027 | `POST /api/revalidate` | 200 | `fzqp4-1796544959027-211856e03a72` |
+| Restore original heading | 16:16:24.904 | `POST /api/revalidate` | 200 | `lmlzv-1796544984904-e3c1dbcd8b14` |
