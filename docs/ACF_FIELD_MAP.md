@@ -17,7 +17,11 @@ For standard pages, the app reads editable `heading` and `body` values. AIOSEO m
 
 The ten prototype projects use the **Portfolio** custom post type. Each record owns its Work card copy, hero image, index preview, project details, gallery, and image alternative-text overrides. The Nile Nocturne retains its chapter layout. Their immutable imported layout keys continue to identify the original ACF groups even if public slugs change.
 
-New projects use the shared `portfolio-project` field group. Its stable keys include `heading`, `short`, `summary`, `hero`, `preview_image`, `focus`, `testimonial`, `attribution`, `location`, `photographer`, `body`, and `gallery_1` through `gallery_8`. The image fields each have an alternative-text override. The hero field is required in the editor. WordPress controls public URL slugs and order independently of the ACF field groups.
+New projects use the shared `portfolio-project` field group. Its stable keys include `heading`, `short`, `summary`, `hero`, `preview_image`, `focus`, `testimonial`, `attribution`, `location`, `photographer` and `body`. The hero field is required. WordPress controls public URL slugs and project order independently of the gallery.
+
+With ACF Pro, all Portfolio posts show **Project gallery**. Each row contains an image and an optional alt-text override. Drag the rows to change the story gallery order. A blank override uses the Media Library alt text. The Work hero and Portfolio Index preview are edited separately.
+
+An existing project opens with the gallery rows populated from its legacy image slots in their original order. Editing the page alone does not write or migrate data. Saving the project saves the repeater; saving zero rows intentionally shows just the hero in the story. Legacy values remain stored and power compatibility with older plugin or frontend versions. Without ACF Pro, the editor keeps showing the legacy image slots.
 
 The opted-in top-level Work Page uses the separate `work-seo` ACF group. The GraphQL keys `seo_title`, `seo_description`, and `seo_image` supply landing-page metadata when the corresponding AIOSEO values are absent. These fields do not belong to individual Portfolio projects.
 

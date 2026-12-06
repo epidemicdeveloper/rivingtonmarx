@@ -458,6 +458,32 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   const newWork = await frontend("/work/new-work-fixture");
   assert.equal(newWork.status, 200);
   assert.match(await newWork.text(), /data-work-route="\/work\/new-work-fixture"/);
+  const repeatedGallery = [
+    { key: "portfolio_gallery", value: "1" },
+    ...Array.from({ length: 12 }, (_, index) => ({
+      key: `portfolio_gallery_${index + 1}`,
+      value: `/assets/gallery-${index + 1}.jpg`,
+      alt: `Gallery alt ${index + 1}`,
+      width: 1200,
+      height: 800,
+    })),
+  ];
+  const legacyNewProjectFields = newProject.fields;
+  newProject.fields = [...legacyNewProjectFields, ...repeatedGallery];
+  const editableFirstProject = state.home.portfolio[0];
+  const originalFirstFields = editableFirstProject.fields;
+  editableFirstProject.fields = [...originalFirstFields, ...repeatedGallery];
+  const resized = await loadHome();
+  assert.equal(resized.projectStories[0].gallery.length, 12);
+  assert.deepEqual(resized.groups.work.entries[0], expanded.groups.work.entries[0]);
+  assert.deepEqual(resized.indexPreviews[0], expanded.indexPreviews[0]);
+  assert.deepEqual(resized.projectStories[10].gallery[11], ["/assets/gallery-12.jpg", "Gallery alt 12", 1200, 800]);
+  assert.deepEqual(presentationData(await (await frontend("/work/new-work-fixture")).text()).projectStories[10],
+    resized.projectStories[10]);
+  editableFirstProject.fields = originalFirstFields;
+  newProject.fields = [...legacyNewProjectFields, { key: "gallery_1", value: "/assets/legacy.jpg" }, repeatedGallery[0]];
+  assert.deepEqual((await loadHome()).projectStories[10].gallery[0], [editedImage, editedAlt]);
+  newProject.fields = legacyNewProjectFields;
   assert.deepEqual(await (await slideMetadata("/work/new-work-fixture")).json(), {
     title: "A new project", description: "An edit from WordPress.",
   });

@@ -49,22 +49,31 @@ function createResolver(fieldDefinitions: typeof seed.pages[number]['fields'], f
 
 const projectTemplates = new Map(portfolioSeed.projects.map(project => [project.slug, project]));
 
+function projectImage(field: Field | undefined, includeDimensions = true): ProjectImage | null {
+  const src = field && safeLink(field.value, true);
+  if (!field || !src) return null;
+  const media: ProjectImage = [escapeMarkup(src), escapeMarkup(field.alt ?? '')];
+  if (includeDimensions && field.width && Number.isSafeInteger(field.width) && field.width > 0 &&
+      field.height && Number.isSafeInteger(field.height) && field.height > 0) {
+    media.push(field.width, field.height);
+  }
+  return media;
+}
+
+function savedProjectGallery(fields: Field[], includeDimensions: boolean): ProjectImage[] | undefined {
+  if (!fields.some(field => field.key === 'portfolio_gallery' && field.value === '1')) return;
+  return fields.filter(field => /^portfolio_gallery_\d+$/.test(field.key))
+    .map(field => projectImage(field, includeDimensions))
+    .filter(media => media !== null);
+}
+
 function genericProject(fields: Field[]): ProjectPresentation | null {
   const values = new Map(fields.map(field => [field.key, field]));
   const text = (key: string) => escapeMarkup(values.get(key)?.value.trim() ?? '');
-  const image = (key: string): ProjectImage | null => {
-    const field = values.get(key);
-    const src = field && safeLink(field.value, true);
-    if (!field || !src) return null;
-    const media: ProjectImage = [escapeMarkup(src), escapeMarkup(field.alt ?? '')];
-    if (field.width && Number.isSafeInteger(field.width) && field.width > 0 &&
-        field.height && Number.isSafeInteger(field.height) && field.height > 0) {
-      media.push(field.width, field.height);
-    }
-    return media;
-  };
-  const gallery = Array.from({ length: 8 }, (_, index) => image(`gallery_${index + 1}`))
-    .filter((media): media is ProjectImage => media !== null);
+  const image = (key: string) => projectImage(values.get(key));
+  const gallery = savedProjectGallery(fields, true) ??
+    Array.from({ length: 8 }, (_, index) => image(`gallery_${index + 1}`))
+      .filter((media): media is ProjectImage => media !== null);
   const hero = image('hero') ?? gallery[0];
   if (!hero) return null;
   const preview = image('preview_image') ?? hero;
@@ -97,7 +106,7 @@ function resolveProject(project: PortfolioProject) {
   const work = resolveData(layout.work) as ProjectPresentation['work'];
   const story = resolveData(layout.story) as ProjectPresentation['story'];
   const preview = resolveData(layout.preview) as ProjectPresentation['preview'];
-  const gallery = story.gallery.filter(([src]) => src);
+  const gallery = savedProjectGallery(project.fields, false) ?? story.gallery.filter(([src]) => src);
   const hero = work.image ? [work.image, work.alt] as ProjectImage : gallery[0];
   if (!hero) return null;
   return {

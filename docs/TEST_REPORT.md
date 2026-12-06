@@ -242,3 +242,11 @@ The temporary period appeared on the live About heading 11.8 seconds after click
 - Typecheck, lint, presentation script syntax check and the production build passed.
 - Chromium verified that Work and About slide navigation, Back, Forward and refresh show the same title and single description as a direct request for the same route.
 - The local WordPress integration fixture passed. It verified Portfolio summary metadata, AIOSEO values for a renamed profile, Work SEO updates through revalidation, and exclusion of a private project from the public metadata endpoint even with its preview cookie.
+
+### Local Portfolio gallery repeater
+
+- Typecheck, lint, production build, and all seven targeted Chromium Work and presentation metadata tests passed.
+- The WordPress integration fixture passed with 12 saved rows for an imported and a new project. The original Work card and index preview data stayed identical. Direct project routes matched the deck's gallery data, and intentionally saving an empty gallery used the hero instead of the old gallery slots.
+- The disposable WordPress site verified that The Pink Pony's legacy data prefills 16 rows without a write. After simulating a no-change repeater save, WordPress GraphQL and Next.js returned the identical ordered image URLs and alt text. The 390 × 844 screenshots were pixel-identical. At 1440 × 900, three pixels per frame out of 1,296,000 differed by more than 20/255 in any RGB channel. All were inside the photo.
+- A second saved-row simulation verified add, reorder, remove, custom alt text, Media Library alt fallback and an intentionally empty gallery through WordPress, a signed revalidation request (HTTP 200) and Chromium. All 20 plugin PHP files passed lint under PHP 8.4.26.
+- WP Engine dev had ACF Pro 6.8.12 active when checked. The local WordPress fixture uses ACF Lite. The native ACF Pro editor's add, reorder, and remove controls still need a save-and-preview smoke test on an ACF Pro environment.

@@ -8,6 +8,7 @@ const PORTFOLIO_MIGRATED = 'rivington_portfolio_migrated';
 const PORTFOLIO_PUBLIC = 'rivington_portfolio_public';
 const PORTFOLIO_PROJECT_LAYOUT = 'portfolio-project';
 const PORTFOLIO_PATH = '/work';
+const PORTFOLIO_GALLERY = 'portfolio_gallery';
 
 add_action('init', __NAMESPACE__ . '\register_portfolio');
 
@@ -104,6 +105,73 @@ function portfolio_layout(int $id): ?array {
     ];
 }
 
+/** Resolve the old image slots in the order used by the existing gallery. */
+function portfolio_legacy_gallery_slots(array $layout): array {
+    $slug = $layout['templateSlug'];
+    if ($slug === null) {
+        return array_values(array_filter($layout['fields'], static fn (array $slot): bool =>
+            str_starts_with($slot['key'], 'gallery_')));
+    }
+    $slots = array_column($layout['fields'], null, 'key');
+    $gallery = [];
+    foreach (portfolio_definitions()[$slug]['story']['gallery'] ?? [] as [$image]) {
+        if (isset($slots[$image['$field']])) {
+            $gallery[] = $slots[$image['$field']];
+        }
+    }
+    return $gallery;
+}
+
+/** Existing records get editable starter rows without writing on page load. */
+function load_portfolio_gallery($value, $post_id) {
+    $id = absint($post_id);
+    if ($value || get_post_type($id) !== PORTFOLIO_TYPE
+        || metadata_exists('post', $id, field_name(PORTFOLIO_GALLERY))) {
+        return $value;
+    }
+    $layout = portfolio_layout($id);
+    if ($layout === null) {
+        return $value;
+    }
+    $rows = [];
+    foreach (portfolio_legacy_gallery_slots($layout) as $slot) {
+        $image = absint(get_field(field_key($layout['source'], $slot['key']), $id, false));
+        if ($image && wp_get_attachment_image_src($image, 'full')) {
+            $rows[] = [
+                field_key(PORTFOLIO_GALLERY, 'image') => $image,
+                field_key(PORTFOLIO_GALLERY, 'alt') => (string) get_field(field_key($layout['source'], '#alt:' . $slot['key']), $id, false),
+            ];
+        }
+    }
+    return $rows;
+}
+
+/** Export saved rows using the existing GraphQL field-list transport. */
+function portfolio_gallery_fields(int $id): array {
+    $key = field_key(PORTFOLIO_GALLERY, PORTFOLIO_GALLERY);
+    if (!metadata_exists('post', $id, field_name(PORTFOLIO_GALLERY))
+        || !acf_get_field($key)) {
+        return [];
+    }
+    $fields = [['key' => PORTFOLIO_GALLERY, 'value' => '1']];
+    foreach ((array) get_field($key, $id, false) as $row) {
+        $attachment = absint($row[field_key(PORTFOLIO_GALLERY, 'image')] ?? 0);
+        $image = $attachment ? wp_get_attachment_image_src($attachment, 'full') : false;
+        if (!$image) {
+            continue;
+        }
+        $alt = trim((string) ($row[field_key(PORTFOLIO_GALLERY, 'alt')] ?? ''));
+        $fields[] = [
+            'key' => PORTFOLIO_GALLERY . '_' . count($fields),
+            'value' => esc_url_raw($image[0], ['http', 'https']),
+            'alt' => sanitize_text_field($alt !== '' ? $alt : get_post_meta($attachment, '_wp_attachment_image_alt', true)),
+            'width' => (int) $image[1],
+            'height' => (int) $image[2],
+        ];
+    }
+    return $fields;
+}
+
 function portfolio_project_path(\WP_Post $post, bool $preview = false): ?string {
     if ($post->post_type !== PORTFOLIO_TYPE || (!$preview && !portfolio_public())) {
         return null;
@@ -158,7 +226,9 @@ function portfolio_project_visible(\WP_Post $post): bool {
         // Let the content resolver report temporary provider failure.
         return true;
     }
-    foreach (portfolio_project_slots() as $slot) {
+    $gallery = portfolio_gallery_fields($post->ID);
+    $slots = $gallery ? [['type' => 'image', 'key' => 'hero']] : portfolio_project_slots();
+    foreach ($slots as $slot) {
         if ($slot['type'] !== 'image' || $slot['key'] === 'preview_image') {
             continue;
         }
@@ -167,7 +237,7 @@ function portfolio_project_visible(\WP_Post $post): bool {
             return true;
         }
     }
-    return false;
+    return count($gallery) > 1;
 }
 
 function portfolio_home_field_keys(): array {
@@ -238,7 +308,8 @@ function graphql_portfolio_project(\WP_Post $post, bool $preview, ?\WP_Post $rev
         }
         $fields[] = $field;
     }
-    return ['slug' => basename($path), 'templateSlug' => $layout['templateSlug'], 'path' => $path, 'fields' => $fields];
+    return ['slug' => basename($path), 'templateSlug' => $layout['templateSlug'], 'path' => $path,
+        'fields' => array_merge($fields, portfolio_gallery_fields($post->ID))];
 }
 
 function graphql_portfolio_page(\WP_Post $post, bool $preview, ?\WP_Post $revision): ?array {

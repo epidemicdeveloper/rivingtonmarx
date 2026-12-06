@@ -48,7 +48,72 @@ function register_fields(): void {
         register_content_group($source, $definition['title'], $definition['fields'], $source);
     }
     register_content_group(PORTFOLIO_PROJECT_LAYOUT, 'Portfolio Project', portfolio_project_slots(), PORTFOLIO_PROJECT_LAYOUT);
+    if (acf_get_field_type('repeater')) {
+        register_portfolio_gallery();
+    }
     register_content_group(WORK_SEO_SOURCE, 'Work SEO', work_seo_slots(), WORK_SEO_SOURCE);
+}
+
+function register_portfolio_gallery(): void {
+    $key = field_key(PORTFOLIO_GALLERY, PORTFOLIO_GALLERY);
+    $image = acf_field(PORTFOLIO_GALLERY, [
+        'key' => 'image', 'label' => 'Image', 'type' => 'image', 'required' => true,
+    ]);
+    $image['instructions'] = '';
+    acf_add_local_field_group([
+        'key' => 'group_rivington_portfolio_gallery',
+        'title' => 'Project gallery',
+        'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => PORTFOLIO_TYPE]]],
+        'menu_order' => 10,
+        'fields' => [[
+            'key' => $key,
+            'name' => field_name(PORTFOLIO_GALLERY),
+            'label' => 'Gallery images',
+            'type' => 'repeater',
+            'layout' => 'table',
+            'button_label' => 'Add image',
+            'instructions' => 'Images appear in this order in the project story. Drag rows to reorder them.',
+            'sub_fields' => [
+                $image,
+                [
+                    'key' => field_key(PORTFOLIO_GALLERY, 'alt'),
+                    'name' => field_name('alt'),
+                    'label' => 'Alt text override',
+                    'type' => 'text',
+                    'instructions' => 'Leave blank to use the image’s Media Library alt text.',
+                ],
+            ],
+        ]],
+    ]);
+    add_filter('acf/load_value/key=' . $key, __NAMESPACE__ . '\load_portfolio_gallery', 10, 2);
+
+    foreach (array_keys(portfolio_definitions()) as $slug) {
+        $source = portfolio_source_key($slug);
+        $slots = portfolio_definitions()[$slug]['fields'];
+        hide_legacy_portfolio_gallery($source, $slots, portfolio_legacy_gallery_slots([
+            'templateSlug' => $slug, 'fields' => $slots,
+        ]));
+    }
+    $slots = portfolio_project_slots();
+    hide_legacy_portfolio_gallery(PORTFOLIO_PROJECT_LAYOUT, $slots, portfolio_legacy_gallery_slots([
+        'templateSlug' => null, 'fields' => $slots,
+    ]));
+}
+
+function hide_legacy_portfolio_gallery(string $source, array $slots, array $gallery): void {
+    $keys = array_fill_keys(array_column($gallery, 'key'), true);
+    $visible_sections = [];
+    foreach ($slots as $slot) {
+        if (!isset($keys[$slot['key']])) {
+            $visible_sections[$slot['section']] = true;
+            continue;
+        }
+        add_filter('acf/prepare_field/key=' . field_key($source, $slot['key']), '__return_false');
+        add_filter('acf/prepare_field/key=' . field_key($source, '#alt:' . $slot['key']), '__return_false');
+    }
+    foreach (array_diff(array_unique(array_column($gallery, 'section')), array_keys($visible_sections)) as $section) {
+        add_filter('acf/prepare_field/key=' . field_key($source, '#tab:' . $section), '__return_false');
+    }
 }
 
 function register_content_group(string $source, string $title, array $slots, string $location): void {
@@ -60,9 +125,16 @@ function register_content_group(string $source, string $title, array $slots, str
     }
     foreach ($sections as $section => $section_slots) {
         if (count($sections) > 1) {
+            $label = str_starts_with($source, 'portfolio-')
+                ? preg_replace(
+                    ['/^work · slide \d+$/', '/^Portfolio · story \d+$/', '/^Portfolio · preview \d+$/'],
+                    ['Work card', 'Project details', 'Index preview'],
+                    $section
+                )
+                : $section;
             $fields[] = [
                 'key' => field_key($location, '#tab:' . $section),
-                'label' => $section,
+                'label' => $label,
                 'type' => 'tab',
                 'placement' => $source === 'index' ? 'left' : 'top',
             ];

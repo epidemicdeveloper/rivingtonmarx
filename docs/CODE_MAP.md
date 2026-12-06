@@ -28,6 +28,8 @@ The homepage and `/work` render the original Work deck, Portfolio Index and proj
 
 A top-level WordPress Page opted in at slug `work` supplies the Work landing metadata. Its Page ID connects to the existing AIOSEO REST adapter, and the GraphQL response includes Work-only ACF metadata for sites without AIOSEO. The Portfolio deck also works before that Page is published, using fallback metadata. `next.config.ts` redirects `/project` and matching one-segment aliases. The presentation script uses the active project path and browser history state to keep slide and story navigation in sync.
 
+`wordpress/includes/editor.php` registers the ACF Pro gallery repeater, and `wordpress/includes/portfolio.php` supplies legacy rows until the first save and exports saved rows in order. `src/content/presentation.ts` uses those rows only for story galleries. The imported layouts, Work hero and index preview retain their own mappings.
+
 ## Shared navigation
 
 - `wordpress/navigation-seed.json` is generated from the homepage prototype by `scripts/extract-prototype.mjs`. It lists starter menu items and the legacy page ACF keys hidden after setup. The legacy definitions and stored values remain available for rollback.
