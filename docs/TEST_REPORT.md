@@ -278,3 +278,26 @@ The temporary period appeared on the live About heading 11.8 seconds after click
 - Production build, typecheck, lint, the WordPress integration suite and all 16 Chromium browser tests passed. The cleanup changes admin field rendering and form validation. The registered field keys and Next.js templates are preserved.
 - Desktop and mobile Chromium captures compared the existing prototype implementation with the cleanup applied to the same local WordPress data. The Nile Nocturne matched pixel-for-pixel at 1440 × 900 and 390 × 844. Home Approach matched at 390 × 844. At 1440 × 900, only two of 1,296,000 pixels differed by more than 20/255 in a color channel. The frontend received the same saved label values and displayed the same headings.
 - In the disposable WordPress editor, all nine fields were absent from the editor and submitted forms. Native ACF validation and saves passed on Home and The Nile Nocturne. Unrelated visible ACF edits persisted, and GraphQL returned all nine original test values after the saves.
+
+### Hosted ACF label cleanup
+
+- GitHub feature commit `aac3f4b` triggered Vercel Preview `dpl_8L3k9NggRYwNLLCks22ba1uPbZFV`, which reached Ready. WP Engine dev accepted plugin 1.6.2. All nine fields were present before the update and absent afterward in the corresponding editors. A direct WP Engine GraphQL query confirmed all nine original values exactly.
+- On hosted Preview, the settled Home Approach heading, image and measured layout matched production. The Nile Nocturne's story, gallery layout, 16 ordered photos and alt text matched production, and the Preview contained all ten Portfolio projects. No WordPress content was saved while performing these checks.
+
+### Live ACF cleanup verification
+
+GitHub automatically built production deployment `dpl_Cxc2JQfSDdMtyieU7hqEVfr8MDLV` from `main` commit `aac3f4b` on December 6, 2026. After it reached Ready, the WP Engine dev editors still hid all nine fields on plugin 1.6.2. A direct WordPress GraphQL check returned each original value under its existing key. No WordPress content was edited during verification.
+
+| WordPress record | Field key | Preserved value |
+| --- | --- | --- |
+| Home (ID 198) | `field_213` | Approach / Discover |
+| Home (ID 198) | `field_222` | Approach / Design |
+| Home (ID 198) | `field_231` | Approach / Collect |
+| Home (ID 198) | `field_240` | Approach / Deliver |
+| Home (ID 198) | `field_249` | Studio / Denver |
+| Home (ID 198) | `field_258` | Studio / Integrated practice |
+| Home (ID 198) | `field_262` | Contact / New enquiries |
+| The Nile Nocturne | `field_513` | 01 / Design concept |
+| The Nile Nocturne | `field_517` | 03 / Project details |
+
+The live Home Approach heading, image, alt text and settled layout matched the Preview checked against the prototype implementation. The live Nile Nocturne story matched the verified Preview and retained all 16 photos in order with their alt text. The gallery advanced from image 01 to 02, and the live Portfolio still contained all ten projects.
