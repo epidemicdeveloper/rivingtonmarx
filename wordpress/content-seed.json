@@ -7870,14 +7870,14 @@
         {
           "key": "field_003",
           "section": "Navigation",
-          "label": "← Back to Study 10 destination",
+          "label": "Back to homepage URL",
           "type": "url",
           "value": "/"
         },
         {
           "key": "field_004",
           "section": "Navigation",
-          "label": "← Back to Study 10",
+          "label": "Back to homepage link text",
           "type": "text",
           "value": "← Back to Study 10"
         },
@@ -8192,70 +8192,70 @@
         {
           "key": "field_049",
           "section": "Navigation",
-          "label": " destination",
+          "label": "Instagram URL",
           "type": "url",
           "value": "https://www.instagram.com/rivingtonmarx/"
         },
         {
           "key": "field_050",
           "section": "Navigation",
-          "label": "",
+          "label": "Instagram icon",
           "type": "text",
           "value": ""
         },
         {
           "key": "field_051",
           "section": "Navigation",
-          "label": " destination",
+          "label": "Facebook URL",
           "type": "url",
           "value": "https://www.facebook.com/profile.php?id=61576584714815"
         },
         {
           "key": "field_052",
           "section": "Navigation",
-          "label": "",
+          "label": "Facebook icon",
           "type": "text",
           "value": ""
         },
         {
           "key": "field_053",
           "section": "Navigation",
-          "label": " destination",
+          "label": "Pinterest URL",
           "type": "url",
           "value": "https://www.pinterest.com/RivingtonMarxInteriors/"
         },
         {
           "key": "field_054",
           "section": "Navigation",
-          "label": "",
+          "label": "Pinterest icon",
           "type": "text",
           "value": ""
         },
         {
           "key": "field_055",
           "section": "Navigation",
-          "label": " destination",
+          "label": "Houzz URL",
           "type": "url",
           "value": "https://www.houzz.com/pro/rivingtonmarxinteriors"
         },
         {
           "key": "field_056",
           "section": "Navigation",
-          "label": "",
+          "label": "Houzz icon",
           "type": "text",
           "value": ""
         },
         {
           "key": "field_057",
           "section": "Navigation",
-          "label": " destination",
+          "label": "LinkedIn URL",
           "type": "url",
           "value": "https://www.linkedin.com/company/rivington-marx-interiors/"
         },
         {
           "key": "field_058",
           "section": "Navigation",
-          "label": "",
+          "label": "LinkedIn icon",
           "type": "text",
           "value": ""
         }
