@@ -30,6 +30,29 @@ test('all pages load with one primary heading, active content and intact media',
   expect(errors).toEqual([]);
 });
 
+test('Home stage navigation leaves room between the links and the action buttons', async ({ page }) => {
+  await page.goto('/#intro');
+  const navigation = page.locator('.right-stage .stage-nav');
+  await expect(navigation).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [980, 1041, 1120, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await navigation.evaluate(element => {
+      const list = element.querySelector('.nav-list')!;
+      const actions = element.querySelector('.stage-actions')!;
+      return {
+        gap: parseFloat(getComputedStyle(list).columnGap),
+        overlap: list.getBoundingClientRect().right > actions.getBoundingClientRect().left,
+        clipped: actions.getBoundingClientRect().right > element.getBoundingClientRect().right,
+      };
+    });
+    expect(layout.gap).toBeGreaterThanOrEqual(14);
+    expect(layout.overlap).toBe(false);
+    expect(layout.clipped).toBe(false);
+  }
+});
+
 test('the Contact slide fits its rail and exposes the studio details', async ({ page }) => {
   await page.goto('/#contact');
   const rail = page.locator('.left-rail.is-contact');
