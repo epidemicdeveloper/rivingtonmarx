@@ -23,6 +23,14 @@ export function escapeMarkup(value: string): string {
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+export function googleMapEmbedUrl(value: string): string {
+  const iframe = value.startsWith('<') && parseFragment(value).childNodes.find(
+    node => 'tagName' in node && node.tagName === 'iframe',
+  );
+  const src = iframe && 'attrs' in iframe ? iframe.attrs.find(attr => attr.name === 'src')?.value : value;
+  return src && /^https:\/\/www\.google\.com\/maps\/embed\?pb=[^\s<>"'\\]+$/.test(src) ? src : '';
+}
+
 export function safeLink(value: string, media = false): string {
   const link = value.trim();
   if (!link || /[\u0000-\u001f\u007f\\]/.test(link) || link.startsWith('//')) return '';

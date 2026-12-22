@@ -34,6 +34,8 @@ A top-level WordPress Page opted in at slug `work` supplies the Work landing met
 
 `/#contact` uses the Home Page ACF tab **contact · slide 1**. `contact_phone`, `contact_email`, and `contact_address` supply display text. `contact_phone_link`, `contact_email_link`, and `contact_map_link` supply their destinations. `contact_hours_heading` and `contact_hours` supply the appointment note and the hours, one line per schedule. The Home presentation resolves these fields for the existing rail in `public/presentation/index.js`. The Quote page has its own Contact fields.
 
+The same tab has **Studio map heading**, **Google Maps iframe code**, and **Show map in black and white**. The plugin validates the Google Maps embed and returns its URL through GraphQL. Next.js checks the URL again before rendering the fixed iframe markup. Clearing the embed hides the map and its heading.
+
 ## Shared navigation
 
 - `wordpress/navigation-seed.json` is generated from the homepage prototype by `scripts/extract-prototype.mjs`. It lists starter menu items and the legacy page ACF keys hidden after setup. The legacy definitions and stored values remain available for rollback.

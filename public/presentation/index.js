@@ -149,12 +149,16 @@
         const row = (kind, content) => content ? `<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[kind]}</svg><div>${content}</div></li>` : '';
         const link = (text, href) => text && href ? `<a href="${href}">${text}</a>` : text;
         const hours = [contact.hoursHeading && `<strong>${contact.hoursHeading}</strong>`, contact.hours].filter(Boolean).join('\n');
+        const studioMap = contact.studioMap ? `<div class="contact-studio">
+          ${contact.studioHeading ? `<h3>${contact.studioHeading}</h3>` : ''}
+          <iframe class="contact-studio__map${contact.mapGrayscale === '1' ? ' is-grayscale' : ''}" src="${contact.studioMap}" title="Google Maps showing the studio location" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>` : '';
         return `<ul class="contact-list" aria-label="Contact details">${[
           row('phone', link(contact.phone, contact.phoneLink)),
           row('email', link(contact.email, contact.emailLink)),
           row('address', link(contact.address, contact.mapLink)),
           row('hours', hours),
-        ].join('')}</ul>`;
+        ].join('')}</ul>${studioMap}`;
       }
       const usesHorizontalCopy = () => horizontalCopyGroups.has(activeGroup);
       const slideStep = () => viewport.clientWidth;

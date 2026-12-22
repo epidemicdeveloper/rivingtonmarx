@@ -1257,7 +1257,10 @@
                 "address": { "$field": "contact_address" },
                 "mapLink": { "$field": "contact_map_link" },
                 "hoursHeading": { "$field": "contact_hours_heading" },
-                "hours": { "$field": "contact_hours" }
+                "hours": { "$field": "contact_hours" },
+                "studioHeading": { "$field": "contact_studio_heading" },
+                "studioMap": { "$field": "contact_studio_map" },
+                "mapGrayscale": { "$field": "contact_map_grayscale" }
               }
             }
           ]

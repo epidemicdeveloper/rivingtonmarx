@@ -374,9 +374,12 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
     path: "/",
     title: home.title,
     description: home.description,
-    fields: home.fields.map((field) => field.key === "contact_hours"
-      ? { ...field, value: "Monday: 10:00 AM–4:00 PM\nTuesday: Closed" }
-      : field),
+    fields: home.fields.map((field) => {
+      if (field.key === "contact_hours") return { ...field, value: "Monday: 10:00 AM–4:00 PM\nTuesday: Closed" };
+      if (field.key === "contact_map_grayscale") return { ...field, value: "0" };
+      if (field.key === "contact_studio_map") return { ...field, value: "https://www.google.com/maps/embed?pb=alternate-map" };
+      return field;
+    }),
     portfolio: [{ slug: lastProject.slug, fields: lastProject.fields }, edited],
   };
   const loadHome = async () => {
@@ -388,6 +391,8 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   };
   const portfolioData = await loadHome();
   assert.equal(portfolioData.groups.contact.entries[0].contact.hours, "Monday: 10:00 AM–4:00 PM\nTuesday: Closed");
+  assert.equal(portfolioData.groups.contact.entries[0].contact.studioMap, "https://www.google.com/maps/embed?pb=alternate-map");
+  assert.equal(portfolioData.groups.contact.entries[0].contact.mapGrayscale, "0");
   assert.equal(portfolioData.groups.work.entries.length, 2);
   assert.equal(portfolioData.projectStories.length, 2);
   assert.equal(portfolioData.indexPreviews.length, 2);
@@ -398,7 +403,11 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   assert.equal(portfolioData.projectStories[0].chapters.length, lastProject.story.chapters.length);
 
   state.home.portfolio = [];
+  state.home.fields = state.home.fields.map((field) => field.key === "contact_studio_map"
+    ? { ...field, value: "https://www.google.com.example/maps/embed?pb=invalid" }
+    : field);
   const emptyPortfolio = await loadHome();
+  assert.equal(emptyPortfolio.groups.contact.entries[0].contact.studioMap, "");
   assert.deepEqual(emptyPortfolio.groups.work.entries, []);
   assert.deepEqual(emptyPortfolio.projectStories, []);
   assert.deepEqual(emptyPortfolio.indexPreviews, []);

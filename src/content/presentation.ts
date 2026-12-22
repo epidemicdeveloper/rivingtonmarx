@@ -1,7 +1,7 @@
 import seed from '../../wordpress/content-seed.json';
 import portfolioSeed from '../../wordpress/portfolio-seed.json';
 import templates from './templates.json';
-import { escapeMarkup, richText, safeLink } from './rich-text';
+import { escapeMarkup, googleMapEmbedUrl, richText, safeLink } from './rich-text';
 import { renderNavigation, type NavigationContext, type NavigationItem } from './navigation';
 import { workPath } from './work';
 
@@ -31,6 +31,7 @@ function createResolver(fieldDefinitions: typeof seed.pages[number]['fields'], f
     switch (definition.type) {
       case 'image': return escapeMarkup(safeLink(value.value, true));
       case 'url': return escapeMarkup(safeLink(value.value));
+      case 'google_map_embed': return escapeMarkup(googleMapEmbedUrl(value.value));
       case 'inline': return richText(value.value, true);
       case 'wysiwyg': return richText(value.value);
       default: return escapeMarkup(value.value);

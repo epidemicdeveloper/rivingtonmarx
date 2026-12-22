@@ -431,6 +431,17 @@
     .contact-list li > div { overflow-wrap: anywhere; white-space: pre-line; }
     .contact-list svg { color: var(--accent); margin-top: 1px; }
     .contact-list a:is(:hover, :focus-visible) { color: var(--accent); }
+    .contact-studio { margin-top: 24px; }
+    .contact-studio h3 { margin: 0 0 10px; font: 400 22px/1.2 var(--serif); letter-spacing: -.02em; }
+    .contact-studio__map { display: block; width: 100%; min-height: 200px; height: auto; aspect-ratio: 4 / 3; border: 0; }
+    .contact-studio__map.is-grayscale { filter: grayscale(1); }
+    @media (min-width: 980px) {
+      .left-rail.is-contact .copy-area:has(.contact-studio) {
+        padding-block: clamp(12px, 2.5vh, 26px);
+        scrollbar-width: thin;
+        scrollbar-color: var(--rail-line, var(--line)) transparent;
+      }
+    }
     .project-facts { margin: 0; }
     .project-facts > div { padding-block: 16px; border-top: 1px solid rgba(242,239,230,.2); }
     .story-panel.story-panel--facts { padding-top: 0; }

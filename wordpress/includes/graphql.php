@@ -287,11 +287,24 @@ function graphql_field(int $post_id, string $source, array $slot, array $values 
         'wysiwyg' => rich_markup($value),
         'textarea' => sanitize_textarea_field($value),
         'typeform_embed' => typeform_live_id($value),
+        'google_map_embed' => google_map_embed_url($value),
+        'true_false' => $value === '1' ? '1' : '0',
         'url' => safe_href($value),
         default => sanitize_text_field($value),
     };
 
     return ['key' => $key, 'value' => $normalized];
+}
+
+function google_map_embed_url(string $snippet): string {
+    $tags = new \WP_HTML_Tag_Processor($snippet);
+    if (!$tags->next_tag('IFRAME')) {
+        return '';
+    }
+    $url = $tags->get_attribute('src');
+    return is_string($url) && preg_match('~\Ahttps://www\.google\.com/maps/embed\?pb=[^\s<>"\x27\\\\]+\z~D', $url)
+        ? $url
+        : '';
 }
 
 function typeform_live_id(string $snippet): string {

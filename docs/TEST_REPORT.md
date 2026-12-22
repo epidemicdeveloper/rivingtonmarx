@@ -318,3 +318,21 @@ The live Home Approach heading, image, alt text and settled layout matched the P
 - Production build, typecheck, lint, and PHP syntax checks passed. The local WordPress transport integration verified that edited appointment hours from the Home GraphQL response reach the frontend after revalidation.
 - Chromium verified the phone, email and map destinations, the appointment hours and the existing Quote CTA on direct `/#contact` visits. The full contact list fit without horizontal overflow from 320 to 3840 CSS pixels. The hours remained reachable on a 1024 × 600 viewport.
 - Firefox and WebKit browser executables were unavailable. A WordPress admin save was not tested because the disposable database was offline. No hosted changes were made for Home Contact.
+
+### Hosted Home Contact verification
+
+- GitHub feature commit `ab732e6` triggered Vercel Preview `dpl_A6ZMBy3Cs3Sbze9rMnp2bcM62nGo`, which reached Ready.
+- WP Engine dev accepted plugin 1.7.2. The Home editor saved a temporary punctuation change to the appointment heading. A second save restored the original heading, and all eight Contact values matched on reopening.
+- The hosted Contact slide displayed all four rows and the correct phone, email and map links at 1041 × 909, 1440 × 900, 1024 × 600, 390 × 844 and 320 × 720, with no horizontal overflow. Desktop rail and stage dimensions matched the live reference. The mobile rail grew to accommodate the hours while the image stage retained its size. The photo, heading and Quote CTA matched the live reference.
+
+### Live Home Contact and Quote verification
+
+- GitHub `main` fast-forwarded to `ab732e6`. Vercel automatically built production deployment `dpl_4MiSxzhAv7Li1Bm1Pe8UiezjZJ7b` from that commit and reported Ready.
+- The public `/#contact` matched the verified Preview at 1041 × 909, 1440 × 900, 1024 × 600, 390 × 844 and 320 × 720. All four rows, the correct contact destinations, the hero photo and the Quote CTA were present, with no horizontal overflow.
+- The Contact CTA opened public `/quote`. The configured Typeform rendered inline, and its first question was visible and enabled at 1440 and 390 CSS pixels without horizontal overflow. No response was submitted.
+
+### Local studio map verification
+
+- Production build, typecheck, lint, and PHP syntax checks passed. The WordPress transport integration passed with a changed Google Maps URL, grayscale disabled, and rejection of a lookalike host.
+- All 18 Chromium tests passed. After refining desktop rail spacing, the Contact test passed again across all 12 configured widths, including the short 1024 × 600 desktop case. The real Google Maps frame loaded in the local browser at 1041 and 390 pixels, with grayscale applied and no horizontal overflow.
+- WordPress editor fields are configured in the plugin. A hosted editor save and deployment were outside this local verification.

@@ -40,6 +40,10 @@ test('the Contact slide fits its rail and exposes the studio details', async ({ 
   await expect(details).toContainText('By Appointment Only:');
   await expect(details).toContainText('Monday – Friday: 9:00 AM–5:00 PM');
   await expect(details).toContainText('Saturday & Sunday: Closed');
+  await expect(rail.getByRole('heading', { name: 'Visit Our Studio' })).toBeVisible();
+  const map = rail.locator('iframe[title="Google Maps showing the studio location"]');
+  await expect(map).toHaveAttribute('src', /^https:\/\/www\.google\.com\/maps\/embed\?pb=/);
+  await expect(map).toHaveCSS('filter', 'grayscale(1)');
   await expect(page.locator('.slide.is-active').getByRole('link', { name: 'Contact the studio' })).toHaveAttribute('href', '/quote');
 
   for (const width of sizes) {
@@ -47,6 +51,8 @@ test('the Contact slide fits its rail and exposes the studio details', async ({ 
     const lastRow = details.getByRole('listitem').last();
     await lastRow.scrollIntoViewIfNeeded();
     await expect(lastRow).toBeInViewport({ ratio: 0.95 });
+    await map.scrollIntoViewIfNeeded();
+    await expect(map).toBeInViewport({ ratio: 0.95 });
     expect(await details.evaluate(list => list.scrollWidth)).toBeLessThanOrEqual(await details.evaluate(list => list.clientWidth));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }

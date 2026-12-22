@@ -224,6 +224,15 @@ function acf_field(string $source, array $slot): array {
             ];
         case 'textarea':
             return $settings + ['type' => 'textarea', 'rows' => 3];
+        case 'google_map_embed':
+            add_filter('acf/validate_value/key=' . $key, __NAMESPACE__ . '\\validate_google_map_embed', 10, 2);
+            return $settings + [
+                'type' => 'textarea',
+                'rows' => 4,
+                'instructions' => 'Paste the iframe from Google Maps → Share → Embed a map. Clear the field to hide the map.',
+            ];
+        case 'true_false':
+            return $settings + ['type' => 'true_false'];
         case 'typeform_embed':
             add_filter('acf/validate_value/key=' . $key, __NAMESPACE__ . '\validate_typeform_embed', 10, 2);
             return $settings + [
@@ -249,6 +258,15 @@ function acf_field(string $source, array $slot): array {
         default:
             return $settings + ['type' => 'text'];
     }
+}
+
+function validate_google_map_embed(bool|string $valid, mixed $value): bool|string {
+    if ($valid !== true || (is_string($value) && trim($value) === '')) {
+        return $valid;
+    }
+    return is_string($value) && google_map_embed_url(wp_unslash($value)) !== ''
+        ? true
+        : 'Paste the iframe code from Google Maps → Share → Embed a map.';
 }
 
 function validate_typeform_embed(bool|string $valid, mixed $value): bool|string {

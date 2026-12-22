@@ -3887,6 +3887,30 @@
           "useSeedDefault": true
         },
         {
+          "key": "contact_studio_heading",
+          "section": "contact · slide 1",
+          "label": "Studio map heading",
+          "type": "text",
+          "value": "Visit Our Studio",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_studio_map",
+          "section": "contact · slide 1",
+          "label": "Google Maps iframe code",
+          "type": "google_map_embed",
+          "value": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3068.723540631008!2d-104.98596119999999!3d39.72339529999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876c7f992680db7f%3A0xb8429cab53139ab1!2sRivington%20Marx%20-%20Luxury%20Interior%20Designer%20Denver!5e0!3m2!1sen!2sph!4v1797968527761!5m2!1sen!2sph\"></iframe>",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_map_grayscale",
+          "section": "contact · slide 1",
+          "label": "Show map in black and white",
+          "type": "true_false",
+          "value": "1",
+          "useSeedDefault": true
+        },
+        {
           "key": "field_263",
           "section": "Portfolio · story 1",
           "label": "Gallery photograph 1",
