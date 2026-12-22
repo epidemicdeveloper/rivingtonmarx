@@ -35,7 +35,7 @@ The current WordPress backend is [WP Engine dev](https://rivingtonmadev.wpengine
 
 Use matching values across hosts for each signing secret, and keep the two signing secrets distinct. Store Vercel values as server-only Production secrets. Keep credential values out of Git, docs, and logs. A Vercel environment change takes effect after the next GitHub-triggered build. Once configured, publishing in WordPress sends a signed `POST /api/revalidate` to expire the Next.js content cache on the existing deployment.
 
-Use WordPress’s native **Preview Changes** button to see unsaved edits on a published Page. **Preview on frontend** from the Pages list opens the saved Page. Verify that the signed preview is noindex, a separate request sees only the saved content, and **Exit draft preview** clears the browser’s private session. See the [live verification results](TEST_REPORT.md#live-vercel-preview-handoff-2026-12-06) and [cache behavior](CACHE_AND_REVALIDATION.md).
+Use WordPress’s native **Preview Changes** button to see unsaved edits on a published Page. **View** from the Pages list opens the live published Page. Verify that the signed preview is noindex, a separate request sees only the saved content, and **Exit draft preview** clears the browser’s private session. See the [live verification results](TEST_REPORT.md#live-vercel-preview-handoff-2026-12-06) and [cache behavior](CACHE_AND_REVALIDATION.md).
 
 ## Rollback
 

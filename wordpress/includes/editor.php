@@ -12,6 +12,26 @@ add_filter('wp_insert_post_data', __NAMESPACE__ . '\save_portfolio_slug', 10, 2)
 add_action('save_post_page', __NAMESPACE__ . '\\save_page_controls', 10, 2);
 add_action('admin_post_rivington_preview', __NAMESPACE__ . '\\send_editor_to_preview');
 
+add_action('admin_bar_menu', __NAMESPACE__ . '\point_admin_site_links_to_frontend', 100);
+
+function point_admin_site_links_to_frontend(\WP_Admin_Bar $toolbar): void {
+    if (!is_admin()) {
+        return;
+    }
+    $frontend = frontend_url();
+    if ($frontend === '') {
+        return;
+    }
+
+    foreach (['site-name', 'view-site'] as $id) {
+        $node = $toolbar->get_node($id);
+        if ($node) {
+            $node->href = $frontend . '/';
+            $toolbar->add_node((array) $node);
+        }
+    }
+}
+
 function register_fields(): void {
     if (!class_exists('ACF_Location')) {
         return;

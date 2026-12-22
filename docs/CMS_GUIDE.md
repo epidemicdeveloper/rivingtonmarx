@@ -9,7 +9,7 @@ Open **Pages** in WordPress and select the imported presentation record. Use the
 - Use WordPress’s **Preview → Preview in new tab** to review changes to an eligible Page, including its frontend ACF fields. On a published Page, Preview uses your autosave and leaves the public version intact. WordPress may save an existing unpublished draft before opening its preview. The **Rivington Marx frontend** panel offers **Preview on the frontend** for the last saved version. Choose **Exit draft preview** when done.
 - Publish or schedule changes normally. The website refreshes when WordPress delivers the signed update notification. The troubleshooting guide covers delays and failed notifications.
 
-From **Pages**, use **Preview on frontend** on a published Page or **Preview** on an unpublished Page to open its saved version. To see unsaved edits, use Preview inside the editor.
+From **Pages**, use **View** to open the live Next.js version of a published Page. Use **Preview Changes** inside the editor to review unsaved edits.
 
 ## Add or update Portfolio projects
 

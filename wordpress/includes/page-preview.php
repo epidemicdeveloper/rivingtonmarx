@@ -5,7 +5,7 @@ namespace Rivington\Headless;
 const PAGE_PREVIEW_FIELDS = '_rivington_preview_fields';
 
 add_filter('preview_post_link', __NAMESPACE__ . '\native_page_preview_link', 10, 2);
-add_filter('page_row_actions', __NAMESPACE__ . '\published_page_preview_action', 10, 2);
+add_filter('page_row_actions', __NAMESPACE__ . '\published_page_view_action', 10, 2);
 add_action('template_redirect', __NAMESPACE__ . '\native_page_preview_redirect', 1);
 add_action('enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_page_preview_assets');
 add_filter('rest_request_before_callbacks', __NAMESPACE__ . '\prepare_page_preview_fields', 10, 3);
@@ -42,12 +42,18 @@ function can_open_frontend_preview(\WP_Post $post): bool {
         && page_path($post, true) !== null && frontend_url() !== '' && strlen(configured_value('preview')) >= 32;
 }
 
-function published_page_preview_action(array $actions, \WP_Post $post): array {
-    if ($post->post_status === 'publish' && can_open_frontend_preview($post)) {
-        $actions['rivington_preview'] = sprintf(
-            '<a href="%s" aria-label="%s">Preview on frontend</a>',
-            esc_url(page_preview_action_url($post->ID)),
-            esc_attr(sprintf('Preview %s on the frontend', get_the_title($post)))
+function published_page_view_action(array $actions, \WP_Post $post): array {
+    if ($post->post_status !== 'publish' || $post->post_password !== '' || !isset($actions['view'])) {
+        return $actions;
+    }
+    $frontend = frontend_url();
+    $path = page_path($post);
+    if ($frontend !== '' && $path !== null) {
+        $actions['view'] = sprintf(
+            '<a href="%s" aria-label="%s">%s</a>',
+            esc_url($frontend . $path),
+            esc_attr(sprintf('View %s on the live site', get_the_title($post))),
+            esc_html__('View')
         );
     }
     return $actions;
