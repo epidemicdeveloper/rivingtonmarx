@@ -252,7 +252,8 @@ function validate_typeform_embed(bool|string $valid, mixed $value): bool|string 
     if ($valid !== true || (is_string($value) && trim($value) === '')) {
         return $valid;
     }
-    return is_string($value) && typeform_live_id($value) !== ''
+    // ACF validates the slashed WordPress request value before persisting it.
+    return is_string($value) && typeform_live_id(wp_unslash($value)) !== ''
         ? true
         : 'Paste a Typeform embed snippet with a valid data-tf-live ID.';
 }
