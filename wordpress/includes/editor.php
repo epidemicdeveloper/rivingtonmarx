@@ -203,6 +203,9 @@ function acf_field(string $source, array $slot): array {
         'label' => $slot['label'],
         'required' => empty($slot['required']) ? 0 : 1,
     ];
+    if (!empty($slot['useSeedDefault'])) {
+        $settings['default_value'] = $slot['value'];
+    }
 
     switch ($slot['type']) {
         case 'wysiwyg':

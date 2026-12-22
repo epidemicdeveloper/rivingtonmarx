@@ -30,6 +30,28 @@ test('all pages load with one primary heading, active content and intact media',
   expect(errors).toEqual([]);
 });
 
+test('the Contact slide fits its rail and exposes the studio details', async ({ page }) => {
+  await page.goto('/#contact');
+  const rail = page.locator('.left-rail.is-contact');
+  const details = rail.getByRole('list', { name: 'Contact details' });
+  await expect(details.getByRole('link', { name: '(303) 225-4448' })).toHaveAttribute('href', 'tel:+13032254448');
+  await expect(details.getByRole('link', { name: 'Hello@Rivingtonmarx.Com' })).toHaveAttribute('href', 'mailto:hello@rivingtonmarx.com');
+  await expect(details.getByRole('link', { name: /450 Lincoln St #102.*United States/ })).toHaveAttribute('href', 'https://maps.app.goo.gl/zu8nsJPJ4UFvSqjD6');
+  await expect(details).toContainText('By Appointment Only:');
+  await expect(details).toContainText('Monday – Friday: 9:00 AM–5:00 PM');
+  await expect(details).toContainText('Saturday & Sunday: Closed');
+  await expect(page.locator('.slide.is-active').getByRole('link', { name: 'Contact the studio' })).toHaveAttribute('href', '/quote');
+
+  for (const width of sizes) {
+    await page.setViewportSize({ width, height: width === 1024 ? 600 : 900 });
+    const lastRow = details.getByRole('listitem').last();
+    await lastRow.scrollIntoViewIfNeeded();
+    await expect(lastRow).toBeInViewport({ ratio: 0.95 });
+    expect(await details.evaluate(list => list.scrollWidth)).toBeLessThanOrEqual(await details.evaluate(list => list.clientWidth));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
 test('the portfolio and project gallery remain keyboard-operable', async ({ page }) => {
   await page.goto('/');
   await page.locator('.home-index').click();

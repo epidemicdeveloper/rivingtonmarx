@@ -1249,7 +1249,16 @@
               "tag": {
                 "$field": "field_262"
               },
-              "contact": true
+              "contact": {
+                "phone": { "$field": "contact_phone" },
+                "phoneLink": { "$field": "contact_phone_link" },
+                "email": { "$field": "contact_email" },
+                "emailLink": { "$field": "contact_email_link" },
+                "address": { "$field": "contact_address" },
+                "mapLink": { "$field": "contact_map_link" },
+                "hoursHeading": { "$field": "contact_hours_heading" },
+                "hours": { "$field": "contact_hours" }
+              }
             }
           ]
         }

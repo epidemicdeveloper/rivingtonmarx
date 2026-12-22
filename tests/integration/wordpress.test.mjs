@@ -374,7 +374,9 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
     path: "/",
     title: home.title,
     description: home.description,
-    fields: home.fields,
+    fields: home.fields.map((field) => field.key === "contact_hours"
+      ? { ...field, value: "Monday: 10:00 AM–4:00 PM\nTuesday: Closed" }
+      : field),
     portfolio: [{ slug: lastProject.slug, fields: lastProject.fields }, edited],
   };
   const loadHome = async () => {
@@ -385,6 +387,7 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
     return presentationData(await response.text());
   };
   const portfolioData = await loadHome();
+  assert.equal(portfolioData.groups.contact.entries[0].contact.hours, "Monday: 10:00 AM–4:00 PM\nTuesday: Closed");
   assert.equal(portfolioData.groups.work.entries.length, 2);
   assert.equal(portfolioData.projectStories.length, 2);
   assert.equal(portfolioData.indexPreviews.length, 2);

@@ -306,3 +306,15 @@ GitHub automatically built production deployment `dpl_Cxc2JQfSDdMtyieU7hqEVfr8MD
 | The Nile Nocturne | `field_517` | 03 / Project details |
 
 The live Home Approach heading, image, alt text and settled layout matched the Preview checked against the prototype implementation. The live Nile Nocturne story matched the verified Preview and retained all 16 photos in order with their alt text. The gallery advanced from image 01 to 02, and the live Portfolio still contained all ten projects.
+
+### Hosted Quote Typeform verification
+
+- GitHub feature commit `a7c30fd` triggered Vercel Preview `dpl_CjGhZUdK4fPPkjwvsmpq7dcjsmav`, which reached Ready.
+- WP Engine dev accepted plugin 1.7.1. On the Get a Quote page, the Typeform embed code field saved and reopened with an explicit HTTPS script URL and the original form ID. The 34 legacy form fields were absent from the editor.
+- The hosted `/quote` rendered the Typeform Full Name field at 1440, 768, 390, and 320 CSS pixels without page-level horizontal overflow. The form sat beside the intro at desktop width and below it at the narrower widths. The intro and contact section remained present. No form response was submitted.
+
+### Home Contact details
+
+- Production build, typecheck, lint, and PHP syntax checks passed. The local WordPress transport integration verified that edited appointment hours from the Home GraphQL response reach the frontend after revalidation.
+- Chromium verified the phone, email and map destinations, the appointment hours and the existing Quote CTA on direct `/#contact` visits. The full contact list fit without horizontal overflow from 320 to 3840 CSS pixels. The hours remained reachable on a 1024 × 600 viewport.
+- Firefox and WebKit browser executables were unavailable. A WordPress admin save was not tested because the disposable database was offline. No hosted changes were made for Home Contact.

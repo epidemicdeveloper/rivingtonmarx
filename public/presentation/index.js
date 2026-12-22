@@ -139,6 +139,23 @@
       ]);
       const currentEntries = () => activeGroup === 'studio' ? studioSlides : groups[activeGroup].entries;
       const activeCopyIndex = () => currentEntries()[activeIndex]?.copyIndex ?? activeIndex;
+      function renderContactDetails(contact) {
+        const icons = {
+          phone: '<path d="M21 16.4v2.9a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3h2.9l1.4 4.7-2 1.7a13 13 0 0 0 7.3 7.3l1.7-2z"/>',
+          email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+          address: '<path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+          hours: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        };
+        const row = (kind, content) => content ? `<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[kind]}</svg><div>${content}</div></li>` : '';
+        const link = (text, href) => text && href ? `<a href="${href}">${text}</a>` : text;
+        const hours = [contact.hoursHeading && `<strong>${contact.hoursHeading}</strong>`, contact.hours].filter(Boolean).join('\n');
+        return `<ul class="contact-list" aria-label="Contact details">${[
+          row('phone', link(contact.phone, contact.phoneLink)),
+          row('email', link(contact.email, contact.emailLink)),
+          row('address', link(contact.address, contact.mapLink)),
+          row('hours', hours),
+        ].join('')}</ul>`;
+      }
       const usesHorizontalCopy = () => horizontalCopyGroups.has(activeGroup);
       const slideStep = () => viewport.clientWidth;
       const targetX = () => -(activeIndex * slideStep());
@@ -279,7 +296,7 @@
           } else {
             title.innerHTML = entry.title;
             description.textContent = decodeText(entry.description);
-            meta.innerHTML = entry.contact ? `<ul class="contact-list" aria-label="Contact details"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://maps.app.goo.gl/zu8nsJPJ4UFvSqjD6">450 Lincoln Street, Suite 102<br>Denver, CO 80203</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:hello@rivingtonmarx.com">hello@rivingtonmarx.com</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.9a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3h2.9l1.4 4.7-2 1.7a13 13 0 0 0 7.3 7.3l1.7-2z"/></svg><a href="tel:+13032254448">Phone: 303-225-4448</a></li></ul>` : entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('');
+            meta.innerHTML = entry.contact ? renderContactDetails(entry.contact) : entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('');
           }
           counter.textContent = `${pad(activeIndex + 1)} — ${pad(currentEntries().length)}`;
           progress.style.transform = `scaleX(${(activeIndex + 1) / currentEntries().length})`;

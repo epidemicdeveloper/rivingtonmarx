@@ -3823,6 +3823,70 @@
           "value": "Contact / New enquiries"
         },
         {
+          "key": "contact_phone",
+          "section": "contact · slide 1",
+          "label": "Phone display text",
+          "type": "text",
+          "value": "(303) 225-4448",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_phone_link",
+          "section": "contact · slide 1",
+          "label": "Phone link (tel:)",
+          "type": "url",
+          "value": "tel:+13032254448",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_email",
+          "section": "contact · slide 1",
+          "label": "Email display text",
+          "type": "text",
+          "value": "Hello@Rivingtonmarx.Com",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_email_link",
+          "section": "contact · slide 1",
+          "label": "Email link (mailto:)",
+          "type": "url",
+          "value": "mailto:hello@rivingtonmarx.com",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_address",
+          "section": "contact · slide 1",
+          "label": "Studio address",
+          "type": "textarea",
+          "value": "450 Lincoln St #102, Denver, CO 80203,\nUnited States",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_map_link",
+          "section": "contact · slide 1",
+          "label": "Studio map link",
+          "type": "url",
+          "value": "https://maps.app.goo.gl/zu8nsJPJ4UFvSqjD6",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_hours_heading",
+          "section": "contact · slide 1",
+          "label": "Appointment heading",
+          "type": "text",
+          "value": "By Appointment Only:",
+          "useSeedDefault": true
+        },
+        {
+          "key": "contact_hours",
+          "section": "contact · slide 1",
+          "label": "Studio hours",
+          "type": "textarea",
+          "value": "Monday – Friday: 9:00 AM–5:00 PM\nSaturday & Sunday: Closed",
+          "useSeedDefault": true
+        },
+        {
           "key": "field_263",
           "section": "Portfolio · story 1",
           "label": "Gallery photograph 1",

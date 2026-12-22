@@ -424,8 +424,11 @@
     .story-panel .project-concept-title { max-width: none; margin: 0 0 9px; }
     .story-panel .project-renovation { margin-top: 18px; font-style: italic; }
     .left-rail.is-contact .meta { display: block; }
+    .left-rail.is-contact .copy-area { overflow: auto; justify-content: safe center; }
+    .left-rail.is-contact .copy-stack { flex-shrink: 0; }
     .contact-list { display: grid; gap: 17px; padding: 0; margin: 0; list-style: none; }
     .contact-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font: 16px/1.45 var(--serif); }
+    .contact-list li > div { overflow-wrap: anywhere; white-space: pre-line; }
     .contact-list svg { color: var(--accent); margin-top: 1px; }
     .contact-list a:is(:hover, :focus-visible) { color: var(--accent); }
     .project-facts { margin: 0; }
