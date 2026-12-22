@@ -133,6 +133,23 @@ test('the homepage crossfades in normal motion and holds in reduced motion', asy
   }
 });
 
+test('service bullet lists use the existing diamond without changing numbered steps', async ({ page }) => {
+  await page.goto('/services/architectural-design');
+  const bullets = page.locator('.detail-body ul:not([class])').first();
+  const firstBullet = bullets.getByRole('listitem').first();
+  const existingIcon = page.locator('.detail-icon-list > li').first();
+  const markerMask = (element: Element) => getComputedStyle(element, '::before').maskImage;
+  const referenceMask = await existingIcon.evaluate(markerMask);
+  expect(referenceMask).not.toBe('none');
+  expect(await firstBullet.evaluate(markerMask)).toBe(referenceMask);
+  expect(await page.locator('.detail-steps > li').first().evaluate(markerMask)).toBe('none');
+
+  for (const width of sizes) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await bullets.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+  }
+});
+
 test('service navigation, gallery and review reel work', async ({ page }) => {
   await page.goto('/services/kitchen-design');
   await page.locator('.services-menu summary').focus();

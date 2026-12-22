@@ -167,8 +167,15 @@ img { display: block; width: 100%; }
 }
 .detail-differences h3 { color: var(--accent); font-size: 18px; line-height: 1.28; }
 .detail-body .detail-icon-list { padding: 0; list-style: none; }
-.detail-body .detail-icon-list li { position: relative; padding-inline-start: 25px; }
-.detail-icon-list li::before {
+.presentation:not([data-template="press"]) .detail-body ul:not([class]) {
+  padding-inline-start: 0; list-style-type: " "; font-size: 16px; line-height: 1.45;
+}
+.detail-body .detail-icon-list > li,
+.presentation:not([data-template="press"]) .detail-body ul:not([class]) > li {
+  position: relative; padding-inline-start: 25px;
+}
+.detail-body .detail-icon-list > li::before,
+.presentation:not([data-template="press"]) .detail-body ul:not([class]) > li::before {
   content: ""; position: absolute; inset-block-start: .43em; inset-inline-start: 0;
   width: 13px; height: 13px; background: var(--accent);
   mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAQAAADY4iz3AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAcElEQVR42n2QUQ3EIBBEnwSkIAEnnIPWATi6c4QEJHB00mRK2nQ2k93k5f0sOJE2+5BAZ9DvILLxYcxuqxllFAJFZlyAjHSYhgZFpiFN54/E0CS+2s1WpjJms60rTCswrASqgeFOlrkbOF1G4MzLD/9oo0PfBghZngAAAABJRU5ErkJggg==") center / contain no-repeat;
