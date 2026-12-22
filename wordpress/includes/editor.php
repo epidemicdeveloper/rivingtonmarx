@@ -221,6 +221,14 @@ function acf_field(string $source, array $slot): array {
             ];
         case 'textarea':
             return $settings + ['type' => 'textarea', 'rows' => 3];
+        case 'typeform_embed':
+            add_filter('acf/validate_value/key=' . $key, __NAMESPACE__ . '\validate_typeform_embed', 10, 2);
+            return $settings + [
+                'type' => 'textarea',
+                'rows' => 4,
+                'default_value' => $slot['value'] ?? '',
+                'instructions' => 'Paste the Typeform embed snippet containing the data-tf-live attribute. Leave blank to use the default form.',
+            ];
         case 'image':
             return $settings + [
                 'type' => 'image',
@@ -238,6 +246,15 @@ function acf_field(string $source, array $slot): array {
         default:
             return $settings + ['type' => 'text'];
     }
+}
+
+function validate_typeform_embed(bool|string $valid, mixed $value): bool|string {
+    if ($valid !== true || (is_string($value) && trim($value) === '')) {
+        return $valid;
+    }
+    return is_string($value) && typeform_live_id($value) !== ''
+        ? true
+        : 'Paste a Typeform embed snippet with a valid data-tf-live ID.';
 }
 
 function validate_link_field(bool|string $valid, mixed $value): bool|string {

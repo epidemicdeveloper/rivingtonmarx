@@ -286,11 +286,23 @@ function graphql_field(int $post_id, string $source, array $slot, array $values 
         'inline' => inline_markup($value),
         'wysiwyg' => rich_markup($value),
         'textarea' => sanitize_textarea_field($value),
+        'typeform_embed' => typeform_live_id($value),
         'url' => safe_href($value),
         default => sanitize_text_field($value),
     };
 
     return ['key' => $key, 'value' => $normalized];
+}
+
+function typeform_live_id(string $snippet): string {
+    $tags = new \WP_HTML_Tag_Processor($snippet);
+    while ($tags->next_tag('DIV')) {
+        $id = $tags->get_attribute('data-tf-live');
+        if ($id !== null) {
+            return is_string($id) && preg_match('/\A[A-Za-z0-9_-]{1,32}\z/', $id) ? $id : '';
+        }
+    }
+    return '';
 }
 
 function graphql_image(int $post_id, string $source, array $slot, int $attachment, array $values = []): array {

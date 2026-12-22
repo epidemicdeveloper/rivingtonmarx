@@ -597,6 +597,16 @@ test("production-mode WordPress content, Portfolio, navigation, metadata, previe
   assert.equal(oldProfile.headers.get("location"), state.aboutSlides[1].path);
   state.aboutSlides = null;
 
+  const quote = pages.find((page) => page.sourceKey === "quote");
+  state.service = {
+    ...quote, databaseId: 202,
+    fields: quote.fields.map(field => field.key === "typeform_embed"
+      ? { ...field, value: "ReplacementForm123" } : field),
+  };
+  const quoteHtml = await (await frontend("/quote")).text();
+  assert.match(quoteHtml, /data-tf-live="ReplacementForm123"/);
+  assert.doesNotMatch(quoteHtml, /id="quote-form"/);
+
   const service = pages.find((page) => page.sourceKey === "architectural-design");
   state.service = { ...service, databaseId: 194 };
   state.published = true;

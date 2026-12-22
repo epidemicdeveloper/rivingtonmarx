@@ -10,7 +10,6 @@ import { aboutAlias, aboutRoutes, aboutSlide } from '@/content/about';
 import { workRoot } from '@/content/work';
 import { renderNavigation } from '@/content/navigation';
 import { richText } from '@/content/rich-text';
-import { quoteDelivery } from '@/lib/quote';
 import navigationSeed from '../../../wordpress/navigation-seed.json';
 
 type Props = { params: Promise<{ segments?: string[] }> };
@@ -93,7 +92,7 @@ export default async function StudioPage({ params }: Props) {
   const hasServiceHeader = services.includes(page.sourceKey) || page.sourceKey === 'press';
   const stylesheet = hasServiceHeader ? 'service-detail' : layout.sourceKey;
   const script = stylesheet;
-  const quoteOnline = page.sourceKey === 'quote' && Boolean(quoteDelivery());
+  const isQuote = layout.sourceKey === 'quote';
 
   return <>
     {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />}
@@ -105,7 +104,7 @@ export default async function StudioPage({ params }: Props) {
       {page.sourceKey === 'press' && <link rel="stylesheet" href="/presentation/press.css" precedence="press" />}
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
       <link rel="stylesheet" href={`/presentation/${index ? 'mobile-home' : 'mobile-detail'}.css`} precedence="responsive" />
-      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-about-paths={index ? JSON.stringify(aboutPaths) : undefined} data-work-route={workRoute ? page.path : undefined} data-delivery={quoteOnline ? 'resend' : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
+      <div className="presentation" data-template={layout.sourceKey} data-about-slide={aboutIndex} data-about-paths={index ? JSON.stringify(aboutPaths) : undefined} data-work-route={workRoute ? page.path : undefined} dangerouslySetInnerHTML={{ __html: template.html }} />
       {index && menus !== null && <noscript>
         <div className="static-navigation" dangerouslySetInnerHTML={{ __html: renderNavigation(menus, page.path, 'standard', navigationContext) }} />
       </noscript>}
@@ -115,7 +114,7 @@ export default async function StudioPage({ params }: Props) {
       </nav></noscript>}
       {template.data && <script id="presentation-data" type="application/json" dangerouslySetInnerHTML={{ __html: template.data }} />}
       {/* The prototype mutates the rendered document, so wait for React hydration. */}
-      <Script src={`/presentation/${script}.js`} strategy="afterInteractive" />
+      <Script src={isQuote ? 'https://embed.typeform.com/next/embed.js' : `/presentation/${script}.js`} strategy="afterInteractive" />
     </> : <>
       <link rel="stylesheet" href="/presentation/site.css" precedence="site" />
       <header dangerouslySetInnerHTML={{ __html: renderNavigation(navigation ?? navigationSeed.items, page.path, 'standard', navigationContext) }} />

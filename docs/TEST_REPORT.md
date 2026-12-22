@@ -1,5 +1,10 @@
 # Test report
 
+## Quote Typeform embed
+
+- The production build, typecheck, lint, WordPress integration suite, and all 17 Chromium tests passed. The integration fixture rendered a replacement form ID supplied by WordPress.
+- The real Typeform loaded locally at 1440, 390, and 320 CSS pixels without horizontal overflow. The responsive layout test also passed at 768 pixels with a simulated embed. No form response was submitted.
+
 Run date: December 3, 2026. Environment: Windows, Node.js 22.14.0, Next.js 16.4.6.
 
 | Check | Result | Evidence |

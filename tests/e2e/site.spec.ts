@@ -105,7 +105,7 @@ test('the homepage crossfades in normal motion and holds in reduced motion', asy
   }
 });
 
-test('service navigation, gallery, review reel and quote validation work', async ({ page }) => {
+test('service navigation, gallery and review reel work', async ({ page }) => {
   await page.goto('/services/kitchen-design');
   await page.locator('.services-menu summary').focus();
   await page.keyboard.press('Enter');
@@ -119,11 +119,39 @@ test('service navigation, gallery, review reel and quote validation work', async
   await page.locator('[data-step="1"]').click();
   await expect(page.locator('.review-layout .counter')).toHaveText(/^02/);
 
+});
+
+test('Quote loads Typeform inline without horizontal overflow', async ({ page }) => {
+  await page.route('https://embed.typeform.com/next/embed.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `const embed = document.querySelector('[data-tf-live]');
+      const frame = document.createElement('iframe');
+      frame.title = 'Project inquiry';
+      frame.style.cssText = 'width:100%;height:100%';
+      embed.append(frame);`,
+  }));
+  const scriptLoaded = page.waitForResponse('https://embed.typeform.com/next/embed.js');
   await page.goto('/quote');
-  const form = page.locator('#quote-form');
-  await form.locator('button[type="submit"]').click();
-  await expect(form.locator('input[name="fullName"]')).toBeFocused();
-  expect(await form.evaluate((element: HTMLFormElement) => element.checkValidity())).toBe(false);
+  expect((await scriptLoaded).ok()).toBe(true);
+  const embed = page.locator('.quote-embed');
+  await expect(embed).toHaveAttribute('data-tf-live', '01M85TBDNH7FEFAHH8C429GERC');
+  await expect(embed).toHaveAttribute('data-tf-inline-on-mobile', '');
+  await expect(embed.locator('iframe')).toBeVisible();
+  await expect(page.locator('#quote-form')).toHaveCount(0);
+
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await embed.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const intro = document.querySelector('.quote .intro')!.getBoundingClientRect();
+      return { right: box.right, height: box.height, stacked: box.top >= intro.bottom,
+        documentWidth: document.documentElement.scrollWidth };
+    });
+    expect(layout.right).toBeLessThanOrEqual(width);
+    expect(layout.documentWidth).toBeLessThanOrEqual(width);
+    expect(layout.height).toBeGreaterThanOrEqual(500);
+    expect(layout.stacked).toBe(width <= 860);
+  }
 });
 
 test('legacy links redirect and missing pages respond with 404', async ({ request }) => {

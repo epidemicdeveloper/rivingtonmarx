@@ -14,7 +14,7 @@ All ten prototype paths render through `src/app/[[...segments]]/page.tsx`. `src/
 | `/services/design-build` | Design Build | Same service gallery and chapter template |
 | `/press` | Press and awards | Service header plus `public/presentation/press.css` |
 | `/reviews` | Client Reviews | `public/presentation/reviews.css`, `reviews.js`, `mobile-detail.css` |
-| `/quote` | Project inquiry and studio contact | `public/presentation/quote.css`, `quote.js`, server validation in `src/lib/quote.ts`, POST in `src/app/api/quote/route.ts` |
+| `/quote` | Typeform project inquiry and studio contact | `public/presentation/quote.css`, Typeform's embed script, and the Quote Page's `typeform_embed` ACF field |
 | Additional opted-in CMS paths | Standard heading and editorial body | Generic article in route component and `public/presentation/site.css` |
 
 `src/lib/wordpress/content.ts` declares page, navigation-route and redirect operations. `src/lib/wordpress/seo.ts` maps AIOSEO to Next metadata. The plugin entry point `wordpress/rivington-headless.php` and modules under `wordpress/includes/` register ACF groups and schema, drives previews and queues cache refresh.

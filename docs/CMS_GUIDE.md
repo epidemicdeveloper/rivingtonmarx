@@ -11,6 +11,10 @@ Open **Pages** in WordPress and select the imported presentation record. Use the
 
 From **Pages**, use **View** to open the live Next.js version of a published Page. Use **Preview Changes** inside the editor to review unsaved edits.
 
+## Change the Quote form
+
+Open **Pages → Get a Quote → Project inquiry** and paste the Typeform share snippet into **Typeform embed code**. Use the snippet containing `data-tf-live`. Next.js reads the form ID and loads the official Typeform script. A blank field uses the default form. Edit the questions and publish those changes in Typeform.
+
 ## Add or update Portfolio projects
 
 1. In WordPress, open **Portfolio → Add Portfolio project**. Enter a title and select a **Work hero photograph**. The Work card, Portfolio index and story reuse that image when their optional photos are blank.

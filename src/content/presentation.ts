@@ -141,6 +141,16 @@ export function getPresentation(sourceKey: string, fields: Field[], portfolio?: 
     };
   }
   let markup = template.html.replace(/\{\{(field_\d+)(:alt)?\}\}/g, (_, key: string, alt?: string) => resolveSlot(key, Boolean(alt)));
+  if (sourceKey === 'quote') {
+    const configured = fields.find(field => field.key === 'typeform_embed')?.value.trim();
+    const defaultEmbed = definitions.find(field => field.key === 'typeform_embed')?.value;
+    const id = configured && /^[a-zA-Z0-9_-]{1,32}$/.test(configured)
+      ? configured
+      : defaultEmbed?.match(/data-tf-live="([a-zA-Z0-9_-]{1,32})"/)?.[1];
+    markup = markup.replace('<!-- quote-typeform -->', id
+      ? `<div class="quote-embed" data-tf-live="${id}" data-tf-inline-on-mobile></div>`
+      : '');
+  }
   if (sourceKey === 'index' && stageHeading) {
     markup = markup
       .replace('<h1>', '<h2>').replace('</h1>', '</h2>')
