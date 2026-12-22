@@ -36,7 +36,7 @@ test('Home stage navigation leaves room between the links and the action buttons
   await expect(navigation).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 
-  for (const width of [980, 1041, 1120, 1280, 1440]) {
+  for (const width of [980, 1041, 1120, 1199, 1200, 1280, 1440, 1600, 1700, 1701]) {
     await page.setViewportSize({ width, height: 900 });
     const layout = await navigation.evaluate(element => {
       const list = element.querySelector('.nav-list')!;
@@ -47,7 +47,7 @@ test('Home stage navigation leaves room between the links and the action buttons
         clipped: actions.getBoundingClientRect().right > element.getBoundingClientRect().right,
       };
     });
-    expect(layout.gap).toBeGreaterThanOrEqual(14);
+    expect(layout.gap).toBeGreaterThanOrEqual(width >= 1200 && width <= 1700 ? 22 : 14);
     expect(layout.overlap).toBe(false);
     expect(layout.clipped).toBe(false);
   }

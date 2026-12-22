@@ -661,6 +661,9 @@
       .stage-nav .stage-actions { gap: 7px; }
       .stage-nav :is(.nav-button, .index-button, .quote-button) { letter-spacing: .09em; }
     }
+    @media (min-width: 1200px) and (max-width: 1700px) {
+      .stage-nav .nav-list { gap: clamp(22px, 1.8vw, 30px); }
+    }
     @media (min-width: 980px) and (max-width: 1120px) {
       .stage-nav { padding-inline: 10px; }
       .stage-nav .nav-list { gap: 14px; }
