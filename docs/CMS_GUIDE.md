@@ -36,7 +36,7 @@ The original ten projects retain their own artwork, fields, and story layouts. N
 ## Manage the shared website navigation
 
 1. After the updated frontend and plugin are available, an administrator opens **Tools → Website Navigation → Create Website Navigation** once. The starter menu copies the homepage labels and destinations where available. Existing menu records and the old per-page field values are preserved.
-2. Open **Tools → Website Navigation → Edit Website Navigation**. In WordPress’s menu editor, update a **Navigation Label** to rename a link, or drag the item to reorder it.
+2. After setup, open **Appearance → Menus** and select **Website Navigation**. Update a **Navigation Label** to rename a link, or drag the item to reorder it. Next.js reads this same menu by its saved WordPress ID. Saving the menu triggers frontend revalidation.
 3. To add a new page, create it under **Pages** as a top-level page, enable **Include this top-level page on the frontend**, then publish it when approved. In **Website Navigation**, select the published page and choose **Add to Menu**. Drag it one level to the right under a parent if it belongs in a dropdown. Save the menu. Add the page here only if you want it listed in navigation.
 4. For a homepage section or an external URL, add a **Custom Link**. Use the approved frontend paths, such as `/#work`, for homepage sections. Leave the existing `rivington-portfolio` and `rivington-quote` classes on their items to retain the prototype’s separate action styles.
 
